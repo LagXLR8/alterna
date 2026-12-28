@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:chest",
+    "minecraft:green_dye"
+  ],
+  "result": {
+    "count": 1,
+    "id": "alterna:green_crate"
+  }
+}

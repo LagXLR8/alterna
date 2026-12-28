@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "cookingtime": 600,
+  "experience": 0.1,
+  "ingredient": "alterna:golden_colossal_kelp",
+  "result": {
+    "count": 4,
+    "id": "minecraft:dried_kelp"
+  }
+}

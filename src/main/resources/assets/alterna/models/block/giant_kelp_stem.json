@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "alterna:block/giant_kelp_stem_top",
+    "side": "alterna:block/giant_kelp_stem"
+  }
+}

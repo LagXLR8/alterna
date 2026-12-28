@@ -43,6 +43,23 @@ public class AlternaNetwork {
                 })
         );
 
+        // Flashlight pointed away from the line of sight: to the server, and on to everybody who sees it
+        registrar.playBidirectional(FlashlightAimPayload.TYPE, FlashlightAimPayload.CODEC,
+                (payload, context) -> context.enqueueWork(() -> {
+                    if (context.player() instanceof net.minecraft.server.level.ServerPlayer player) payload.passOn(player);
+                }),
+                (payload, context) -> context.enqueueWork(() -> com.huwng.alterna.client.flashlight.FlashlightAim.onReceived(payload)));
+
+        // Radio: what the sets around receive, and the knobs
+        registrar.playToClient(com.huwng.alterna.radio.RadioReceptionPayload.TYPE, com.huwng.alterna.radio.RadioReceptionPayload.CODEC,
+                (payload, context) -> context.enqueueWork(() -> com.huwng.alterna.client.radio.RadioClient.onReception(payload)));
+        registrar.playToClient(com.huwng.alterna.radio.RadioCrackPayload.TYPE, com.huwng.alterna.radio.RadioCrackPayload.CODEC,
+                (payload, context) -> context.enqueueWork(() -> com.huwng.alterna.client.radio.RadioClient.onCrack(payload)));
+        registrar.playToServer(com.huwng.alterna.radio.RadioTunePayload.TYPE, com.huwng.alterna.radio.RadioTunePayload.CODEC,
+                (payload, context) -> context.enqueueWork(() -> {
+                    if (context.player() instanceof net.minecraft.server.level.ServerPlayer player) payload.apply(player);
+                }));
+
         // Bloodlust miss: client -> server
         registrar.playToServer(
                 BloodlustMissPayload.TYPE,

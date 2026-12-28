@@ -89,6 +89,8 @@ public class ClientEnchantStoneEvents {
         @net.neoforged.bus.api.SubscribeEvent
         public static void registerParticleProviders(RegisterParticleProvidersEvent event) {
             event.registerSpriteSet(AlternaParticles.ENCHANT.get(), EnchantParticle.EnchantParticleProvider::new);
+            event.registerSpriteSet(AlternaParticles.WYRM_SMOKE.get(), com.huwng.alterna.client.wyrm.WyrmSmokeParticle.Provider::new);
+            event.registerSpriteSet(AlternaParticles.SMOKER_SMOKE.get(), com.huwng.alterna.client.water.SmokerSmokeParticle.Provider::new);
         }
 
         @net.neoforged.bus.api.SubscribeEvent

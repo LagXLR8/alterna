@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "alterna:block/silk_block"
+      },
+      {
+        "model": "alterna:block/silk_block",
+        "y": 90
+      },
+      {
+        "model": "alterna:block/silk_block",
+        "y": 180
+      },
+      {
+        "model": "alterna:block/silk_block",
+        "y": 270
+      }
+    ]
+  }
+}

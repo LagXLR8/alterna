@@ -31,6 +31,15 @@ repositories {
     maven {
         url "https://www.cursemaven.com"
     }
+    // Simple Voice Chat: its API, and the mod itself for test runs
+    exclusiveContent {
+        forRepository { maven { url "https://maven.maxhenkel.de/repository/public" } }
+        filter { includeGroup "de.maxhenkel.voicechat" }
+    }
+    exclusiveContent {
+        forRepository { maven { url "https://api.modrinth.com/maven" } }
+        filter { includeGroup "maven.modrinth" }
+    }
 }
 
 base {
@@ -121,6 +130,9 @@ dependencies {
     // localRuntime "mezz.jei:jei-${mc_version}-neoforge:${jei_version}"
     implementation "curse.maven:jei-238222:8527054"
     implementation "curse.maven:jade-324717:8326300"
+    // Radios carry real voices when Simple Voice Chat is installed; Alterna runs without it as well
+    compileOnly "de.maxhenkel.voicechat:voicechat-api:2.6.27"
+    localRuntime "maven.modrinth:simple-voice-chat:neoforge-2.6.28+26.1.2"
     // Example mod dependency using a mod jar from ./libs with a flat dir repository
     // This maps to ./libs/coolmod-${mc_version}-${coolmod_version}.jar
     // The group id is ignored when searching -- in this case, it is "blank"

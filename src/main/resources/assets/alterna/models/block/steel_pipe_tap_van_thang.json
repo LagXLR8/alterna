@@ -1,0 +1,40 @@
+{
+  "textures": {
+    "all": "alterna:block/steel_pipe_tap",
+    "particle": "alterna:block/steel_pipe_tap"
+  },
+  "elements": [
+    {
+      "from": [
+        4.0,
+        12.5,
+        -4.75
+      ],
+      "to": [
+        12.0,
+        13.3,
+        3.25
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            14.0,
+            1.5,
+            15.0,
+            2.5
+          ],
+          "texture": "#all"
+        },
+        "down": {
+          "uv": [
+            15.0,
+            1.5,
+            16.0,
+            2.5
+          ],
+          "texture": "#all"
+        }
+      }
+    }
+  ]
+}

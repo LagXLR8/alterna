@@ -1,0 +1,16 @@
+{
+  "values": [
+    "alterna:sign_biohazard",
+    "alterna:sign_caution",
+    "alterna:sign_deep_water",
+    "alterna:sign_exit_down",
+    "alterna:sign_exit_left",
+    "alterna:sign_exit_right",
+    "alterna:sign_flammable",
+    "alterna:sign_hazard_stripes",
+    "alterna:sign_high_voltage",
+    "alterna:sign_no_entry",
+    "alterna:sign_radiation",
+    "alterna:sign_toxic"
+  ]
+}

@@ -1,0 +1,286 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "down"
+      },
+      "apply": {
+        "model": "alterna:block/steel_pipe_tap_than",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "down"
+      },
+      "apply": {
+        "model": "alterna:block/steel_pipe_tap_voi_thang",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "open": "true"
+      },
+      "apply": {
+        "model": "alterna:block/steel_pipe_tap_van_thang",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "open": "false"
+      },
+      "apply": {
+        "model": "alterna:block/steel_pipe_tap_van_thang_dong",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "down": "true"
+      },
+      "apply": {
+        "model": "alterna:block/steel_pipe_nhanh",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "up"
+      },
+      "apply": {
+        "model": "alterna:block/steel_pipe_tap_than",
+        "x": 270,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "up"
+      },
+      "apply": {
+        "model": "alterna:block/steel_pipe_tap_voi_thang",
+        "x": 270,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "open": "true"
+      },
+      "apply": {
+        "model": "alterna:block/steel_pipe_tap_van_thang",
+        "x": 270,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "open": "false"
+      },
+      "apply": {
+        "model": "alterna:block/steel_pipe_tap_van_thang_dong",
+        "x": 270,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "up": "true"
+      },
+      "apply": {
+        "model": "alterna:block/steel_pipe_nhanh",
+        "x": 270,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "alterna:block/steel_pipe_tap_than"
+      }
+    },
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "alterna:block/steel_pipe_tap_voi_cong"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "open": "true"
+      },
+      "apply": {
+        "model": "alterna:block/steel_pipe_tap_van_cong"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "open": "false"
+      },
+      "apply": {
+        "model": "alterna:block/steel_pipe_tap_van_cong_dong"
+      }
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "alterna:block/steel_pipe_nhanh"
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "alterna:block/steel_pipe_tap_than",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "alterna:block/steel_pipe_tap_voi_cong",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "open": "true"
+      },
+      "apply": {
+        "model": "alterna:block/steel_pipe_tap_van_cong",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "open": "false"
+      },
+      "apply": {
+        "model": "alterna:block/steel_pipe_tap_van_cong_dong",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "alterna:block/steel_pipe_nhanh",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "alterna:block/steel_pipe_tap_than",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "alterna:block/steel_pipe_tap_voi_cong",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "open": "true"
+      },
+      "apply": {
+        "model": "alterna:block/steel_pipe_tap_van_cong",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "open": "false"
+      },
+      "apply": {
+        "model": "alterna:block/steel_pipe_tap_van_cong_dong",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "alterna:block/steel_pipe_nhanh",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "alterna:block/steel_pipe_tap_than",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "alterna:block/steel_pipe_tap_voi_cong",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "open": "true"
+      },
+      "apply": {
+        "model": "alterna:block/steel_pipe_tap_van_cong",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "open": "false"
+      },
+      "apply": {
+        "model": "alterna:block/steel_pipe_tap_van_cong_dong",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "alterna:block/steel_pipe_nhanh",
+        "y": 90
+      }
+    }
+  ]
+}

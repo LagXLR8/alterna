@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "alterna:block/glacier_ice_top",
+    "side": "alterna:block/glacier_ice"
+  }
+}

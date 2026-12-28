@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "alterna:rime_root"
+  ],
+  "result": {
+    "count": 2,
+    "id": "alterna:rime_root_seeds"
+  }
+}

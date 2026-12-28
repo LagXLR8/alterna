@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "alterna:block/paddle_kelp_bottom"
+    },
+    "half=upper": {
+      "model": "alterna:block/paddle_kelp_top"
+    }
+  }
+}

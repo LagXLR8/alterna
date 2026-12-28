@@ -12,6 +12,12 @@
     "alterna:serpentinite_brick_slab",
     "alterna:trench_stone_slab",
     "alterna:polished_trench_stone_slab",
-    "alterna:trench_stone_brick_slab"
+    "alterna:trench_stone_brick_slab",
+    "alterna:creamshelf_slab",
+    "alterna:plaster_concrete_slab",
+    "alterna:dark_panel_concrete_slab",
+    "alterna:light_panel_concrete_slab",
+    "alterna:raw_concrete_slab",
+    "alterna:smooth_concrete_slab"
   ]
 }

@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "alterna:plaster_concrete_stairs",
+    "alterna:dark_panel_concrete_stairs",
+    "alterna:light_panel_concrete_stairs",
+    "alterna:raw_concrete_stairs",
+    "alterna:smooth_concrete_stairs"
+  ]
+}

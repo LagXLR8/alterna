@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": "alterna:stripped_hoarwood_log"
+  },
+  "result": {
+    "count": 3,
+    "id": "alterna:stripped_hoarwood_wood"
+  }
+}

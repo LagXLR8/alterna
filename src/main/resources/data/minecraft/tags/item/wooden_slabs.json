@@ -1,7 +1,10 @@
 {
   "replace": false,
   "values": [
+    "alterna:hoarwood_slab",
+    "alterna:sangfir_slab",
     "alterna:goblet_slab",
-    "alterna:canopra_slab"
+    "alterna:canopra_slab",
+    "alterna:weavecap_slab"
   ]
 }

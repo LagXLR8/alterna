@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:bowl",
+    "alterna:rime_root",
+    "alterna:rime_root",
+    "alterna:rime_root"
+  ],
+  "result": {
+    "count": 1,
+    "id": "alterna:rime_root_stew"
+  }
+}

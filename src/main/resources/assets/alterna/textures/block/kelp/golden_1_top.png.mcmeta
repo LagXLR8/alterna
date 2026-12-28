@@ -1,0 +1,10 @@
+{
+  "animation": {
+    "frametime": 3,
+    "width": 64,
+    "height": 48
+  },
+  "texture": {
+    "alpha_cutoff_bias": 0.1
+  }
+}

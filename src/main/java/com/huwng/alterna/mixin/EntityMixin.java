@@ -124,15 +124,6 @@ public abstract class EntityMixin implements GravityCoreTracker {
         Vec3 movementWorld = self.position().subtract(self.xOld, self.yOld, self.zOld);
         Vec3 movementLocal = RotationUtil.vecWorldToPlayer(movementWorld, direction);
 
-        // DEBUG TẠM THỜI: log mỗi ~0.5s, không phụ thuộc stepOn — để bắt hiện
-        // tượng giật ở South/East (nơi stepOn không fire). Xoá sau khi hết debug.
-        if (self instanceof net.minecraft.world.entity.player.Player && self.tickCount % 10 == 0) {
-            com.huwng.alterna.Alterna.LOGGER.info(
-                    "[gravity-move-debug] dir={} onGround={} pos={} deltaWorld={} deltaLocal={} movementLocal={} mainSupport={}",
-                    direction, self.onGround(), self.position(), deltaWorld, deltaLocal, movementLocal,
-                    this.mainSupportingBlockPos);
-        }
-
         boolean localXCollision = !Mth.equal(deltaLocal.x, movementLocal.x);
         boolean localZCollision = !Mth.equal(deltaLocal.z, movementLocal.z);
         boolean localHorizontalCollision = localXCollision || localZCollision;

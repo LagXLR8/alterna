@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "alterna:block/sangfir_slab"
+    },
+    "type=double": {
+      "model": "alterna:block/sangfir_planks"
+    },
+    "type=top": {
+      "model": "alterna:block/sangfir_slab_top"
+    }
+  }
+}

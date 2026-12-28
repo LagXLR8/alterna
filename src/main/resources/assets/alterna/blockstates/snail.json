@@ -1,0 +1,1828 @@
+{
+  "variants": {
+    "color=brown,hidden=false,on=down,turn=0": {
+      "model": "alterna:block/snail_brown"
+    },
+    "color=brown,hidden=true,on=down,turn=0": {
+      "model": "alterna:block/snail_brown_hidden"
+    },
+    "color=ice,hidden=false,on=down,turn=0": {
+      "model": "alterna:block/snail_ice"
+    },
+    "color=ice,hidden=true,on=down,turn=0": {
+      "model": "alterna:block/snail_ice_hidden"
+    },
+    "color=teal,hidden=false,on=down,turn=0": {
+      "model": "alterna:block/snail_teal"
+    },
+    "color=teal,hidden=true,on=down,turn=0": {
+      "model": "alterna:block/snail_teal_hidden"
+    },
+    "color=ochre,hidden=false,on=down,turn=0": {
+      "model": "alterna:block/snail_ochre"
+    },
+    "color=ochre,hidden=true,on=down,turn=0": {
+      "model": "alterna:block/snail_ochre_hidden"
+    },
+    "color=gray,hidden=false,on=down,turn=0": {
+      "model": "alterna:block/snail_gray"
+    },
+    "color=gray,hidden=true,on=down,turn=0": {
+      "model": "alterna:block/snail_gray_hidden"
+    },
+    "color=blush,hidden=false,on=down,turn=0": {
+      "model": "alterna:block/snail_blush"
+    },
+    "color=blush,hidden=true,on=down,turn=0": {
+      "model": "alterna:block/snail_blush_hidden"
+    },
+    "color=mauve,hidden=false,on=down,turn=0": {
+      "model": "alterna:block/snail_mauve"
+    },
+    "color=mauve,hidden=true,on=down,turn=0": {
+      "model": "alterna:block/snail_mauve_hidden"
+    },
+    "color=copper,hidden=false,on=down,turn=0": {
+      "model": "alterna:block/snail_copper"
+    },
+    "color=copper,hidden=true,on=down,turn=0": {
+      "model": "alterna:block/snail_copper_hidden"
+    },
+    "color=brown,hidden=false,on=down,turn=1": {
+      "model": "alterna:block/snail_brown",
+      "y": 180
+    },
+    "color=brown,hidden=true,on=down,turn=1": {
+      "model": "alterna:block/snail_brown_hidden",
+      "y": 180
+    },
+    "color=ice,hidden=false,on=down,turn=1": {
+      "model": "alterna:block/snail_ice",
+      "y": 180
+    },
+    "color=ice,hidden=true,on=down,turn=1": {
+      "model": "alterna:block/snail_ice_hidden",
+      "y": 180
+    },
+    "color=teal,hidden=false,on=down,turn=1": {
+      "model": "alterna:block/snail_teal",
+      "y": 180
+    },
+    "color=teal,hidden=true,on=down,turn=1": {
+      "model": "alterna:block/snail_teal_hidden",
+      "y": 180
+    },
+    "color=ochre,hidden=false,on=down,turn=1": {
+      "model": "alterna:block/snail_ochre",
+      "y": 180
+    },
+    "color=ochre,hidden=true,on=down,turn=1": {
+      "model": "alterna:block/snail_ochre_hidden",
+      "y": 180
+    },
+    "color=gray,hidden=false,on=down,turn=1": {
+      "model": "alterna:block/snail_gray",
+      "y": 180
+    },
+    "color=gray,hidden=true,on=down,turn=1": {
+      "model": "alterna:block/snail_gray_hidden",
+      "y": 180
+    },
+    "color=blush,hidden=false,on=down,turn=1": {
+      "model": "alterna:block/snail_blush",
+      "y": 180
+    },
+    "color=blush,hidden=true,on=down,turn=1": {
+      "model": "alterna:block/snail_blush_hidden",
+      "y": 180
+    },
+    "color=mauve,hidden=false,on=down,turn=1": {
+      "model": "alterna:block/snail_mauve",
+      "y": 180
+    },
+    "color=mauve,hidden=true,on=down,turn=1": {
+      "model": "alterna:block/snail_mauve_hidden",
+      "y": 180
+    },
+    "color=copper,hidden=false,on=down,turn=1": {
+      "model": "alterna:block/snail_copper",
+      "y": 180
+    },
+    "color=copper,hidden=true,on=down,turn=1": {
+      "model": "alterna:block/snail_copper_hidden",
+      "y": 180
+    },
+    "color=brown,hidden=false,on=down,turn=2": {
+      "model": "alterna:block/snail_brown",
+      "y": 270
+    },
+    "color=brown,hidden=true,on=down,turn=2": {
+      "model": "alterna:block/snail_brown_hidden",
+      "y": 270
+    },
+    "color=ice,hidden=false,on=down,turn=2": {
+      "model": "alterna:block/snail_ice",
+      "y": 270
+    },
+    "color=ice,hidden=true,on=down,turn=2": {
+      "model": "alterna:block/snail_ice_hidden",
+      "y": 270
+    },
+    "color=teal,hidden=false,on=down,turn=2": {
+      "model": "alterna:block/snail_teal",
+      "y": 270
+    },
+    "color=teal,hidden=true,on=down,turn=2": {
+      "model": "alterna:block/snail_teal_hidden",
+      "y": 270
+    },
+    "color=ochre,hidden=false,on=down,turn=2": {
+      "model": "alterna:block/snail_ochre",
+      "y": 270
+    },
+    "color=ochre,hidden=true,on=down,turn=2": {
+      "model": "alterna:block/snail_ochre_hidden",
+      "y": 270
+    },
+    "color=gray,hidden=false,on=down,turn=2": {
+      "model": "alterna:block/snail_gray",
+      "y": 270
+    },
+    "color=gray,hidden=true,on=down,turn=2": {
+      "model": "alterna:block/snail_gray_hidden",
+      "y": 270
+    },
+    "color=blush,hidden=false,on=down,turn=2": {
+      "model": "alterna:block/snail_blush",
+      "y": 270
+    },
+    "color=blush,hidden=true,on=down,turn=2": {
+      "model": "alterna:block/snail_blush_hidden",
+      "y": 270
+    },
+    "color=mauve,hidden=false,on=down,turn=2": {
+      "model": "alterna:block/snail_mauve",
+      "y": 270
+    },
+    "color=mauve,hidden=true,on=down,turn=2": {
+      "model": "alterna:block/snail_mauve_hidden",
+      "y": 270
+    },
+    "color=copper,hidden=false,on=down,turn=2": {
+      "model": "alterna:block/snail_copper",
+      "y": 270
+    },
+    "color=copper,hidden=true,on=down,turn=2": {
+      "model": "alterna:block/snail_copper_hidden",
+      "y": 270
+    },
+    "color=brown,hidden=false,on=down,turn=3": {
+      "model": "alterna:block/snail_brown",
+      "y": 90
+    },
+    "color=brown,hidden=true,on=down,turn=3": {
+      "model": "alterna:block/snail_brown_hidden",
+      "y": 90
+    },
+    "color=ice,hidden=false,on=down,turn=3": {
+      "model": "alterna:block/snail_ice",
+      "y": 90
+    },
+    "color=ice,hidden=true,on=down,turn=3": {
+      "model": "alterna:block/snail_ice_hidden",
+      "y": 90
+    },
+    "color=teal,hidden=false,on=down,turn=3": {
+      "model": "alterna:block/snail_teal",
+      "y": 90
+    },
+    "color=teal,hidden=true,on=down,turn=3": {
+      "model": "alterna:block/snail_teal_hidden",
+      "y": 90
+    },
+    "color=ochre,hidden=false,on=down,turn=3": {
+      "model": "alterna:block/snail_ochre",
+      "y": 90
+    },
+    "color=ochre,hidden=true,on=down,turn=3": {
+      "model": "alterna:block/snail_ochre_hidden",
+      "y": 90
+    },
+    "color=gray,hidden=false,on=down,turn=3": {
+      "model": "alterna:block/snail_gray",
+      "y": 90
+    },
+    "color=gray,hidden=true,on=down,turn=3": {
+      "model": "alterna:block/snail_gray_hidden",
+      "y": 90
+    },
+    "color=blush,hidden=false,on=down,turn=3": {
+      "model": "alterna:block/snail_blush",
+      "y": 90
+    },
+    "color=blush,hidden=true,on=down,turn=3": {
+      "model": "alterna:block/snail_blush_hidden",
+      "y": 90
+    },
+    "color=mauve,hidden=false,on=down,turn=3": {
+      "model": "alterna:block/snail_mauve",
+      "y": 90
+    },
+    "color=mauve,hidden=true,on=down,turn=3": {
+      "model": "alterna:block/snail_mauve_hidden",
+      "y": 90
+    },
+    "color=copper,hidden=false,on=down,turn=3": {
+      "model": "alterna:block/snail_copper",
+      "y": 90
+    },
+    "color=copper,hidden=true,on=down,turn=3": {
+      "model": "alterna:block/snail_copper_hidden",
+      "y": 90
+    },
+    "color=brown,hidden=false,on=up,turn=0": {
+      "model": "alterna:block/snail_brown",
+      "z": 180
+    },
+    "color=brown,hidden=true,on=up,turn=0": {
+      "model": "alterna:block/snail_brown_hidden",
+      "z": 180
+    },
+    "color=ice,hidden=false,on=up,turn=0": {
+      "model": "alterna:block/snail_ice",
+      "z": 180
+    },
+    "color=ice,hidden=true,on=up,turn=0": {
+      "model": "alterna:block/snail_ice_hidden",
+      "z": 180
+    },
+    "color=teal,hidden=false,on=up,turn=0": {
+      "model": "alterna:block/snail_teal",
+      "z": 180
+    },
+    "color=teal,hidden=true,on=up,turn=0": {
+      "model": "alterna:block/snail_teal_hidden",
+      "z": 180
+    },
+    "color=ochre,hidden=false,on=up,turn=0": {
+      "model": "alterna:block/snail_ochre",
+      "z": 180
+    },
+    "color=ochre,hidden=true,on=up,turn=0": {
+      "model": "alterna:block/snail_ochre_hidden",
+      "z": 180
+    },
+    "color=gray,hidden=false,on=up,turn=0": {
+      "model": "alterna:block/snail_gray",
+      "z": 180
+    },
+    "color=gray,hidden=true,on=up,turn=0": {
+      "model": "alterna:block/snail_gray_hidden",
+      "z": 180
+    },
+    "color=blush,hidden=false,on=up,turn=0": {
+      "model": "alterna:block/snail_blush",
+      "z": 180
+    },
+    "color=blush,hidden=true,on=up,turn=0": {
+      "model": "alterna:block/snail_blush_hidden",
+      "z": 180
+    },
+    "color=mauve,hidden=false,on=up,turn=0": {
+      "model": "alterna:block/snail_mauve",
+      "z": 180
+    },
+    "color=mauve,hidden=true,on=up,turn=0": {
+      "model": "alterna:block/snail_mauve_hidden",
+      "z": 180
+    },
+    "color=copper,hidden=false,on=up,turn=0": {
+      "model": "alterna:block/snail_copper",
+      "z": 180
+    },
+    "color=copper,hidden=true,on=up,turn=0": {
+      "model": "alterna:block/snail_copper_hidden",
+      "z": 180
+    },
+    "color=brown,hidden=false,on=up,turn=1": {
+      "model": "alterna:block/snail_brown",
+      "y": 180,
+      "z": 180
+    },
+    "color=brown,hidden=true,on=up,turn=1": {
+      "model": "alterna:block/snail_brown_hidden",
+      "y": 180,
+      "z": 180
+    },
+    "color=ice,hidden=false,on=up,turn=1": {
+      "model": "alterna:block/snail_ice",
+      "y": 180,
+      "z": 180
+    },
+    "color=ice,hidden=true,on=up,turn=1": {
+      "model": "alterna:block/snail_ice_hidden",
+      "y": 180,
+      "z": 180
+    },
+    "color=teal,hidden=false,on=up,turn=1": {
+      "model": "alterna:block/snail_teal",
+      "y": 180,
+      "z": 180
+    },
+    "color=teal,hidden=true,on=up,turn=1": {
+      "model": "alterna:block/snail_teal_hidden",
+      "y": 180,
+      "z": 180
+    },
+    "color=ochre,hidden=false,on=up,turn=1": {
+      "model": "alterna:block/snail_ochre",
+      "y": 180,
+      "z": 180
+    },
+    "color=ochre,hidden=true,on=up,turn=1": {
+      "model": "alterna:block/snail_ochre_hidden",
+      "y": 180,
+      "z": 180
+    },
+    "color=gray,hidden=false,on=up,turn=1": {
+      "model": "alterna:block/snail_gray",
+      "y": 180,
+      "z": 180
+    },
+    "color=gray,hidden=true,on=up,turn=1": {
+      "model": "alterna:block/snail_gray_hidden",
+      "y": 180,
+      "z": 180
+    },
+    "color=blush,hidden=false,on=up,turn=1": {
+      "model": "alterna:block/snail_blush",
+      "y": 180,
+      "z": 180
+    },
+    "color=blush,hidden=true,on=up,turn=1": {
+      "model": "alterna:block/snail_blush_hidden",
+      "y": 180,
+      "z": 180
+    },
+    "color=mauve,hidden=false,on=up,turn=1": {
+      "model": "alterna:block/snail_mauve",
+      "y": 180,
+      "z": 180
+    },
+    "color=mauve,hidden=true,on=up,turn=1": {
+      "model": "alterna:block/snail_mauve_hidden",
+      "y": 180,
+      "z": 180
+    },
+    "color=copper,hidden=false,on=up,turn=1": {
+      "model": "alterna:block/snail_copper",
+      "y": 180,
+      "z": 180
+    },
+    "color=copper,hidden=true,on=up,turn=1": {
+      "model": "alterna:block/snail_copper_hidden",
+      "y": 180,
+      "z": 180
+    },
+    "color=brown,hidden=false,on=up,turn=2": {
+      "model": "alterna:block/snail_brown",
+      "y": 90,
+      "z": 180
+    },
+    "color=brown,hidden=true,on=up,turn=2": {
+      "model": "alterna:block/snail_brown_hidden",
+      "y": 90,
+      "z": 180
+    },
+    "color=ice,hidden=false,on=up,turn=2": {
+      "model": "alterna:block/snail_ice",
+      "y": 90,
+      "z": 180
+    },
+    "color=ice,hidden=true,on=up,turn=2": {
+      "model": "alterna:block/snail_ice_hidden",
+      "y": 90,
+      "z": 180
+    },
+    "color=teal,hidden=false,on=up,turn=2": {
+      "model": "alterna:block/snail_teal",
+      "y": 90,
+      "z": 180
+    },
+    "color=teal,hidden=true,on=up,turn=2": {
+      "model": "alterna:block/snail_teal_hidden",
+      "y": 90,
+      "z": 180
+    },
+    "color=ochre,hidden=false,on=up,turn=2": {
+      "model": "alterna:block/snail_ochre",
+      "y": 90,
+      "z": 180
+    },
+    "color=ochre,hidden=true,on=up,turn=2": {
+      "model": "alterna:block/snail_ochre_hidden",
+      "y": 90,
+      "z": 180
+    },
+    "color=gray,hidden=false,on=up,turn=2": {
+      "model": "alterna:block/snail_gray",
+      "y": 90,
+      "z": 180
+    },
+    "color=gray,hidden=true,on=up,turn=2": {
+      "model": "alterna:block/snail_gray_hidden",
+      "y": 90,
+      "z": 180
+    },
+    "color=blush,hidden=false,on=up,turn=2": {
+      "model": "alterna:block/snail_blush",
+      "y": 90,
+      "z": 180
+    },
+    "color=blush,hidden=true,on=up,turn=2": {
+      "model": "alterna:block/snail_blush_hidden",
+      "y": 90,
+      "z": 180
+    },
+    "color=mauve,hidden=false,on=up,turn=2": {
+      "model": "alterna:block/snail_mauve",
+      "y": 90,
+      "z": 180
+    },
+    "color=mauve,hidden=true,on=up,turn=2": {
+      "model": "alterna:block/snail_mauve_hidden",
+      "y": 90,
+      "z": 180
+    },
+    "color=copper,hidden=false,on=up,turn=2": {
+      "model": "alterna:block/snail_copper",
+      "y": 90,
+      "z": 180
+    },
+    "color=copper,hidden=true,on=up,turn=2": {
+      "model": "alterna:block/snail_copper_hidden",
+      "y": 90,
+      "z": 180
+    },
+    "color=brown,hidden=false,on=up,turn=3": {
+      "model": "alterna:block/snail_brown",
+      "y": 270,
+      "z": 180
+    },
+    "color=brown,hidden=true,on=up,turn=3": {
+      "model": "alterna:block/snail_brown_hidden",
+      "y": 270,
+      "z": 180
+    },
+    "color=ice,hidden=false,on=up,turn=3": {
+      "model": "alterna:block/snail_ice",
+      "y": 270,
+      "z": 180
+    },
+    "color=ice,hidden=true,on=up,turn=3": {
+      "model": "alterna:block/snail_ice_hidden",
+      "y": 270,
+      "z": 180
+    },
+    "color=teal,hidden=false,on=up,turn=3": {
+      "model": "alterna:block/snail_teal",
+      "y": 270,
+      "z": 180
+    },
+    "color=teal,hidden=true,on=up,turn=3": {
+      "model": "alterna:block/snail_teal_hidden",
+      "y": 270,
+      "z": 180
+    },
+    "color=ochre,hidden=false,on=up,turn=3": {
+      "model": "alterna:block/snail_ochre",
+      "y": 270,
+      "z": 180
+    },
+    "color=ochre,hidden=true,on=up,turn=3": {
+      "model": "alterna:block/snail_ochre_hidden",
+      "y": 270,
+      "z": 180
+    },
+    "color=gray,hidden=false,on=up,turn=3": {
+      "model": "alterna:block/snail_gray",
+      "y": 270,
+      "z": 180
+    },
+    "color=gray,hidden=true,on=up,turn=3": {
+      "model": "alterna:block/snail_gray_hidden",
+      "y": 270,
+      "z": 180
+    },
+    "color=blush,hidden=false,on=up,turn=3": {
+      "model": "alterna:block/snail_blush",
+      "y": 270,
+      "z": 180
+    },
+    "color=blush,hidden=true,on=up,turn=3": {
+      "model": "alterna:block/snail_blush_hidden",
+      "y": 270,
+      "z": 180
+    },
+    "color=mauve,hidden=false,on=up,turn=3": {
+      "model": "alterna:block/snail_mauve",
+      "y": 270,
+      "z": 180
+    },
+    "color=mauve,hidden=true,on=up,turn=3": {
+      "model": "alterna:block/snail_mauve_hidden",
+      "y": 270,
+      "z": 180
+    },
+    "color=copper,hidden=false,on=up,turn=3": {
+      "model": "alterna:block/snail_copper",
+      "y": 270,
+      "z": 180
+    },
+    "color=copper,hidden=true,on=up,turn=3": {
+      "model": "alterna:block/snail_copper_hidden",
+      "y": 270,
+      "z": 180
+    },
+    "color=brown,hidden=false,on=north,turn=0": {
+      "model": "alterna:block/snail_brown",
+      "x": 90,
+      "y": 180
+    },
+    "color=brown,hidden=true,on=north,turn=0": {
+      "model": "alterna:block/snail_brown_hidden",
+      "x": 90,
+      "y": 180
+    },
+    "color=ice,hidden=false,on=north,turn=0": {
+      "model": "alterna:block/snail_ice",
+      "x": 90,
+      "y": 180
+    },
+    "color=ice,hidden=true,on=north,turn=0": {
+      "model": "alterna:block/snail_ice_hidden",
+      "x": 90,
+      "y": 180
+    },
+    "color=teal,hidden=false,on=north,turn=0": {
+      "model": "alterna:block/snail_teal",
+      "x": 90,
+      "y": 180
+    },
+    "color=teal,hidden=true,on=north,turn=0": {
+      "model": "alterna:block/snail_teal_hidden",
+      "x": 90,
+      "y": 180
+    },
+    "color=ochre,hidden=false,on=north,turn=0": {
+      "model": "alterna:block/snail_ochre",
+      "x": 90,
+      "y": 180
+    },
+    "color=ochre,hidden=true,on=north,turn=0": {
+      "model": "alterna:block/snail_ochre_hidden",
+      "x": 90,
+      "y": 180
+    },
+    "color=gray,hidden=false,on=north,turn=0": {
+      "model": "alterna:block/snail_gray",
+      "x": 90,
+      "y": 180
+    },
+    "color=gray,hidden=true,on=north,turn=0": {
+      "model": "alterna:block/snail_gray_hidden",
+      "x": 90,
+      "y": 180
+    },
+    "color=blush,hidden=false,on=north,turn=0": {
+      "model": "alterna:block/snail_blush",
+      "x": 90,
+      "y": 180
+    },
+    "color=blush,hidden=true,on=north,turn=0": {
+      "model": "alterna:block/snail_blush_hidden",
+      "x": 90,
+      "y": 180
+    },
+    "color=mauve,hidden=false,on=north,turn=0": {
+      "model": "alterna:block/snail_mauve",
+      "x": 90,
+      "y": 180
+    },
+    "color=mauve,hidden=true,on=north,turn=0": {
+      "model": "alterna:block/snail_mauve_hidden",
+      "x": 90,
+      "y": 180
+    },
+    "color=copper,hidden=false,on=north,turn=0": {
+      "model": "alterna:block/snail_copper",
+      "x": 90,
+      "y": 180
+    },
+    "color=copper,hidden=true,on=north,turn=0": {
+      "model": "alterna:block/snail_copper_hidden",
+      "x": 90,
+      "y": 180
+    },
+    "color=brown,hidden=false,on=north,turn=1": {
+      "model": "alterna:block/snail_brown",
+      "x": 90,
+      "y": 180,
+      "z": 180
+    },
+    "color=brown,hidden=true,on=north,turn=1": {
+      "model": "alterna:block/snail_brown_hidden",
+      "x": 90,
+      "y": 180,
+      "z": 180
+    },
+    "color=ice,hidden=false,on=north,turn=1": {
+      "model": "alterna:block/snail_ice",
+      "x": 90,
+      "y": 180,
+      "z": 180
+    },
+    "color=ice,hidden=true,on=north,turn=1": {
+      "model": "alterna:block/snail_ice_hidden",
+      "x": 90,
+      "y": 180,
+      "z": 180
+    },
+    "color=teal,hidden=false,on=north,turn=1": {
+      "model": "alterna:block/snail_teal",
+      "x": 90,
+      "y": 180,
+      "z": 180
+    },
+    "color=teal,hidden=true,on=north,turn=1": {
+      "model": "alterna:block/snail_teal_hidden",
+      "x": 90,
+      "y": 180,
+      "z": 180
+    },
+    "color=ochre,hidden=false,on=north,turn=1": {
+      "model": "alterna:block/snail_ochre",
+      "x": 90,
+      "y": 180,
+      "z": 180
+    },
+    "color=ochre,hidden=true,on=north,turn=1": {
+      "model": "alterna:block/snail_ochre_hidden",
+      "x": 90,
+      "y": 180,
+      "z": 180
+    },
+    "color=gray,hidden=false,on=north,turn=1": {
+      "model": "alterna:block/snail_gray",
+      "x": 90,
+      "y": 180,
+      "z": 180
+    },
+    "color=gray,hidden=true,on=north,turn=1": {
+      "model": "alterna:block/snail_gray_hidden",
+      "x": 90,
+      "y": 180,
+      "z": 180
+    },
+    "color=blush,hidden=false,on=north,turn=1": {
+      "model": "alterna:block/snail_blush",
+      "x": 90,
+      "y": 180,
+      "z": 180
+    },
+    "color=blush,hidden=true,on=north,turn=1": {
+      "model": "alterna:block/snail_blush_hidden",
+      "x": 90,
+      "y": 180,
+      "z": 180
+    },
+    "color=mauve,hidden=false,on=north,turn=1": {
+      "model": "alterna:block/snail_mauve",
+      "x": 90,
+      "y": 180,
+      "z": 180
+    },
+    "color=mauve,hidden=true,on=north,turn=1": {
+      "model": "alterna:block/snail_mauve_hidden",
+      "x": 90,
+      "y": 180,
+      "z": 180
+    },
+    "color=copper,hidden=false,on=north,turn=1": {
+      "model": "alterna:block/snail_copper",
+      "x": 90,
+      "y": 180,
+      "z": 180
+    },
+    "color=copper,hidden=true,on=north,turn=1": {
+      "model": "alterna:block/snail_copper_hidden",
+      "x": 90,
+      "y": 180,
+      "z": 180
+    },
+    "color=brown,hidden=false,on=north,turn=2": {
+      "model": "alterna:block/snail_brown",
+      "x": 90,
+      "y": 180,
+      "z": 90
+    },
+    "color=brown,hidden=true,on=north,turn=2": {
+      "model": "alterna:block/snail_brown_hidden",
+      "x": 90,
+      "y": 180,
+      "z": 90
+    },
+    "color=ice,hidden=false,on=north,turn=2": {
+      "model": "alterna:block/snail_ice",
+      "x": 90,
+      "y": 180,
+      "z": 90
+    },
+    "color=ice,hidden=true,on=north,turn=2": {
+      "model": "alterna:block/snail_ice_hidden",
+      "x": 90,
+      "y": 180,
+      "z": 90
+    },
+    "color=teal,hidden=false,on=north,turn=2": {
+      "model": "alterna:block/snail_teal",
+      "x": 90,
+      "y": 180,
+      "z": 90
+    },
+    "color=teal,hidden=true,on=north,turn=2": {
+      "model": "alterna:block/snail_teal_hidden",
+      "x": 90,
+      "y": 180,
+      "z": 90
+    },
+    "color=ochre,hidden=false,on=north,turn=2": {
+      "model": "alterna:block/snail_ochre",
+      "x": 90,
+      "y": 180,
+      "z": 90
+    },
+    "color=ochre,hidden=true,on=north,turn=2": {
+      "model": "alterna:block/snail_ochre_hidden",
+      "x": 90,
+      "y": 180,
+      "z": 90
+    },
+    "color=gray,hidden=false,on=north,turn=2": {
+      "model": "alterna:block/snail_gray",
+      "x": 90,
+      "y": 180,
+      "z": 90
+    },
+    "color=gray,hidden=true,on=north,turn=2": {
+      "model": "alterna:block/snail_gray_hidden",
+      "x": 90,
+      "y": 180,
+      "z": 90
+    },
+    "color=blush,hidden=false,on=north,turn=2": {
+      "model": "alterna:block/snail_blush",
+      "x": 90,
+      "y": 180,
+      "z": 90
+    },
+    "color=blush,hidden=true,on=north,turn=2": {
+      "model": "alterna:block/snail_blush_hidden",
+      "x": 90,
+      "y": 180,
+      "z": 90
+    },
+    "color=mauve,hidden=false,on=north,turn=2": {
+      "model": "alterna:block/snail_mauve",
+      "x": 90,
+      "y": 180,
+      "z": 90
+    },
+    "color=mauve,hidden=true,on=north,turn=2": {
+      "model": "alterna:block/snail_mauve_hidden",
+      "x": 90,
+      "y": 180,
+      "z": 90
+    },
+    "color=copper,hidden=false,on=north,turn=2": {
+      "model": "alterna:block/snail_copper",
+      "x": 90,
+      "y": 180,
+      "z": 90
+    },
+    "color=copper,hidden=true,on=north,turn=2": {
+      "model": "alterna:block/snail_copper_hidden",
+      "x": 90,
+      "y": 180,
+      "z": 90
+    },
+    "color=brown,hidden=false,on=north,turn=3": {
+      "model": "alterna:block/snail_brown",
+      "x": 90,
+      "y": 180,
+      "z": 270
+    },
+    "color=brown,hidden=true,on=north,turn=3": {
+      "model": "alterna:block/snail_brown_hidden",
+      "x": 90,
+      "y": 180,
+      "z": 270
+    },
+    "color=ice,hidden=false,on=north,turn=3": {
+      "model": "alterna:block/snail_ice",
+      "x": 90,
+      "y": 180,
+      "z": 270
+    },
+    "color=ice,hidden=true,on=north,turn=3": {
+      "model": "alterna:block/snail_ice_hidden",
+      "x": 90,
+      "y": 180,
+      "z": 270
+    },
+    "color=teal,hidden=false,on=north,turn=3": {
+      "model": "alterna:block/snail_teal",
+      "x": 90,
+      "y": 180,
+      "z": 270
+    },
+    "color=teal,hidden=true,on=north,turn=3": {
+      "model": "alterna:block/snail_teal_hidden",
+      "x": 90,
+      "y": 180,
+      "z": 270
+    },
+    "color=ochre,hidden=false,on=north,turn=3": {
+      "model": "alterna:block/snail_ochre",
+      "x": 90,
+      "y": 180,
+      "z": 270
+    },
+    "color=ochre,hidden=true,on=north,turn=3": {
+      "model": "alterna:block/snail_ochre_hidden",
+      "x": 90,
+      "y": 180,
+      "z": 270
+    },
+    "color=gray,hidden=false,on=north,turn=3": {
+      "model": "alterna:block/snail_gray",
+      "x": 90,
+      "y": 180,
+      "z": 270
+    },
+    "color=gray,hidden=true,on=north,turn=3": {
+      "model": "alterna:block/snail_gray_hidden",
+      "x": 90,
+      "y": 180,
+      "z": 270
+    },
+    "color=blush,hidden=false,on=north,turn=3": {
+      "model": "alterna:block/snail_blush",
+      "x": 90,
+      "y": 180,
+      "z": 270
+    },
+    "color=blush,hidden=true,on=north,turn=3": {
+      "model": "alterna:block/snail_blush_hidden",
+      "x": 90,
+      "y": 180,
+      "z": 270
+    },
+    "color=mauve,hidden=false,on=north,turn=3": {
+      "model": "alterna:block/snail_mauve",
+      "x": 90,
+      "y": 180,
+      "z": 270
+    },
+    "color=mauve,hidden=true,on=north,turn=3": {
+      "model": "alterna:block/snail_mauve_hidden",
+      "x": 90,
+      "y": 180,
+      "z": 270
+    },
+    "color=copper,hidden=false,on=north,turn=3": {
+      "model": "alterna:block/snail_copper",
+      "x": 90,
+      "y": 180,
+      "z": 270
+    },
+    "color=copper,hidden=true,on=north,turn=3": {
+      "model": "alterna:block/snail_copper_hidden",
+      "x": 90,
+      "y": 180,
+      "z": 270
+    },
+    "color=brown,hidden=false,on=south,turn=0": {
+      "model": "alterna:block/snail_brown",
+      "x": 90
+    },
+    "color=brown,hidden=true,on=south,turn=0": {
+      "model": "alterna:block/snail_brown_hidden",
+      "x": 90
+    },
+    "color=ice,hidden=false,on=south,turn=0": {
+      "model": "alterna:block/snail_ice",
+      "x": 90
+    },
+    "color=ice,hidden=true,on=south,turn=0": {
+      "model": "alterna:block/snail_ice_hidden",
+      "x": 90
+    },
+    "color=teal,hidden=false,on=south,turn=0": {
+      "model": "alterna:block/snail_teal",
+      "x": 90
+    },
+    "color=teal,hidden=true,on=south,turn=0": {
+      "model": "alterna:block/snail_teal_hidden",
+      "x": 90
+    },
+    "color=ochre,hidden=false,on=south,turn=0": {
+      "model": "alterna:block/snail_ochre",
+      "x": 90
+    },
+    "color=ochre,hidden=true,on=south,turn=0": {
+      "model": "alterna:block/snail_ochre_hidden",
+      "x": 90
+    },
+    "color=gray,hidden=false,on=south,turn=0": {
+      "model": "alterna:block/snail_gray",
+      "x": 90
+    },
+    "color=gray,hidden=true,on=south,turn=0": {
+      "model": "alterna:block/snail_gray_hidden",
+      "x": 90
+    },
+    "color=blush,hidden=false,on=south,turn=0": {
+      "model": "alterna:block/snail_blush",
+      "x": 90
+    },
+    "color=blush,hidden=true,on=south,turn=0": {
+      "model": "alterna:block/snail_blush_hidden",
+      "x": 90
+    },
+    "color=mauve,hidden=false,on=south,turn=0": {
+      "model": "alterna:block/snail_mauve",
+      "x": 90
+    },
+    "color=mauve,hidden=true,on=south,turn=0": {
+      "model": "alterna:block/snail_mauve_hidden",
+      "x": 90
+    },
+    "color=copper,hidden=false,on=south,turn=0": {
+      "model": "alterna:block/snail_copper",
+      "x": 90
+    },
+    "color=copper,hidden=true,on=south,turn=0": {
+      "model": "alterna:block/snail_copper_hidden",
+      "x": 90
+    },
+    "color=brown,hidden=false,on=south,turn=1": {
+      "model": "alterna:block/snail_brown",
+      "x": 90,
+      "z": 180
+    },
+    "color=brown,hidden=true,on=south,turn=1": {
+      "model": "alterna:block/snail_brown_hidden",
+      "x": 90,
+      "z": 180
+    },
+    "color=ice,hidden=false,on=south,turn=1": {
+      "model": "alterna:block/snail_ice",
+      "x": 90,
+      "z": 180
+    },
+    "color=ice,hidden=true,on=south,turn=1": {
+      "model": "alterna:block/snail_ice_hidden",
+      "x": 90,
+      "z": 180
+    },
+    "color=teal,hidden=false,on=south,turn=1": {
+      "model": "alterna:block/snail_teal",
+      "x": 90,
+      "z": 180
+    },
+    "color=teal,hidden=true,on=south,turn=1": {
+      "model": "alterna:block/snail_teal_hidden",
+      "x": 90,
+      "z": 180
+    },
+    "color=ochre,hidden=false,on=south,turn=1": {
+      "model": "alterna:block/snail_ochre",
+      "x": 90,
+      "z": 180
+    },
+    "color=ochre,hidden=true,on=south,turn=1": {
+      "model": "alterna:block/snail_ochre_hidden",
+      "x": 90,
+      "z": 180
+    },
+    "color=gray,hidden=false,on=south,turn=1": {
+      "model": "alterna:block/snail_gray",
+      "x": 90,
+      "z": 180
+    },
+    "color=gray,hidden=true,on=south,turn=1": {
+      "model": "alterna:block/snail_gray_hidden",
+      "x": 90,
+      "z": 180
+    },
+    "color=blush,hidden=false,on=south,turn=1": {
+      "model": "alterna:block/snail_blush",
+      "x": 90,
+      "z": 180
+    },
+    "color=blush,hidden=true,on=south,turn=1": {
+      "model": "alterna:block/snail_blush_hidden",
+      "x": 90,
+      "z": 180
+    },
+    "color=mauve,hidden=false,on=south,turn=1": {
+      "model": "alterna:block/snail_mauve",
+      "x": 90,
+      "z": 180
+    },
+    "color=mauve,hidden=true,on=south,turn=1": {
+      "model": "alterna:block/snail_mauve_hidden",
+      "x": 90,
+      "z": 180
+    },
+    "color=copper,hidden=false,on=south,turn=1": {
+      "model": "alterna:block/snail_copper",
+      "x": 90,
+      "z": 180
+    },
+    "color=copper,hidden=true,on=south,turn=1": {
+      "model": "alterna:block/snail_copper_hidden",
+      "x": 90,
+      "z": 180
+    },
+    "color=brown,hidden=false,on=south,turn=2": {
+      "model": "alterna:block/snail_brown",
+      "x": 90,
+      "z": 90
+    },
+    "color=brown,hidden=true,on=south,turn=2": {
+      "model": "alterna:block/snail_brown_hidden",
+      "x": 90,
+      "z": 90
+    },
+    "color=ice,hidden=false,on=south,turn=2": {
+      "model": "alterna:block/snail_ice",
+      "x": 90,
+      "z": 90
+    },
+    "color=ice,hidden=true,on=south,turn=2": {
+      "model": "alterna:block/snail_ice_hidden",
+      "x": 90,
+      "z": 90
+    },
+    "color=teal,hidden=false,on=south,turn=2": {
+      "model": "alterna:block/snail_teal",
+      "x": 90,
+      "z": 90
+    },
+    "color=teal,hidden=true,on=south,turn=2": {
+      "model": "alterna:block/snail_teal_hidden",
+      "x": 90,
+      "z": 90
+    },
+    "color=ochre,hidden=false,on=south,turn=2": {
+      "model": "alterna:block/snail_ochre",
+      "x": 90,
+      "z": 90
+    },
+    "color=ochre,hidden=true,on=south,turn=2": {
+      "model": "alterna:block/snail_ochre_hidden",
+      "x": 90,
+      "z": 90
+    },
+    "color=gray,hidden=false,on=south,turn=2": {
+      "model": "alterna:block/snail_gray",
+      "x": 90,
+      "z": 90
+    },
+    "color=gray,hidden=true,on=south,turn=2": {
+      "model": "alterna:block/snail_gray_hidden",
+      "x": 90,
+      "z": 90
+    },
+    "color=blush,hidden=false,on=south,turn=2": {
+      "model": "alterna:block/snail_blush",
+      "x": 90,
+      "z": 90
+    },
+    "color=blush,hidden=true,on=south,turn=2": {
+      "model": "alterna:block/snail_blush_hidden",
+      "x": 90,
+      "z": 90
+    },
+    "color=mauve,hidden=false,on=south,turn=2": {
+      "model": "alterna:block/snail_mauve",
+      "x": 90,
+      "z": 90
+    },
+    "color=mauve,hidden=true,on=south,turn=2": {
+      "model": "alterna:block/snail_mauve_hidden",
+      "x": 90,
+      "z": 90
+    },
+    "color=copper,hidden=false,on=south,turn=2": {
+      "model": "alterna:block/snail_copper",
+      "x": 90,
+      "z": 90
+    },
+    "color=copper,hidden=true,on=south,turn=2": {
+      "model": "alterna:block/snail_copper_hidden",
+      "x": 90,
+      "z": 90
+    },
+    "color=brown,hidden=false,on=south,turn=3": {
+      "model": "alterna:block/snail_brown",
+      "x": 90,
+      "z": 270
+    },
+    "color=brown,hidden=true,on=south,turn=3": {
+      "model": "alterna:block/snail_brown_hidden",
+      "x": 90,
+      "z": 270
+    },
+    "color=ice,hidden=false,on=south,turn=3": {
+      "model": "alterna:block/snail_ice",
+      "x": 90,
+      "z": 270
+    },
+    "color=ice,hidden=true,on=south,turn=3": {
+      "model": "alterna:block/snail_ice_hidden",
+      "x": 90,
+      "z": 270
+    },
+    "color=teal,hidden=false,on=south,turn=3": {
+      "model": "alterna:block/snail_teal",
+      "x": 90,
+      "z": 270
+    },
+    "color=teal,hidden=true,on=south,turn=3": {
+      "model": "alterna:block/snail_teal_hidden",
+      "x": 90,
+      "z": 270
+    },
+    "color=ochre,hidden=false,on=south,turn=3": {
+      "model": "alterna:block/snail_ochre",
+      "x": 90,
+      "z": 270
+    },
+    "color=ochre,hidden=true,on=south,turn=3": {
+      "model": "alterna:block/snail_ochre_hidden",
+      "x": 90,
+      "z": 270
+    },
+    "color=gray,hidden=false,on=south,turn=3": {
+      "model": "alterna:block/snail_gray",
+      "x": 90,
+      "z": 270
+    },
+    "color=gray,hidden=true,on=south,turn=3": {
+      "model": "alterna:block/snail_gray_hidden",
+      "x": 90,
+      "z": 270
+    },
+    "color=blush,hidden=false,on=south,turn=3": {
+      "model": "alterna:block/snail_blush",
+      "x": 90,
+      "z": 270
+    },
+    "color=blush,hidden=true,on=south,turn=3": {
+      "model": "alterna:block/snail_blush_hidden",
+      "x": 90,
+      "z": 270
+    },
+    "color=mauve,hidden=false,on=south,turn=3": {
+      "model": "alterna:block/snail_mauve",
+      "x": 90,
+      "z": 270
+    },
+    "color=mauve,hidden=true,on=south,turn=3": {
+      "model": "alterna:block/snail_mauve_hidden",
+      "x": 90,
+      "z": 270
+    },
+    "color=copper,hidden=false,on=south,turn=3": {
+      "model": "alterna:block/snail_copper",
+      "x": 90,
+      "z": 270
+    },
+    "color=copper,hidden=true,on=south,turn=3": {
+      "model": "alterna:block/snail_copper_hidden",
+      "x": 90,
+      "z": 270
+    },
+    "color=brown,hidden=false,on=west,turn=0": {
+      "model": "alterna:block/snail_brown",
+      "y": 90,
+      "z": 90
+    },
+    "color=brown,hidden=true,on=west,turn=0": {
+      "model": "alterna:block/snail_brown_hidden",
+      "y": 90,
+      "z": 90
+    },
+    "color=ice,hidden=false,on=west,turn=0": {
+      "model": "alterna:block/snail_ice",
+      "y": 90,
+      "z": 90
+    },
+    "color=ice,hidden=true,on=west,turn=0": {
+      "model": "alterna:block/snail_ice_hidden",
+      "y": 90,
+      "z": 90
+    },
+    "color=teal,hidden=false,on=west,turn=0": {
+      "model": "alterna:block/snail_teal",
+      "y": 90,
+      "z": 90
+    },
+    "color=teal,hidden=true,on=west,turn=0": {
+      "model": "alterna:block/snail_teal_hidden",
+      "y": 90,
+      "z": 90
+    },
+    "color=ochre,hidden=false,on=west,turn=0": {
+      "model": "alterna:block/snail_ochre",
+      "y": 90,
+      "z": 90
+    },
+    "color=ochre,hidden=true,on=west,turn=0": {
+      "model": "alterna:block/snail_ochre_hidden",
+      "y": 90,
+      "z": 90
+    },
+    "color=gray,hidden=false,on=west,turn=0": {
+      "model": "alterna:block/snail_gray",
+      "y": 90,
+      "z": 90
+    },
+    "color=gray,hidden=true,on=west,turn=0": {
+      "model": "alterna:block/snail_gray_hidden",
+      "y": 90,
+      "z": 90
+    },
+    "color=blush,hidden=false,on=west,turn=0": {
+      "model": "alterna:block/snail_blush",
+      "y": 90,
+      "z": 90
+    },
+    "color=blush,hidden=true,on=west,turn=0": {
+      "model": "alterna:block/snail_blush_hidden",
+      "y": 90,
+      "z": 90
+    },
+    "color=mauve,hidden=false,on=west,turn=0": {
+      "model": "alterna:block/snail_mauve",
+      "y": 90,
+      "z": 90
+    },
+    "color=mauve,hidden=true,on=west,turn=0": {
+      "model": "alterna:block/snail_mauve_hidden",
+      "y": 90,
+      "z": 90
+    },
+    "color=copper,hidden=false,on=west,turn=0": {
+      "model": "alterna:block/snail_copper",
+      "y": 90,
+      "z": 90
+    },
+    "color=copper,hidden=true,on=west,turn=0": {
+      "model": "alterna:block/snail_copper_hidden",
+      "y": 90,
+      "z": 90
+    },
+    "color=brown,hidden=false,on=west,turn=1": {
+      "model": "alterna:block/snail_brown",
+      "y": 270,
+      "z": 90
+    },
+    "color=brown,hidden=true,on=west,turn=1": {
+      "model": "alterna:block/snail_brown_hidden",
+      "y": 270,
+      "z": 90
+    },
+    "color=ice,hidden=false,on=west,turn=1": {
+      "model": "alterna:block/snail_ice",
+      "y": 270,
+      "z": 90
+    },
+    "color=ice,hidden=true,on=west,turn=1": {
+      "model": "alterna:block/snail_ice_hidden",
+      "y": 270,
+      "z": 90
+    },
+    "color=teal,hidden=false,on=west,turn=1": {
+      "model": "alterna:block/snail_teal",
+      "y": 270,
+      "z": 90
+    },
+    "color=teal,hidden=true,on=west,turn=1": {
+      "model": "alterna:block/snail_teal_hidden",
+      "y": 270,
+      "z": 90
+    },
+    "color=ochre,hidden=false,on=west,turn=1": {
+      "model": "alterna:block/snail_ochre",
+      "y": 270,
+      "z": 90
+    },
+    "color=ochre,hidden=true,on=west,turn=1": {
+      "model": "alterna:block/snail_ochre_hidden",
+      "y": 270,
+      "z": 90
+    },
+    "color=gray,hidden=false,on=west,turn=1": {
+      "model": "alterna:block/snail_gray",
+      "y": 270,
+      "z": 90
+    },
+    "color=gray,hidden=true,on=west,turn=1": {
+      "model": "alterna:block/snail_gray_hidden",
+      "y": 270,
+      "z": 90
+    },
+    "color=blush,hidden=false,on=west,turn=1": {
+      "model": "alterna:block/snail_blush",
+      "y": 270,
+      "z": 90
+    },
+    "color=blush,hidden=true,on=west,turn=1": {
+      "model": "alterna:block/snail_blush_hidden",
+      "y": 270,
+      "z": 90
+    },
+    "color=mauve,hidden=false,on=west,turn=1": {
+      "model": "alterna:block/snail_mauve",
+      "y": 270,
+      "z": 90
+    },
+    "color=mauve,hidden=true,on=west,turn=1": {
+      "model": "alterna:block/snail_mauve_hidden",
+      "y": 270,
+      "z": 90
+    },
+    "color=copper,hidden=false,on=west,turn=1": {
+      "model": "alterna:block/snail_copper",
+      "y": 270,
+      "z": 90
+    },
+    "color=copper,hidden=true,on=west,turn=1": {
+      "model": "alterna:block/snail_copper_hidden",
+      "y": 270,
+      "z": 90
+    },
+    "color=brown,hidden=false,on=west,turn=2": {
+      "model": "alterna:block/snail_brown",
+      "z": 90
+    },
+    "color=brown,hidden=true,on=west,turn=2": {
+      "model": "alterna:block/snail_brown_hidden",
+      "z": 90
+    },
+    "color=ice,hidden=false,on=west,turn=2": {
+      "model": "alterna:block/snail_ice",
+      "z": 90
+    },
+    "color=ice,hidden=true,on=west,turn=2": {
+      "model": "alterna:block/snail_ice_hidden",
+      "z": 90
+    },
+    "color=teal,hidden=false,on=west,turn=2": {
+      "model": "alterna:block/snail_teal",
+      "z": 90
+    },
+    "color=teal,hidden=true,on=west,turn=2": {
+      "model": "alterna:block/snail_teal_hidden",
+      "z": 90
+    },
+    "color=ochre,hidden=false,on=west,turn=2": {
+      "model": "alterna:block/snail_ochre",
+      "z": 90
+    },
+    "color=ochre,hidden=true,on=west,turn=2": {
+      "model": "alterna:block/snail_ochre_hidden",
+      "z": 90
+    },
+    "color=gray,hidden=false,on=west,turn=2": {
+      "model": "alterna:block/snail_gray",
+      "z": 90
+    },
+    "color=gray,hidden=true,on=west,turn=2": {
+      "model": "alterna:block/snail_gray_hidden",
+      "z": 90
+    },
+    "color=blush,hidden=false,on=west,turn=2": {
+      "model": "alterna:block/snail_blush",
+      "z": 90
+    },
+    "color=blush,hidden=true,on=west,turn=2": {
+      "model": "alterna:block/snail_blush_hidden",
+      "z": 90
+    },
+    "color=mauve,hidden=false,on=west,turn=2": {
+      "model": "alterna:block/snail_mauve",
+      "z": 90
+    },
+    "color=mauve,hidden=true,on=west,turn=2": {
+      "model": "alterna:block/snail_mauve_hidden",
+      "z": 90
+    },
+    "color=copper,hidden=false,on=west,turn=2": {
+      "model": "alterna:block/snail_copper",
+      "z": 90
+    },
+    "color=copper,hidden=true,on=west,turn=2": {
+      "model": "alterna:block/snail_copper_hidden",
+      "z": 90
+    },
+    "color=brown,hidden=false,on=west,turn=3": {
+      "model": "alterna:block/snail_brown",
+      "y": 180,
+      "z": 90
+    },
+    "color=brown,hidden=true,on=west,turn=3": {
+      "model": "alterna:block/snail_brown_hidden",
+      "y": 180,
+      "z": 90
+    },
+    "color=ice,hidden=false,on=west,turn=3": {
+      "model": "alterna:block/snail_ice",
+      "y": 180,
+      "z": 90
+    },
+    "color=ice,hidden=true,on=west,turn=3": {
+      "model": "alterna:block/snail_ice_hidden",
+      "y": 180,
+      "z": 90
+    },
+    "color=teal,hidden=false,on=west,turn=3": {
+      "model": "alterna:block/snail_teal",
+      "y": 180,
+      "z": 90
+    },
+    "color=teal,hidden=true,on=west,turn=3": {
+      "model": "alterna:block/snail_teal_hidden",
+      "y": 180,
+      "z": 90
+    },
+    "color=ochre,hidden=false,on=west,turn=3": {
+      "model": "alterna:block/snail_ochre",
+      "y": 180,
+      "z": 90
+    },
+    "color=ochre,hidden=true,on=west,turn=3": {
+      "model": "alterna:block/snail_ochre_hidden",
+      "y": 180,
+      "z": 90
+    },
+    "color=gray,hidden=false,on=west,turn=3": {
+      "model": "alterna:block/snail_gray",
+      "y": 180,
+      "z": 90
+    },
+    "color=gray,hidden=true,on=west,turn=3": {
+      "model": "alterna:block/snail_gray_hidden",
+      "y": 180,
+      "z": 90
+    },
+    "color=blush,hidden=false,on=west,turn=3": {
+      "model": "alterna:block/snail_blush",
+      "y": 180,
+      "z": 90
+    },
+    "color=blush,hidden=true,on=west,turn=3": {
+      "model": "alterna:block/snail_blush_hidden",
+      "y": 180,
+      "z": 90
+    },
+    "color=mauve,hidden=false,on=west,turn=3": {
+      "model": "alterna:block/snail_mauve",
+      "y": 180,
+      "z": 90
+    },
+    "color=mauve,hidden=true,on=west,turn=3": {
+      "model": "alterna:block/snail_mauve_hidden",
+      "y": 180,
+      "z": 90
+    },
+    "color=copper,hidden=false,on=west,turn=3": {
+      "model": "alterna:block/snail_copper",
+      "y": 180,
+      "z": 90
+    },
+    "color=copper,hidden=true,on=west,turn=3": {
+      "model": "alterna:block/snail_copper_hidden",
+      "y": 180,
+      "z": 90
+    },
+    "color=brown,hidden=false,on=east,turn=0": {
+      "model": "alterna:block/snail_brown",
+      "y": 270,
+      "z": 270
+    },
+    "color=brown,hidden=true,on=east,turn=0": {
+      "model": "alterna:block/snail_brown_hidden",
+      "y": 270,
+      "z": 270
+    },
+    "color=ice,hidden=false,on=east,turn=0": {
+      "model": "alterna:block/snail_ice",
+      "y": 270,
+      "z": 270
+    },
+    "color=ice,hidden=true,on=east,turn=0": {
+      "model": "alterna:block/snail_ice_hidden",
+      "y": 270,
+      "z": 270
+    },
+    "color=teal,hidden=false,on=east,turn=0": {
+      "model": "alterna:block/snail_teal",
+      "y": 270,
+      "z": 270
+    },
+    "color=teal,hidden=true,on=east,turn=0": {
+      "model": "alterna:block/snail_teal_hidden",
+      "y": 270,
+      "z": 270
+    },
+    "color=ochre,hidden=false,on=east,turn=0": {
+      "model": "alterna:block/snail_ochre",
+      "y": 270,
+      "z": 270
+    },
+    "color=ochre,hidden=true,on=east,turn=0": {
+      "model": "alterna:block/snail_ochre_hidden",
+      "y": 270,
+      "z": 270
+    },
+    "color=gray,hidden=false,on=east,turn=0": {
+      "model": "alterna:block/snail_gray",
+      "y": 270,
+      "z": 270
+    },
+    "color=gray,hidden=true,on=east,turn=0": {
+      "model": "alterna:block/snail_gray_hidden",
+      "y": 270,
+      "z": 270
+    },
+    "color=blush,hidden=false,on=east,turn=0": {
+      "model": "alterna:block/snail_blush",
+      "y": 270,
+      "z": 270
+    },
+    "color=blush,hidden=true,on=east,turn=0": {
+      "model": "alterna:block/snail_blush_hidden",
+      "y": 270,
+      "z": 270
+    },
+    "color=mauve,hidden=false,on=east,turn=0": {
+      "model": "alterna:block/snail_mauve",
+      "y": 270,
+      "z": 270
+    },
+    "color=mauve,hidden=true,on=east,turn=0": {
+      "model": "alterna:block/snail_mauve_hidden",
+      "y": 270,
+      "z": 270
+    },
+    "color=copper,hidden=false,on=east,turn=0": {
+      "model": "alterna:block/snail_copper",
+      "y": 270,
+      "z": 270
+    },
+    "color=copper,hidden=true,on=east,turn=0": {
+      "model": "alterna:block/snail_copper_hidden",
+      "y": 270,
+      "z": 270
+    },
+    "color=brown,hidden=false,on=east,turn=1": {
+      "model": "alterna:block/snail_brown",
+      "y": 90,
+      "z": 270
+    },
+    "color=brown,hidden=true,on=east,turn=1": {
+      "model": "alterna:block/snail_brown_hidden",
+      "y": 90,
+      "z": 270
+    },
+    "color=ice,hidden=false,on=east,turn=1": {
+      "model": "alterna:block/snail_ice",
+      "y": 90,
+      "z": 270
+    },
+    "color=ice,hidden=true,on=east,turn=1": {
+      "model": "alterna:block/snail_ice_hidden",
+      "y": 90,
+      "z": 270
+    },
+    "color=teal,hidden=false,on=east,turn=1": {
+      "model": "alterna:block/snail_teal",
+      "y": 90,
+      "z": 270
+    },
+    "color=teal,hidden=true,on=east,turn=1": {
+      "model": "alterna:block/snail_teal_hidden",
+      "y": 90,
+      "z": 270
+    },
+    "color=ochre,hidden=false,on=east,turn=1": {
+      "model": "alterna:block/snail_ochre",
+      "y": 90,
+      "z": 270
+    },
+    "color=ochre,hidden=true,on=east,turn=1": {
+      "model": "alterna:block/snail_ochre_hidden",
+      "y": 90,
+      "z": 270
+    },
+    "color=gray,hidden=false,on=east,turn=1": {
+      "model": "alterna:block/snail_gray",
+      "y": 90,
+      "z": 270
+    },
+    "color=gray,hidden=true,on=east,turn=1": {
+      "model": "alterna:block/snail_gray_hidden",
+      "y": 90,
+      "z": 270
+    },
+    "color=blush,hidden=false,on=east,turn=1": {
+      "model": "alterna:block/snail_blush",
+      "y": 90,
+      "z": 270
+    },
+    "color=blush,hidden=true,on=east,turn=1": {
+      "model": "alterna:block/snail_blush_hidden",
+      "y": 90,
+      "z": 270
+    },
+    "color=mauve,hidden=false,on=east,turn=1": {
+      "model": "alterna:block/snail_mauve",
+      "y": 90,
+      "z": 270
+    },
+    "color=mauve,hidden=true,on=east,turn=1": {
+      "model": "alterna:block/snail_mauve_hidden",
+      "y": 90,
+      "z": 270
+    },
+    "color=copper,hidden=false,on=east,turn=1": {
+      "model": "alterna:block/snail_copper",
+      "y": 90,
+      "z": 270
+    },
+    "color=copper,hidden=true,on=east,turn=1": {
+      "model": "alterna:block/snail_copper_hidden",
+      "y": 90,
+      "z": 270
+    },
+    "color=brown,hidden=false,on=east,turn=2": {
+      "model": "alterna:block/snail_brown",
+      "z": 270
+    },
+    "color=brown,hidden=true,on=east,turn=2": {
+      "model": "alterna:block/snail_brown_hidden",
+      "z": 270
+    },
+    "color=ice,hidden=false,on=east,turn=2": {
+      "model": "alterna:block/snail_ice",
+      "z": 270
+    },
+    "color=ice,hidden=true,on=east,turn=2": {
+      "model": "alterna:block/snail_ice_hidden",
+      "z": 270
+    },
+    "color=teal,hidden=false,on=east,turn=2": {
+      "model": "alterna:block/snail_teal",
+      "z": 270
+    },
+    "color=teal,hidden=true,on=east,turn=2": {
+      "model": "alterna:block/snail_teal_hidden",
+      "z": 270
+    },
+    "color=ochre,hidden=false,on=east,turn=2": {
+      "model": "alterna:block/snail_ochre",
+      "z": 270
+    },
+    "color=ochre,hidden=true,on=east,turn=2": {
+      "model": "alterna:block/snail_ochre_hidden",
+      "z": 270
+    },
+    "color=gray,hidden=false,on=east,turn=2": {
+      "model": "alterna:block/snail_gray",
+      "z": 270
+    },
+    "color=gray,hidden=true,on=east,turn=2": {
+      "model": "alterna:block/snail_gray_hidden",
+      "z": 270
+    },
+    "color=blush,hidden=false,on=east,turn=2": {
+      "model": "alterna:block/snail_blush",
+      "z": 270
+    },
+    "color=blush,hidden=true,on=east,turn=2": {
+      "model": "alterna:block/snail_blush_hidden",
+      "z": 270
+    },
+    "color=mauve,hidden=false,on=east,turn=2": {
+      "model": "alterna:block/snail_mauve",
+      "z": 270
+    },
+    "color=mauve,hidden=true,on=east,turn=2": {
+      "model": "alterna:block/snail_mauve_hidden",
+      "z": 270
+    },
+    "color=copper,hidden=false,on=east,turn=2": {
+      "model": "alterna:block/snail_copper",
+      "z": 270
+    },
+    "color=copper,hidden=true,on=east,turn=2": {
+      "model": "alterna:block/snail_copper_hidden",
+      "z": 270
+    },
+    "color=brown,hidden=false,on=east,turn=3": {
+      "model": "alterna:block/snail_brown",
+      "y": 180,
+      "z": 270
+    },
+    "color=brown,hidden=true,on=east,turn=3": {
+      "model": "alterna:block/snail_brown_hidden",
+      "y": 180,
+      "z": 270
+    },
+    "color=ice,hidden=false,on=east,turn=3": {
+      "model": "alterna:block/snail_ice",
+      "y": 180,
+      "z": 270
+    },
+    "color=ice,hidden=true,on=east,turn=3": {
+      "model": "alterna:block/snail_ice_hidden",
+      "y": 180,
+      "z": 270
+    },
+    "color=teal,hidden=false,on=east,turn=3": {
+      "model": "alterna:block/snail_teal",
+      "y": 180,
+      "z": 270
+    },
+    "color=teal,hidden=true,on=east,turn=3": {
+      "model": "alterna:block/snail_teal_hidden",
+      "y": 180,
+      "z": 270
+    },
+    "color=ochre,hidden=false,on=east,turn=3": {
+      "model": "alterna:block/snail_ochre",
+      "y": 180,
+      "z": 270
+    },
+    "color=ochre,hidden=true,on=east,turn=3": {
+      "model": "alterna:block/snail_ochre_hidden",
+      "y": 180,
+      "z": 270
+    },
+    "color=gray,hidden=false,on=east,turn=3": {
+      "model": "alterna:block/snail_gray",
+      "y": 180,
+      "z": 270
+    },
+    "color=gray,hidden=true,on=east,turn=3": {
+      "model": "alterna:block/snail_gray_hidden",
+      "y": 180,
+      "z": 270
+    },
+    "color=blush,hidden=false,on=east,turn=3": {
+      "model": "alterna:block/snail_blush",
+      "y": 180,
+      "z": 270
+    },
+    "color=blush,hidden=true,on=east,turn=3": {
+      "model": "alterna:block/snail_blush_hidden",
+      "y": 180,
+      "z": 270
+    },
+    "color=mauve,hidden=false,on=east,turn=3": {
+      "model": "alterna:block/snail_mauve",
+      "y": 180,
+      "z": 270
+    },
+    "color=mauve,hidden=true,on=east,turn=3": {
+      "model": "alterna:block/snail_mauve_hidden",
+      "y": 180,
+      "z": 270
+    },
+    "color=copper,hidden=false,on=east,turn=3": {
+      "model": "alterna:block/snail_copper",
+      "y": 180,
+      "z": 270
+    },
+    "color=copper,hidden=true,on=east,turn=3": {
+      "model": "alterna:block/snail_copper_hidden",
+      "y": 180,
+      "z": 270
+    }
+  }
+}

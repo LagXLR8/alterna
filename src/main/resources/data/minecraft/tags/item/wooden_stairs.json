@@ -1,7 +1,10 @@
 {
   "replace": false,
   "values": [
+    "alterna:hoarwood_stairs",
+    "alterna:sangfir_stairs",
     "alterna:goblet_stairs",
-    "alterna:canopra_stairs"
+    "alterna:canopra_stairs",
+    "alterna:weavecap_stairs"
   ]
 }

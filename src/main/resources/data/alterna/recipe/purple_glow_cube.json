@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:glowstone_dust",
+    "minecraft:glass",
+    "minecraft:purple_dye"
+  ],
+  "result": {
+    "count": 4,
+    "id": "alterna:purple_glow_cube"
+  }
+}

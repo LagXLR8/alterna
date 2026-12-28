@@ -1,7 +1,10 @@
 {
   "replace": false,
   "values": [
+    "alterna:hoarwood_door",
+    "alterna:sangfir_door",
     "alterna:goblet_door",
-    "alterna:canopra_door"
+    "alterna:canopra_door",
+    "alterna:weavecap_door"
   ]
 }

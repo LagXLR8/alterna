@@ -1,0 +1,26 @@
+{
+  "values": [
+    "#minecraft:meat",
+    "#minecraft:fishes",
+    "alterna:raw_crag_shank",
+    "alterna:cooked_crag_shank",
+    "alterna:raw_fish",
+    "alterna:cooked_fish",
+    {
+      "id": "#c:foods/raw_meat",
+      "required": false
+    },
+    {
+      "id": "#c:foods/cooked_meat",
+      "required": false
+    },
+    {
+      "id": "#c:foods/raw_fish",
+      "required": false
+    },
+    {
+      "id": "#c:foods/cooked_fish",
+      "required": false
+    }
+  ]
+}

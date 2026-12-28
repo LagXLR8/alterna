@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "alterna:block/raw_concrete",
+    "side": "alterna:block/raw_concrete",
+    "top": "alterna:block/raw_concrete"
+  }
+}

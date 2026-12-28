@@ -1,0 +1,76 @@
+{
+  "textures": {
+    "e": "alterna:block/raptor_egg",
+    "particle": "alterna:block/raptor_egg"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        1,
+        9
+      ],
+      "to": [
+        8,
+        7,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#e",
+          "uv": [
+            8,
+            4,
+            12,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#e",
+          "uv": [
+            8,
+            4,
+            12,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#e",
+          "uv": [
+            8,
+            4,
+            12,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#e",
+          "uv": [
+            8,
+            4,
+            12,
+            10
+          ]
+        },
+        "up": {
+          "texture": "#e",
+          "uv": [
+            8,
+            4,
+            12,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#e",
+          "uv": [
+            8,
+            4,
+            12,
+            8
+          ]
+        }
+      }
+    }
+  ]
+}

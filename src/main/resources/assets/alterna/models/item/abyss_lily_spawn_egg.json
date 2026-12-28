@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "alterna:item/abyss_lily_spawn_egg"
+  }
+}

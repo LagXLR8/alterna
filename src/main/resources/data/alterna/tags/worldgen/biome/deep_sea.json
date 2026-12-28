@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "alterna:colossal_kelp_forest",
+    "alterna:seagrass_meadow",
+    "alterna:plate_reef",
+    "alterna:tube_flats",
+    "alterna:canopra_forest",
+    "alterna:jade_grotto",
+    "alterna:smoker_fields",
+    "alterna:leviathan_grave",
+    "alterna:ember_rift",
+    "alterna:flooded_tunnels"
+  ]
+}

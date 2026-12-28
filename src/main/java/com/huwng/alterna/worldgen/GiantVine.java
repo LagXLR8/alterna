@@ -1,6 +1,10 @@
 package com.huwng.alterna.worldgen;
 
+import com.huwng.alterna.entity.ModEntities;
+import com.huwng.alterna.entity.wyrm.VinewyrmEntity;
 import net.minecraft.core.BlockPos;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
@@ -43,8 +47,10 @@ public final class GiantVine {
     }
 
     private static final double STEP = 0.6; // Step size along line segments
+    private static final double WYRM_TOP = 30.0, WYRM_SPACING = 70.0;
     private final List<List<VineNode>> polylines; // Main path + sub-branches
     private final List<GiantFruitPoint> fruitPoints; // Hanging giant fruits
+    private final List<VineNode> wyrmHomes; // Where its one or two Vinewyrms live
     private final double radius;
     private final long seed;
 
@@ -79,6 +85,8 @@ public final class GiantVine {
             }
         }
 
+        this.wyrmHomes = pickWyrmHomes();
+
         double margin = radius + 6.0;
         this.minChunkX = ((int) Math.floor(loX - margin)) >> 4;
         this.maxChunkX = ((int) Math.ceil(hiX + margin)) >> 4;
@@ -110,6 +118,40 @@ public final class GiantVine {
         for (GiantFruitPoint fruit : fruitPoints) {
             placeFruit(level, fruit, chunkMinX, chunkMaxX, chunkMinZ, chunkMaxZ);
         }
+
+        // 3. Vinewyrms, next to the fruit they eat
+        for (VineNode home : wyrmHomes) {
+            int hx = (int) Math.floor(home.x), hz = (int) Math.floor(home.z);
+            if (hx >= chunkMinX && hx <= chunkMaxX && hz >= chunkMinZ && hz <= chunkMaxZ) {
+                placeWyrm(level, home);
+            }
+        }
+    }
+
+    /** One or two spots far apart on this vine. Uses its own random numbers, so the rest of the world stays as it was. */
+    private List<VineNode> pickWyrmHomes() {
+        List<VineNode> spots = new ArrayList<>();
+        for (GiantFruitPoint f : fruitPoints) {
+            if (f.y < WYRM_TOP) spots.add(new VineNode(f.x, f.y + 2.0, f.z, false));
+        }
+        List<VineNode> homes = new ArrayList<>();
+        RandomSource random = RandomSource.create(seed ^ 0x51155042A1L);
+        int wanted = 1 + random.nextInt(2);
+        for (int tries = 0; tries < 24 && homes.size() < wanted && !spots.isEmpty(); tries++) {
+            VineNode spot = spots.get(random.nextInt(spots.size()));
+            boolean apart = true;
+            for (VineNode other : homes) apart &= Math.abs(other.y - spot.y) > WYRM_SPACING;
+            if (apart) homes.add(spot);
+        }
+        return homes;
+    }
+
+    private static void placeWyrm(WorldGenLevel level, VineNode home) {
+        VinewyrmEntity wyrm = ModEntities.VINEWYRM.get().create(level.getLevel(), EntitySpawnReason.CHUNK_GENERATION);
+        if (wyrm == null) return;
+        wyrm.bornOnVine();
+        wyrm.snapTo(home.x, home.y, home.z, 0.0F, 0.0F);
+        level.addFreshEntityWithPassengers(wyrm);
     }
 
     private void stampSegment(WorldGenLevel level, VineNode from, VineNode to,

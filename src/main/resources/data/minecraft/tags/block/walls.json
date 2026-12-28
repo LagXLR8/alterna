@@ -12,6 +12,11 @@
     "alterna:serpentinite_brick_wall",
     "alterna:trench_stone_wall",
     "alterna:polished_trench_stone_wall",
-    "alterna:trench_stone_brick_wall"
+    "alterna:trench_stone_brick_wall",
+    "alterna:plaster_concrete_wall",
+    "alterna:dark_panel_concrete_wall",
+    "alterna:light_panel_concrete_wall",
+    "alterna:raw_concrete_wall",
+    "alterna:smooth_concrete_wall"
   ]
 }

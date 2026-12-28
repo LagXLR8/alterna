@@ -1,0 +1,7 @@
+{
+  "parent": "alterna:block/snail",
+  "textures": {
+    "t": "alterna:block/snail_teal",
+    "particle": "alterna:block/snail_teal"
+  }
+}

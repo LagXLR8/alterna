@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "alterna:block/cold_coral_shelf"
+    },
+    "facing=east": {
+      "model": "alterna:block/cold_coral_shelf",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "alterna:block/cold_coral_shelf",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "alterna:block/cold_coral_shelf",
+      "y": 270
+    }
+  }
+}

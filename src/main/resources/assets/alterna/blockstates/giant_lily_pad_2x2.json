@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,x=0,z=0": {
+      "model": "alterna:block/giant_lily_pad_2x2/0_0"
+    },
+    "facing=east,x=0,z=0": {
+      "model": "alterna:block/giant_lily_pad_2x2/0_1",
+      "y": 90
+    },
+    "facing=south,x=0,z=0": {
+      "model": "alterna:block/giant_lily_pad_2x2/1_1",
+      "y": 180
+    },
+    "facing=west,x=0,z=0": {
+      "model": "alterna:block/giant_lily_pad_2x2/1_0",
+      "y": 270
+    },
+    "facing=north,x=0,z=1": {
+      "model": "alterna:block/giant_lily_pad_2x2/0_1"
+    },
+    "facing=east,x=0,z=1": {
+      "model": "alterna:block/giant_lily_pad_2x2/1_1",
+      "y": 90
+    },
+    "facing=south,x=0,z=1": {
+      "model": "alterna:block/giant_lily_pad_2x2/1_0",
+      "y": 180
+    },
+    "facing=west,x=0,z=1": {
+      "model": "alterna:block/giant_lily_pad_2x2/0_0",
+      "y": 270
+    },
+    "facing=north,x=1,z=0": {
+      "model": "alterna:block/giant_lily_pad_2x2/1_0"
+    },
+    "facing=east,x=1,z=0": {
+      "model": "alterna:block/giant_lily_pad_2x2/0_0",
+      "y": 90
+    },
+    "facing=south,x=1,z=0": {
+      "model": "alterna:block/giant_lily_pad_2x2/0_1",
+      "y": 180
+    },
+    "facing=west,x=1,z=0": {
+      "model": "alterna:block/giant_lily_pad_2x2/1_1",
+      "y": 270
+    },
+    "facing=north,x=1,z=1": {
+      "model": "alterna:block/giant_lily_pad_2x2/1_1"
+    },
+    "facing=east,x=1,z=1": {
+      "model": "alterna:block/giant_lily_pad_2x2/1_0",
+      "y": 90
+    },
+    "facing=south,x=1,z=1": {
+      "model": "alterna:block/giant_lily_pad_2x2/0_0",
+      "y": 180
+    },
+    "facing=west,x=1,z=1": {
+      "model": "alterna:block/giant_lily_pad_2x2/0_1",
+      "y": 270
+    }
+  }
+}

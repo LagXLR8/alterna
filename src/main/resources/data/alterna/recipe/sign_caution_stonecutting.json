@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "#alterna:warning_signs",
+  "result": {
+    "count": 1,
+    "id": "alterna:sign_caution"
+  }
+}

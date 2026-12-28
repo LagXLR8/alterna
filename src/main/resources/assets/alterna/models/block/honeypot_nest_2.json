@@ -1,0 +1,82 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "s": "alterna:block/honeypot_nest_side",
+    "t": "alterna:block/honeypot_nest_top",
+    "b": "alterna:block/honeypot_nest_bottom",
+    "particle": "alterna:block/honeypot_nest_bottom",
+    "h": "alterna:block/honeypot_nest_honey2"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#s",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#s",
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#s",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#s",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#t",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#b",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "light_emission": 14,
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#h",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#h",
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#h",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#h",
+          "cullface": "west"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "odd=false,part=0": {
+      "model": "alterna:block/giant_pale_seagrass_base_a"
+    },
+    "odd=true,part=0": {
+      "model": "alterna:block/giant_pale_seagrass_base_b"
+    },
+    "odd=false,part=1": {
+      "model": "alterna:block/giant_pale_seagrass_mid_a"
+    },
+    "odd=true,part=1": {
+      "model": "alterna:block/giant_pale_seagrass_mid_b"
+    },
+    "odd=false,part=2": {
+      "model": "alterna:block/giant_pale_seagrass_tip_a"
+    },
+    "odd=true,part=2": {
+      "model": "alterna:block/giant_pale_seagrass_tip_b"
+    }
+  }
+}

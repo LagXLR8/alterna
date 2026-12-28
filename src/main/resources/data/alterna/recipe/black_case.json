@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:chest",
+    "minecraft:iron_ingot",
+    "minecraft:black_dye"
+  ],
+  "result": {
+    "count": 1,
+    "id": "alterna:black_case"
+  }
+}

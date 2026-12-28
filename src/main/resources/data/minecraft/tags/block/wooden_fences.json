@@ -1,7 +1,10 @@
 {
   "replace": false,
   "values": [
+    "alterna:hoarwood_fence",
+    "alterna:sangfir_fence",
     "alterna:goblet_fence",
-    "alterna:canopra_fence"
+    "alterna:canopra_fence",
+    "alterna:weavecap_fence"
   ]
 }

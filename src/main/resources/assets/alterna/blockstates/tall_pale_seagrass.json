@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "alterna:block/tall_pale_seagrass_bottom"
+    },
+    "half=upper": {
+      "model": "alterna:block/tall_pale_seagrass_top"
+    }
+  }
+}

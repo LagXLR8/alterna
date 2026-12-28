@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "alterna:hoarwood_trapdoor"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "alterna:blocks/hoarwood_trapdoor"
+}

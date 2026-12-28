@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "alterna:block/giant_kelp_stem",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "alterna:block/giant_kelp_stem"
+    },
+    "axis=z": {
+      "model": "alterna:block/giant_kelp_stem",
+      "x": 90
+    }
+  }
+}

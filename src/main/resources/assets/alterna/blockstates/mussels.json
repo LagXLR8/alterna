@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "alterna:block/mussels"
+    },
+    "facing=down": {
+      "model": "alterna:block/mussels",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "alterna:block/mussels",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "alterna:block/mussels",
+      "x": 90,
+      "y": 180
+    },
+    "facing=east": {
+      "model": "alterna:block/mussels",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west": {
+      "model": "alterna:block/mussels",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

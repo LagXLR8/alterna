@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "alterna:cold_coral_shelf"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "alterna:blocks/cold_coral_shelf"
+}

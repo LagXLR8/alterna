@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:glowstone_dust",
+    "minecraft:glass",
+    "minecraft:lime_dye"
+  ],
+  "result": {
+    "count": 4,
+    "id": "alterna:lime_glow_cube"
+  }
+}

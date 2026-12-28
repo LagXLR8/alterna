@@ -24,6 +24,8 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
+import com.huwng.alterna.worldgen.sea.DeepSea;
+
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -92,20 +94,11 @@ import java.util.List;
  * hard step. Wall roughness/crumble amplitude ramp down and coherent-
  * noise sandstone patches ramp up across that band, so the texture
  * reads as a gradual weathering-into-buffer instead of a seam.
- * - BOTTOM FILL: the very bottom of the main crack (only the main
- * segment ever reaches this deep - see allowBelowBedrock) is no longer
- * left as open void. From the floor up it is filled with a fixed
- * stack: a 3-block bedrock floor, then a band of obsidian, then a
- * band of lava, then a thin band of magma block, then a second thin
- * obsidian cap, and above that a column of water reaching all the way
- * up to BOTTOM_FILL_WATER_TOP_Y. Only the thicknesses of the
- * obsidian/lava/magma bands are randomized per-crack (within fixed
- * ranges); the bedrock floor and the top water boundary are fixed.
- * See buildSegment() for how the band boundaries are computed and
- * bottomFillBlock() for how a given Y is mapped to a block. This only
- * ever overrides what would otherwise be carved to AIR inside the
- * core cross-section (coreDist <= mSq) - it does not touch the
- * sandstone buffer or the bedrock safety wall on the sides.
+ * - DEEP SEA: below BOTTOM_FILL_WATER_TOP_Y the main crack (the only segment
+ * that reaches this deep - see allowBelowBedrock) is filled with water. This
+ * class carves its walls down to DeepSea.ROCK_TOP; the sea floor, the
+ * flooded caves underneath and everything growing there live in the package
+ * worldgen.sea.
  *
  * SANDSTONE/BEDROCK CONTAINMENT FIX: the below-bedrock sandstone buffer
  * and bedrock safety wall must be sized from effectiveHalfWidth (the
@@ -202,7 +195,9 @@ public class GiantCrackParams {
 
     private static final double BEDROCK_WALL_OFFSET = 20.0;
     private static final double BEDROCK_WALL_THICKNESS = 4.0; // 12-block thick solid Bedrock wall
-    private static final double MAX_EXPANSION_MARGIN = 70.0; // Cavern wall flares out +70 blocks below Y=-350
+    // Cavern wall flares out below Y=-350, and once more below the Fungite Bays
+    private static final double UPPER_EXPANSION = 70.0, LOWER_EXPANSION = 60.0;
+    private static final double MAX_EXPANSION_MARGIN = UPPER_EXPANSION + LOWER_EXPANSION;
     private static final double MAX_OUTWARD_MARGIN = MAX_EXPANSION_MARGIN + BEDROCK_WALL_OFFSET
             + BEDROCK_WALL_THICKNESS;
 
@@ -225,6 +220,10 @@ public class GiantCrackParams {
     // Combined worst-case multiplier used for reach/bounding-box math -
     // angular harmonic clamp stacked with the max roughness boost.
     private static final double EFFECTIVE_MAX_MULTIPLIER = HARMONIC_MAX_MULTIPLIER * ROUGHNESS_MAX_BOOST;
+
+    // Largest possible |roughness| in carveLayer, rounded up a hair so the early
+    // tests built on it can never disagree with the exact math.
+    private static final double ROUGHNESS_BOUND = ROUGHNESS_COARSE_AMPLITUDE + ROUGHNESS_FINE_AMPLITUDE + 1.0E-4;
 
     // ---- Crumbled / eroded edge band (above the void boundary only) ----
     private static final double EDGE_BAND_OUTER = 1.20; // as a multiple of the core boundary's mSq
@@ -280,25 +279,7 @@ public class GiantCrackParams {
     private static final double SANDSTONE_TRANSITION_HEIGHT = 24.0;
     private static final double SANDSTONE_BLEND_NOISE_SCALE = 6.0; // clumpiness of the transition patches
 
-    // ---- BOTTOM FILL: fixed floor/lava-lake stack at the very base of the
-    // main crack (only the main segment ever reaches this deep - see
-    // allowBelowBedrock). Only overrides blocks that would otherwise be
-    // carved to AIR inside the core cross-section; the sandstone buffer and
-    // bedrock safety wall on the sides are untouched. Built bottom-up:
-    // [bedrock floor] -> [obsidian] -> [lava] -> [magma] -> [obsidian]
-    // -> [water, all the way up to BOTTOM_FILL_WATER_TOP_Y]
-    // Only the middle three band thicknesses are randomized per-crack; the
-    // bedrock floor thickness and the water's top boundary are fixed. ----
-    private static final int BOTTOM_BEDROCK_THICKNESS = 3;
-    private static final int BOTTOM_OBSIDIAN1_MIN_THICKNESS = 5;
-    private static final int BOTTOM_OBSIDIAN1_MAX_THICKNESS = 10;
-    private static final int BOTTOM_LAVA_MIN_THICKNESS = 15;
-    private static final int BOTTOM_LAVA_MAX_THICKNESS = 20;
-    private static final int BOTTOM_MAGMA_MIN_THICKNESS = 2;
-    private static final int BOTTOM_MAGMA_MAX_THICKNESS = 5;
-    private static final int BOTTOM_OBSIDIAN2_THICKNESS = 2;
-    // Water fills from the top of the second obsidian cap up to this Y,
-    // wherever that lands within the crack's own core cross-section.
+    // Surface of the deep sea filling the bottom of the main crack.
     private static final int BOTTOM_FILL_WATER_TOP_Y = -350;
 
     // ---- GOBLET TREE ANCHORING ----
@@ -433,10 +414,13 @@ public class GiantCrackParams {
         int depth = FIXED_DEPTH;
         double halfLength = MIN_HALF_LENGTH + random.nextDouble() * (MAX_HALF_LENGTH - MIN_HALF_LENGTH);
         double narrowFraction = MIN_NARROW_FRACTION + random.nextDouble() * (MAX_NARROW_FRACTION - MIN_NARROW_FRACTION);
+        // FIXED SCALE: every main crack is the biggest size (the draws above are kept so the RNG sequence is unchanged)
+        halfLength = MAX_HALF_LENGTH;
+        narrowFraction = MIN_NARROW_FRACTION;
         double orientationAngle = random.nextDouble() * Math.PI;
 
         Segment main = buildSegment(random, origin, depth, halfLength, orientationAngle, narrowFraction,
-                true, MAX_PATH_OFFSET);
+                true, MAX_PATH_OFFSET, null);
 
         int branchCount = MIN_BRANCHES + random.nextInt(MAX_BRANCHES - MIN_BRANCHES + 1);
         Segment[] branches = new Segment[branchCount];
@@ -482,6 +466,57 @@ public class GiantCrackParams {
         return nearestOrigin;
     }
 
+    /** Debug helper: centre of the nearest Fungite Bay (null if none within the search radius). */
+    public static BlockPos findNearestFungiteBay(net.minecraft.world.level.Level level, BlockPos playerPos, int cellSearchRadius) {
+        if (!(level instanceof net.minecraft.server.level.ServerLevel serverLevel)) return null;
+        long seed = serverLevel.getSeed();
+        int centerCellX = Math.floorDiv(playerPos.getX() >> 4, CELL_SIZE_CHUNKS);
+        int centerCellZ = Math.floorDiv(playerPos.getZ() >> 4, CELL_SIZE_CHUNKS);
+        BlockPos best = null;
+        double bestD = Double.MAX_VALUE;
+        for (int cx = centerCellX - cellSearchRadius; cx <= centerCellX + cellSearchRadius; cx++) {
+            for (int cz = centerCellZ - cellSearchRadius; cz <= centerCellZ + cellSearchRadius; cz++) {
+                GiantCrackParams params = forCell(seed, cx, cz);
+                if (params == null) continue;
+                for (FungiteBay bay : fungiteBays(params.main)) {
+                    BlockPos c = bay.center();
+                    double d = c.distSqr(playerPos);
+                    if (d < bestD) { bestD = d; best = c; }
+                }
+            }
+        }
+        return best;
+    }
+
+    /** Debug: re-run the nearest bay's generation on already-loaded chunks of a live world. Returns chunks done. */
+    public static int regenNearestFungiteBay(net.minecraft.server.level.ServerLevel level, BlockPos playerPos) {
+        long seed = level.getSeed();
+        int ccx = Math.floorDiv(playerPos.getX() >> 4, CELL_SIZE_CHUNKS);
+        int ccz = Math.floorDiv(playerPos.getZ() >> 4, CELL_SIZE_CHUNKS);
+        FungiteBay best = null; Segment bestSeg = null;
+        double bestD = Double.MAX_VALUE;
+        for (int cx = ccx - 3; cx <= ccx + 3; cx++) for (int cz = ccz - 3; cz <= ccz + 3; cz++) {
+            GiantCrackParams params = forCell(seed, cx, cz);
+            if (params == null) continue;
+            for (FungiteBay bay : fungiteBays(params.main)) {
+                double d = bay.center().distSqr(playerPos);
+                if (d < bestD) { bestD = d; best = bay; bestSeg = params.main; }
+            }
+        }
+        if (best == null) return -1;
+        final Segment seg = bestSeg;
+        int done = 0;
+        for (int x = best.minChunkX(); x <= best.maxChunkX(); x++) for (int z = best.minChunkZ(); z <= best.maxChunkZ(); z++) {
+            ChunkPos cp = new ChunkPos(x, z);
+            if (!best.mightAffect(cp)) continue;
+            level.getChunk(x, z); // force-load / generate
+            best.generate(level, cp, (bx, by, bz) -> cavernContains(seg, bx, by, bz, null),
+                        (rx, ry, rz) -> pickWallRock(rx, ry, rz, seg.roughnessSeed ^ 0xC0FFEE77B0B0B0B0L));
+            done++;
+        }
+        return done;
+    }
+
     private static Segment buildBranch(RandomSource random, Segment main) {
         double tBranch = MIN_BRANCH_T + random.nextDouble() * (MAX_BRANCH_T - MIN_BRANCH_T);
         int branchStartLayer = (int) (tBranch * (main.depth - 1));
@@ -512,13 +547,14 @@ public class GiantCrackParams {
         double branchPathWander = Math.min(MAX_PATH_OFFSET * 0.6, branchHalfLength * 0.3);
 
         return buildSegment(random, branchOrigin, branchDepth, branchHalfLength, branchOrientation,
-                BRANCH_NARROW_FRACTION, false, branchPathWander);
+                BRANCH_NARROW_FRACTION, false, branchPathWander, main.rimstoneGrove);
     }
 
     private static Segment buildSegment(RandomSource random, BlockPos origin, int depth, double halfLength,
             double orientationAngle, double narrowFraction, boolean allowBelowBedrock,
-            double pathWanderMax) {
+            double pathWanderMax, RimstoneGrove mainGrove) {
         double widthFraction = MIN_WIDTH_FRACTION + random.nextDouble() * (MAX_WIDTH_FRACTION - MIN_WIDTH_FRACTION);
+        if (allowBelowBedrock) widthFraction = MAX_WIDTH_FRACTION; // fixed scale for the main crack
         double halfWidth = Math.max(MIN_HALF_WIDTH_FLOOR, halfLength * widthFraction);
         double bulgeAmplitude = MIN_BULGE_AMPLITUDE + random.nextDouble() * (MAX_BULGE_AMPLITUDE - MIN_BULGE_AMPLITUDE);
         double bulgePhase = random.nextDouble() * Math.PI * 2.0;
@@ -554,36 +590,17 @@ public class GiantCrackParams {
         long roughnessSeed = random.nextLong();
         long crumbleSeed = random.nextLong();
 
-        // BOTTOM FILL band boundaries - only computed for the main segment
-        // (allowBelowBedrock == true); branches never reach this deep so
-        // they keep the "no fill, just void" sentinel values.
-        int bottomFillBottomY = Integer.MIN_VALUE;
-        int bottomFillObsidian1EndY = Integer.MIN_VALUE;
-        int bottomFillLavaEndY = Integer.MIN_VALUE;
-        int bottomFillMagmaEndY = Integer.MIN_VALUE;
-        int bottomFillObsidian2EndY = Integer.MIN_VALUE;
         if (allowBelowBedrock) {
-            int obsidian1Thickness = BOTTOM_OBSIDIAN1_MIN_THICKNESS
-                    + random.nextInt(BOTTOM_OBSIDIAN1_MAX_THICKNESS - BOTTOM_OBSIDIAN1_MIN_THICKNESS + 1);
-            int lavaThickness = BOTTOM_LAVA_MIN_THICKNESS
-                    + random.nextInt(BOTTOM_LAVA_MAX_THICKNESS - BOTTOM_LAVA_MIN_THICKNESS + 1);
-            int magmaThickness = BOTTOM_MAGMA_MIN_THICKNESS
-                    + random.nextInt(BOTTOM_MAGMA_MAX_THICKNESS - BOTTOM_MAGMA_MIN_THICKNESS + 1);
-
-            int bottomY = origin.getY() - (depth - 1);
-            bottomFillBottomY = bottomY;
-            int bedrockEndY = bottomY + (BOTTOM_BEDROCK_THICKNESS - 1);
-            bottomFillObsidian1EndY = bedrockEndY + obsidian1Thickness;
-            bottomFillLavaEndY = bottomFillObsidian1EndY + lavaThickness;
-            bottomFillMagmaEndY = bottomFillLavaEndY + magmaThickness;
-            bottomFillObsidian2EndY = bottomFillMagmaEndY + BOTTOM_OBSIDIAN2_THICKNESS;
+            // Once the thicknesses of the lava bed's layers. Still drawn, so that everything drawn after them stays the same.
+            random.nextInt(6);
+            random.nextInt(6);
+            random.nextInt(4);
         }
 
         Segment segment = new Segment(origin, depth, halfLength, halfWidth, narrowFraction, orientationAngle,
                 bulgeAmplitude, bulgePhase, pathOffsetX, pathOffsetZ, harmonicAmplitudes, harmonicPhases,
                 harmonicTwists, widthPulseAmplitudes, widthPulsePhases, widthPulseTwists, terraceCount,
-                roughnessSeed, crumbleSeed, allowBelowBedrock, bottomFillBottomY, bottomFillObsidian1EndY,
-                bottomFillLavaEndY, bottomFillMagmaEndY, bottomFillObsidian2EndY);
+                roughnessSeed, crumbleSeed, allowBelowBedrock);
         // Goblet trees need the finished Segment (they sample its layer
         // geometry to find the wall), so they're built right after it rather
         // than passed into the constructor.
@@ -596,7 +613,14 @@ public class GiantCrackParams {
         segment.bridges = RiftBridge.buildBridges(random, origin.getY(), depth, segment.gobletTrees);
         segment.ledges = RiftLedge.buildLedges(random, origin.getY(), depth);
         segment.giantLedges = RiftGiantLedge.buildGiantLedges(random, origin.getY(), depth);
-        segment.giantVines = buildGiantVines(random, segment);
+        // Fungite Bays are picked now (own RNG, no draws from 'random') so bridges/ledges near them can be dropped
+        if (allowBelowBedrock) {
+            segment.fungiteBays = buildFungiteBays(segment);
+            segment.rimstoneGrove = buildRimstoneGrove(segment);
+            segment.frostlaceShelf = buildFrostlaceShelf(segment);
+            pruneNearFungiteBays(segment);
+        }
+        segment.giantVines = buildGiantVines(random, segment, allowBelowBedrock ? segment.rimstoneGrove : mainGrove);
         return segment;
     }
 
@@ -914,14 +938,20 @@ public class GiantCrackParams {
 
     /** Cheap bounding-box check - call this before carveChunk(). */
     boolean mightAffect(ChunkPos chunkPos) {
-        return chunkPos.x() >= minChunkX && chunkPos.x() <= maxChunkX
-                && chunkPos.z() >= minChunkZ && chunkPos.z() <= maxChunkZ;
+        if (chunkPos.x() >= minChunkX && chunkPos.x() <= maxChunkX
+                && chunkPos.z() >= minChunkZ && chunkPos.z() <= maxChunkZ) return true;
+        // Fungite Bays can reach further into the wall than the crack's own bounds
+        for (FungiteBay bay : fungiteBays(main)) if (bay.mightAffect(chunkPos)) return true;
+        for (SpiderDen den : spiderDens(main)) if (den.mightAffect(chunkPos)) return true;
+        if (main.frostlaceShelf != null && main.frostlaceShelf.mightAffect(chunkPos)) return true;
+        return main.rimstoneGrove != null && main.rimstoneGrove.mightAffect(chunkPos);
     }
 
     /** Carves this crack's (and its branches') portion within the given chunk. */
     void carveChunk(WorldGenLevel level, ChunkPos chunkPos) {
         if (main.mightAffect(chunkPos)) {
             carveSegment(level, main, chunkPos);
+            sea(main).carve(level, chunkPos);
         }
         for (Segment branch : branches) {
             if (branch.mightAffect(chunkPos)) {
@@ -1097,16 +1127,500 @@ public class GiantCrackParams {
         placeVines(level, main, chunkPos);
         placeLedgeHouseStructures(level, main, chunkPos);
         placeKapokTrees(level, main, chunkPos);
-        placeCanopraTrees(level, main, chunkPos);
+        if (main.mightAffect(chunkPos)) sea(main).decorate(level, chunkPos);
+        placeLichenSavanna(level, main, chunkPos);
+        placeFungiteBays(level, main, chunkPos);
+        placeRimstoneGrove(level, main, chunkPos);
+        if (main.frostlaceShelf != null && main.frostlaceShelf.mightAffect(chunkPos)) main.frostlaceShelf.generate(level, chunkPos);
+        hideBedrock(level, main, chunkPos);
+        placeLilyPads(level, main, chunkPos);
+        Creamshelves.place(level, chunkPos, creamshelves(main));
+        for (SpiderDen den : spiderDens(main)) if (den.mightAffect(chunkPos)) den.generate(level, chunkPos);
+        placeWormBurrows(level, main, chunkPos);
         for (Segment branch : branches) {
             any |= placeSegmentGobletTrees(level, branch, chunkPos);
             any |= placeSegmentRootConnectors(level, branch, chunkPos);
             placeVines(level, branch, chunkPos);
             placeLedgeHouseStructures(level, branch, chunkPos);
             placeKapokTrees(level, branch, chunkPos);
-            placeCanopraTrees(level, branch, chunkPos);
         }
         return any;
+    }
+
+    // ------------------------------------------------------------------ Lichen Savanna
+    /** Where a column sits on the savanna plateau, from its crack-local coordinates (null = off the plateau). */
+    private static LichenSavanna.Spot savannaSpotLocal(RiftGiantLedge gl, double localA, double localB, double halfLength,
+            double effectiveHalfWidth) {
+        double ds = Math.abs(localA - gl.sCenter * halfLength);
+        if (ds > gl.sHalfLength) return null;
+        double lengthNorm = ds / gl.sHalfLength;
+        double wallB = gl.side * effectiveHalfWidth;
+        double distFromWall = gl.side * (wallB - localB);
+        double edge = RiftGiantLedge.getEdgeDistanceNorm(gl, localA, localB, halfLength, effectiveHalfWidth);
+        if (distFromWall < 0 || edge >= 1.0) return null;
+        return new LichenSavanna.Spot(edge, lengthNorm, distFromWall);
+    }
+
+    /** True when the crack interior (not wall rock) covers this block - mirrors carveLayer's zone-1 test. */
+    private static boolean cavernContains(Segment seg, int x, int y, int z, double[] outLocal) {
+        int layer = seg.origin.getY() - y;
+        if (layer < 0 || layer >= seg.depth) return false;
+        LayerShape ls = layerShape(seg, layer);
+        double cosO = Math.cos(seg.orientationAngle), sinO = Math.sin(seg.orientationAngle);
+        double dx = x + 0.5 - ls.centerX, dz = z + 0.5 - ls.centerZ;
+        double localA = dx * cosO + dz * sinO;
+        double localB = -dx * sinO + dz * cosO;
+        double sNorm = clamp(localA / Math.max(1.0, ls.halfLength), -1.0, 1.0);
+        double effectiveHalfWidth = ls.halfWidth * widthPulse(seg, sNorm, ls.t);
+        double bedrockBlend = seg.allowBelowBedrock
+                ? clamp((BEDROCK_BOUNDARY_Y + SANDSTONE_TRANSITION_HEIGHT - y) / SANDSTONE_TRANSITION_HEIGHT, 0.0, 1.0) : 0.0;
+        double angularM = radiusMultiplier(seg, Math.atan2(localB, localA), ls.t, sNorm);
+        double coarse = smoothNoise3D(x, y, z, seg.roughnessSeed, ROUGHNESS_COARSE_SCALE);
+        double fine = smoothNoise3D(x, y, z, seg.roughnessSeed ^ 0x2545F4914F6CDD1DL, ROUGHNESS_FINE_SCALE);
+        double m = angularM * (1.0 + (coarse * ROUGHNESS_COARSE_AMPLITUDE + fine * ROUGHNESS_FINE_AMPLITUDE) * (1.0 - bedrockBlend));
+        double core = (localA * localA) / (ls.halfLength * ls.halfLength) + (localB * localB) / (effectiveHalfWidth * effectiveHalfWidth);
+        if (outLocal != null) {
+            outLocal[0] = localA; outLocal[1] = localB; outLocal[2] = ls.halfLength; outLocal[3] = effectiveHalfWidth;
+        }
+        return core <= m * m;
+    }
+
+    // ---- FUNGITE BAY: tropical sea-caves bulging out of the wall at the water line ----
+    private static FungiteBay[] fungiteBays(Segment seg) {
+        FungiteBay[] cached = seg.fungiteBays;
+        if (cached != null) return cached;
+        synchronized (seg) {
+            if (seg.fungiteBays != null) return seg.fungiteBays;
+            seg.fungiteBays = buildFungiteBays(seg);
+            return seg.fungiteBays;
+        }
+    }
+
+    private static FungiteBay[] buildFungiteBays(Segment seg) {
+        if (!seg.allowBelowBedrock) return new FungiteBay[0];
+        int waterY = FungiteBay.WATER_Y;
+        int layer = seg.origin.getY() - waterY;
+        if (layer < 0 || layer >= seg.depth - 40) return new FungiteBay[0];
+        LayerShape ls = layerShape(seg, layer);
+        double cosO = Math.cos(seg.orientationAngle), sinO = Math.sin(seg.orientationAngle);
+        RandomSource r = RandomSource.create(seg.roughnessSeed ^ 0xF0A61BA7L);
+        r.nextFloat(); // was the roll for a second bay; that wall belongs to the Rimstone Grove now
+        int want = 1;
+        List<FungiteBay> out = new ArrayList<>();
+        List<double[]> zones = new ArrayList<>();
+        int firstSide = r.nextBoolean() ? 1 : -1;
+        for (int tries = 0; tries < 16 && out.size() < want; tries++) {
+            int side = out.isEmpty() ? (tries % 2 == 0 ? firstSide : -firstSide) : -(int) zones.get(0)[2];
+            double s0 = -0.15 + r.nextDouble() * 0.3;
+            double halfLen = 250 + r.nextDouble() * 50; // 500-600 blocks along the crack
+            // only the special plateaus push a bay away; ordinary ledges/bridges get removed instead
+            boolean clash = false;
+            if (seg.giantLedges != null) {
+                for (RiftGiantLedge gl : seg.giantLedges) {
+                    if (gl.variant != RiftLedge.Variant.LICHEN_SAVANNA && gl.variant != RiftLedge.Variant.ROOTSHROOM_FOREST) continue;
+                    if (gl.side == side && Math.abs(gl.yTop - waterY) < 70
+                            && Math.abs(gl.sCenter - s0) * ls.halfLength < gl.sHalfLength + halfLen + 20) clash = true;
+                }
+            }
+            if (clash) continue;
+            double a0 = s0 * ls.halfLength;
+            // wall distance from the centre line on this side, sampled every block along the crack
+            int span = (int) Math.ceil(halfLen) + 40;
+            double wallA0 = a0 - span;
+            double[] raw = new double[span * 2 + 1];
+            for (int k = 0; k < raw.length; k++) {
+                double a = wallA0 + k;
+                double wb = 0;
+                for (int b = 0; b < 400; b++) {
+                    double lb = side * b;
+                    int x = (int) Math.floor(ls.centerX + a * cosO - lb * sinO);
+                    int z = (int) Math.floor(ls.centerZ + a * sinO + lb * cosO);
+                    if (!cavernContains(seg, x, waterY, z, null)) { wb = b; break; }
+                }
+                raw[k] = wb;
+            }
+            // beyond the crack tips there is no wall: carry the last real value inward so the bay keeps going straight
+            int firstReal = -1, lastReal = -1;
+            for (int k = 0; k < raw.length; k++) if (raw[k] > 0) { if (firstReal < 0) firstReal = k; lastReal = k; }
+            if (firstReal < 0) continue;
+            for (int k = 0; k < firstReal; k++) raw[k] = raw[firstReal];
+            for (int k = lastReal + 1; k < raw.length; k++) raw[k] = raw[lastReal];
+            double[] wall = new double[raw.length];
+            for (int k = 0; k < raw.length; k++) {
+                double sum = 0; int n = 0;
+                for (int q = Math.max(0, k - 10); q <= Math.min(raw.length - 1, k + 10); q++) { sum += raw[q]; n++; }
+                wall[k] = sum / n;
+            }
+            FungiteBay bay = new FungiteBay(ls.centerX, ls.centerZ, cosO, sinO, side, a0, halfLen, wallA0, wall,
+                    seg.roughnessSeed ^ (long) (s0 * 1_000_003L) ^ (side * 0x5DEECE66DL));
+            out.add(bay);
+            zones.add(new double[]{s0, bay.halfSpan() / Math.max(1.0, ls.halfLength), side});
+        }
+        seg.bayZones = zones.toArray(new double[0][]);
+        return out.toArray(new FungiteBay[0]);
+    }
+
+    /** Giant lily pads on the pools of the Rimstone Grove and nowhere else. */
+    private static void placeLilyPads(WorldGenLevel level, Segment seg, ChunkPos chunkPos) {
+        RandomSource r = RandomSource.create(seg.roughnessSeed ^ chunkPos.pack() * 0x9E3779B97F4A7C15L ^ 0x1111AD5L);
+        RimstoneGrove grove = seg.rimstoneGrove;
+        if (grove != null && grove.mightAffect(chunkPos)) {
+            GiantLilyPads.scatter(level, chunkPos, r, 3, RimstoneGrove.WATER_Y + 1, RimstoneGrove.WATER_Y + 45, (x, y, z) -> grove.occupies(x, y, z) && !cavernContains(seg, x, RimstoneGrove.WATER_Y, z, null));
+        }
+    }
+
+    // ---- SPIDER DENS: silk-hung hollows behind the walls, well away from the big ledges
+    private static SpiderDen[] spiderDens(Segment seg) {
+        SpiderDen[] cached = seg.spiderDens;
+        if (cached != null) return cached;
+        synchronized (seg) {
+            if (seg.spiderDens == null) seg.spiderDens = buildSpiderDens(seg);
+            return seg.spiderDens;
+        }
+    }
+
+    private static SpiderDen[] buildSpiderDens(Segment seg) {
+        if (!seg.allowBelowBedrock) return new SpiderDen[0];
+        double cosO = Math.cos(seg.orientationAngle), sinO = Math.sin(seg.orientationAngle);
+        RandomSource r = RandomSource.create(seg.roughnessSeed ^ 0x51DE2DE4L);
+        List<SpiderDen> out = new ArrayList<>();
+        List<double[]> taken = new ArrayList<>();
+        for (int tries = 0; tries < 160 && out.size() < 2; tries++) {
+            int side = r.nextBoolean() ? 1 : -1, y = -262 + r.nextInt(84);
+            double s = (r.nextDouble() - 0.5) * 1.25;
+            double length = layerShape(seg, seg.origin.getY() - y).halfLength;
+            boolean clash = false;
+            for (double[] t : taken) if (Math.abs(t[0] - s) * length < 150 && t[1] == side || Math.abs(t[0] - s) * length < 60) clash = true;
+            for (RiftGiantLedge gl : seg.giantLedges) {
+                if (gl.side == side && Math.abs(gl.sCenter - s) * length < gl.sHalfLength + 10 && gl.yTop > y - 14 && gl.yTop - gl.pedestalHeight < y + 16) clash = true;
+            }
+            for (RiftLedge l : seg.ledges) {
+                if (l.side == side && Math.abs(l.sCenter - s) * length < l.sHalfLength + 14 && Math.abs(l.yCenter - y - 3) < l.yHalfHeight + 7) clash = true;
+            }
+            for (RiftBridge b : seg.bridges) if (Math.abs(b.sCenter - s) * length < b.sHalfWidth + 12 && Math.abs(b.yCenter - y) < 22) clash = true;
+            if (clash) continue;
+            double[] wall = solveWallPoint(seg, y + 3, s, side);
+            out.add(new SpiderDen(wall[0], y, wall[1], cosO, sinO, side, r.nextLong(), (bx, by, bz) -> cavernContains(seg, bx, by, bz, null),
+                    (bx, by, bz) -> pickWallRock(bx, by, bz, seg.roughnessSeed ^ 0xC0FFEE77B0B0B0B0L)));
+            taken.add(new double[]{s, side});
+        }
+        return out.toArray(new SpiderDen[0]);
+    }
+
+    /** Debug helper: the mouth of the nearest Spider Den (null if none within the search radius). */
+    public static BlockPos findNearestSpiderDen(net.minecraft.server.level.ServerLevel level, BlockPos from, int cellSearchRadius) {
+        int cellX = Math.floorDiv(from.getX() >> 4, CELL_SIZE_CHUNKS), cellZ = Math.floorDiv(from.getZ() >> 4, CELL_SIZE_CHUNKS);
+        BlockPos best = null;
+        for (int cx = cellX - cellSearchRadius; cx <= cellX + cellSearchRadius; cx++) for (int cz = cellZ - cellSearchRadius; cz <= cellZ + cellSearchRadius; cz++) {
+            GiantCrackParams params = forCell(level.getSeed(), cx, cz);
+            if (params == null) continue;
+            for (SpiderDen den : spiderDens(params.main)) if (best == null || den.entrance().distSqr(from) < best.distSqr(from)) best = den.entrance();
+        }
+        return best;
+    }
+
+    /** Debug helper: the ledge of the nearest cavy burrow other than the one you stand at (null if none within the search radius). */
+    public static BlockPos findNearestWarren(net.minecraft.server.level.ServerLevel level, BlockPos from, int cellSearchRadius) {
+        int cellX = Math.floorDiv(from.getX() >> 4, CELL_SIZE_CHUNKS), cellZ = Math.floorDiv(from.getZ() >> 4, CELL_SIZE_CHUNKS);
+        BlockPos best = null;
+        for (int cx = cellX - cellSearchRadius; cx <= cellX + cellSearchRadius; cx++) for (int cz = cellZ - cellSearchRadius; cz <= cellZ + cellSearchRadius; cz++) {
+            GiantCrackParams params = forCell(level.getSeed(), cx, cz);
+            if (params == null) continue;
+            for (FungiteBay bay : fungiteBays(params.main)) for (BlockPos p : bay.warrens()) if (p.distSqr(from) > 256.0 && (best == null || p.distSqr(from) < best.distSqr(from))) best = p;
+        }
+        return best;
+    }
+
+    // ---- CREAMSHELF: big bracket fungi up and down the walls
+    private static List<Creamshelves.Cluster> creamshelves(Segment seg) {
+        List<Creamshelves.Cluster> cached = seg.creamshelves;
+        if (cached != null) return cached;
+        synchronized (seg) {
+            if (seg.creamshelves == null) {
+                double cosO = Math.cos(seg.orientationAngle), sinO = Math.sin(seg.orientationAngle);
+                seg.creamshelves = !seg.allowBelowBedrock ? List.of() : Creamshelves.plan(seg.roughnessSeed, seg.halfLength, cosO, sinO, (y, s, side) -> {
+                    double[] wall = solveWallPoint(seg, y, s, side);
+                    int x = (int) Math.floor(wall[0]), z = (int) Math.floor(wall[1]);
+                    for (SpiderDen den : spiderDens(seg)) if (den.occupies(x, y, z)) return null;
+                    for (FungiteBay bay : fungiteBays(seg)) if (bay.occupies(x, y, z)) return null;
+                    if (seg.frostlaceShelf != null && seg.frostlaceShelf.occupies(x, y, z)) return null;
+                    return seg.rimstoneGrove != null && seg.rimstoneGrove.occupies(x, y, z) ? null : wall;
+                });
+            }
+            return seg.creamshelves;
+        }
+    }
+
+    // ---- RIMSTONE GROVE: terraced pools under giant trunks, in the wall across from the bay ----
+    private static RimstoneGrove buildRimstoneGrove(Segment seg) {
+        int waterY = RimstoneGrove.WATER_Y;
+        int layer = seg.origin.getY() - waterY;
+        if (layer < 0 || layer >= seg.depth - 40) return null;
+        LayerShape ls = layerShape(seg, layer);
+        double cosO = Math.cos(seg.orientationAngle), sinO = Math.sin(seg.orientationAngle);
+        RandomSource r = RandomSource.create(seg.roughnessSeed ^ 0x21357063L);
+        int side = r.nextBoolean() ? 1 : -1;
+        if (seg.bayZones != null && seg.bayZones.length > 0) side = -(int) seg.bayZones[0][2];
+        double s0 = -0.18 + r.nextDouble() * 0.36;
+        double halfLen = 168 + r.nextDouble() * 14; // about 350 blocks along the crack
+        double a0 = s0 * ls.halfLength;
+        int span = (int) Math.ceil(halfLen) + 40;
+        double wallA0 = a0 - span;
+        double[] wall = wallAtWaterLine(seg, ls, cosO, sinO, side, wallA0, span * 2 + 1, waterY);
+        if (wall == null) return null;
+        RimstoneGrove grove = new RimstoneGrove(ls.centerX, ls.centerZ, cosO, sinO, side, a0, halfLen, wallA0, wall,
+                seg.roughnessSeed ^ (long) (s0 * 1_000_003L) ^ 0x21357063L,
+                (x, y, z) -> cavernContains(seg, x, y, z, null),
+                (rx, ry, rz) -> pickWallRock(rx, ry, rz, seg.roughnessSeed ^ 0xC0FFEE77B0B0B0B0L));
+        double[][] zones = seg.bayZones == null ? new double[0][] : seg.bayZones;
+        zones = java.util.Arrays.copyOf(zones, zones.length + 1);
+        zones[zones.length - 1] = new double[]{s0, grove.halfSpan() / Math.max(1.0, ls.halfLength), side};
+        seg.bayZones = zones;
+        return grove;
+    }
+
+    /** The caves at the water line have shells with bedrock on the outside. Where such a shell sticks out into the crack, rock takes its place. */
+    private static void hideBedrock(WorldGenLevel level, Segment seg, ChunkPos cp) {
+        boolean near = seg.frostlaceShelf != null && seg.frostlaceShelf.mightAffect(cp) || seg.rimstoneGrove != null && seg.rimstoneGrove.mightAffect(cp);
+        for (FungiteBay bay : seg.fungiteBays == null ? new FungiteBay[0] : seg.fungiteBays) near |= bay.mightAffect(cp);
+        if (!near) return;
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(), q = new BlockPos.MutableBlockPos();
+        for (int x = cp.getMinBlockX(); x <= cp.getMaxBlockX(); x++) for (int z = cp.getMinBlockZ(); z <= cp.getMaxBlockZ(); z++) for (int y = FrostlaceShelf.WATER_Y - 75; y <= FrostlaceShelf.WATER_Y + 110; y++) {
+            if (!level.getBlockState(p.set(x, y, z)).is(Blocks.BEDROCK)) continue;
+            for (net.minecraft.core.Direction d : net.minecraft.core.Direction.values()) {
+                net.minecraft.world.level.block.state.BlockState beside = level.getBlockState(q.setWithOffset(p, d));
+                // void lies open behind the shells as well; only the crack itself counts
+                if (beside.canOcclude() || !cavernContains(seg, q.getX(), q.getY(), q.getZ(), null)) continue;
+                level.setBlock(p, pickWallRock(x, y, z, seg.roughnessSeed ^ 0xC0FFEE77B0B0B0B0L), 2);
+                break;
+            }
+        }
+    }
+
+    // ---- FROSTLACE SHELF: a frozen sea beyond one tip of the crack ----
+    private static FrostlaceShelf buildFrostlaceShelf(Segment seg) {
+        int y = FrostlaceShelf.WATER_Y + 5, layer = seg.origin.getY() - y;
+        if (layer < 0 || layer >= seg.depth - 40) return null;
+        LayerShape ls = layerShape(seg, layer);
+        double cosO = Math.cos(seg.orientationAngle), sinO = Math.sin(seg.orientationAngle), bestRoom = -1e9;
+        int bestEnd = 0;
+        double bestA = 0, bestB = 0;
+        for (int end = -1; end <= 1; end += 2) {
+            // walk in from outside until the crack is wide enough to be a mouth
+            for (double a = ls.halfLength * 1.4; a > 40; a -= 2) {
+                int open = 0;
+                double sum = 0;
+                for (int b = -90; b <= 90; b += 2) {
+                    double la = end * a;
+                    if (!cavernContains(seg, (int) Math.floor(ls.centerX + la * cosO - b * sinO), y, (int) Math.floor(ls.centerZ + la * sinO + b * cosO), null)) continue;
+                    open += 2;
+                    sum += b * 2;
+                }
+                if (open < 22) continue;
+                double room = a;
+                for (double[] zone : seg.bayZones == null ? new double[0][] : seg.bayZones) room = Math.min(room, a - (end * zone[0] + zone[1]) * ls.halfLength);
+                if (room > bestRoom) { bestRoom = room; bestEnd = end; bestA = a; bestB = sum / open; }
+                break;
+            }
+        }
+        if (bestEnd == 0) return null;
+        FungiteBay[] bays = seg.fungiteBays;
+        RimstoneGrove grove = seg.rimstoneGrove;
+        FrostlaceShelf shelf = new FrostlaceShelf(ls.centerX, ls.centerZ, cosO, sinO, bestEnd, bestA, bestB, seg.roughnessSeed ^ 0x7F057ACEL,
+                (bx, by, bz) -> cavernContains(seg, bx, by, bz, null), (rx, ry, rz) -> pickWallRock(rx, ry, rz, seg.roughnessSeed ^ 0xC0FFEE77B0B0B0B0L), (bx, by, bz) -> {
+                    for (FungiteBay bay : bays) if (bay.occupies(bx, by, bz)) return true;
+                    return grove != null && grove.occupies(bx, by, bz);
+                });
+        // keeps bridges and ledges out of its mouth
+        double[][] zones = seg.bayZones == null ? new double[0][] : seg.bayZones;
+        int n = zones.length;
+        zones = java.util.Arrays.copyOf(zones, n + 2);
+        for (int side = 0; side < 2; side++) zones[n + side] = new double[]{bestEnd * bestA / Math.max(1.0, ls.halfLength), 0.10, side * 2 - 1};
+        seg.bayZones = zones;
+        return shelf;
+    }
+
+    /** Debug helper: a lookout in the nearest Frostlace Shelf (null if none within the search radius). */
+    public static BlockPos findNearestFrostlaceShelf(net.minecraft.server.level.ServerLevel level, BlockPos from, int cellSearchRadius) {
+        FrostlaceShelf best = nearestFrostlaceShelf(level, from, cellSearchRadius);
+        return best == null ? null : best.center();
+    }
+
+    public static FrostlaceShelf nearestFrostlaceShelf(net.minecraft.server.level.ServerLevel level, BlockPos from, int cellSearchRadius) {
+        int cellX = Math.floorDiv(from.getX() >> 4, CELL_SIZE_CHUNKS), cellZ = Math.floorDiv(from.getZ() >> 4, CELL_SIZE_CHUNKS);
+        FrostlaceShelf best = null;
+        double nearest = Double.MAX_VALUE;
+        for (int cx = cellX - cellSearchRadius; cx <= cellX + cellSearchRadius; cx++) for (int cz = cellZ - cellSearchRadius; cz <= cellZ + cellSearchRadius; cz++) {
+            GiantCrackParams params = forCell(level.getSeed(), cx, cz);
+            if (params == null || params.main.frostlaceShelf == null) continue;
+            double d = params.main.origin.distSqr(from);
+            if (d < nearest) { nearest = d; best = params.main.frostlaceShelf; }
+        }
+        return best;
+    }
+
+    /** Smoothed distance from the centre line to the wall on one side, every block along the crack (null = no wall there). */
+    private static double[] wallAtWaterLine(Segment seg, LayerShape ls, double cosO, double sinO, int side,
+            double wallA0, int count, int waterY) {
+        double[] raw = new double[count];
+        int firstReal = -1, lastReal = -1;
+        for (int k = 0; k < count; k++) {
+            double a = wallA0 + k;
+            for (int b = 0; b < 400; b++) {
+                double lb = side * b;
+                int x = (int) Math.floor(ls.centerX + a * cosO - lb * sinO);
+                int z = (int) Math.floor(ls.centerZ + a * sinO + lb * cosO);
+                if (!cavernContains(seg, x, waterY, z, null)) { raw[k] = b; break; }
+            }
+            if (raw[k] > 0) { if (firstReal < 0) firstReal = k; lastReal = k; }
+        }
+        if (firstReal < 0) return null;
+        for (int k = 0; k < firstReal; k++) raw[k] = raw[firstReal];
+        for (int k = lastReal + 1; k < count; k++) raw[k] = raw[lastReal];
+        double[] wall = new double[count];
+        for (int k = 0; k < count; k++) {
+            double sum = 0; int n = 0;
+            for (int q = Math.max(0, k - 10); q <= Math.min(count - 1, k + 10); q++) { sum += raw[q]; n++; }
+            wall[k] = sum / n;
+        }
+        return wall;
+    }
+
+    private static void placeRimstoneGrove(WorldGenLevel level, Segment seg, ChunkPos chunkPos) {
+        RimstoneGrove grove = seg.rimstoneGrove;
+        if (grove != null && grove.mightAffect(chunkPos)) grove.generate(level, chunkPos);
+    }
+
+    /** Redoes lights and biome edges of both bays in the loaded chunks around a spot; returns how many chunks. */
+    public static int fixBays(net.minecraft.server.level.ServerLevel level, BlockPos around, int chunks) {
+        int px = around.getX() >> 4, pz = around.getZ() >> 4, cellX = Math.floorDiv(px, CELL_SIZE_CHUNKS), cellZ = Math.floorDiv(pz, CELL_SIZE_CHUNKS);
+        java.util.Map<ChunkPos, net.minecraft.world.level.chunk.ChunkAccess> done = new java.util.HashMap<>();
+        for (int cx = cellX - 1; cx <= cellX + 1; cx++) for (int cz = cellZ - 1; cz <= cellZ + 1; cz++) {
+            GiantCrackParams params = forCell(level.getSeed(), cx, cz);
+            if (params == null) continue;
+            Segment seg = params.main;
+            for (int x = px - chunks; x <= px + chunks; x++) for (int z = pz - chunks; z <= pz + chunks; z++) {
+                ChunkPos cp = new ChunkPos(x, z);
+                boolean any = seg.rimstoneGrove != null && seg.rimstoneGrove.mightAffect(cp);
+                for (FungiteBay bay : fungiteBays(seg)) any |= bay.mightAffect(cp);
+                if (!any || !level.hasChunk(x, z)) continue;
+                for (FungiteBay bay : fungiteBays(seg)) if (bay.mightAffect(cp)) {
+                    bay.mend(level, cp, (bx, by, bz) -> cavernContains(seg, bx, by, bz, null), (rx, ry, rz) -> pickWallRock(rx, ry, rz, seg.roughnessSeed ^ 0xC0FFEE77B0B0B0B0L));
+                    bay.relight(level, cp, (bx, by, bz) -> cavernContains(seg, bx, by, bz, null));
+                }
+                if (seg.rimstoneGrove != null && seg.rimstoneGrove.mightAffect(cp)) seg.rimstoneGrove.relight(level, cp);
+                done.put(cp, level.getChunk(x, z));
+            }
+        }
+        if (!done.isEmpty()) level.getChunkSource().chunkMap.resendBiomesForChunks(new java.util.ArrayList<>(done.values()));
+        return done.size();
+    }
+
+    /** Debug helper: a lookout in the nearest Rimstone Grove (null if none within the search radius). */
+    public static BlockPos findNearestRimstoneGrove(net.minecraft.world.level.Level level, BlockPos playerPos, int cellSearchRadius) {
+        if (!(level instanceof net.minecraft.server.level.ServerLevel serverLevel)) return null;
+        long seed = serverLevel.getSeed();
+        int centerCellX = Math.floorDiv(playerPos.getX() >> 4, CELL_SIZE_CHUNKS);
+        int centerCellZ = Math.floorDiv(playerPos.getZ() >> 4, CELL_SIZE_CHUNKS);
+        RimstoneGrove best = null;
+        double bestD = Double.MAX_VALUE;
+        for (int cx = centerCellX - cellSearchRadius; cx <= centerCellX + cellSearchRadius; cx++) {
+            for (int cz = centerCellZ - cellSearchRadius; cz <= centerCellZ + cellSearchRadius; cz++) {
+                GiantCrackParams params = forCell(seed, cx, cz);
+                if (params == null || params.main.rimstoneGrove == null) continue;
+                double d = params.main.origin.distSqr(playerPos);
+                if (d < bestD) { bestD = d; best = params.main.rimstoneGrove; }
+            }
+        }
+        return best == null ? null : best.center();
+    }
+
+    /** Removes bridges, ledges and ordinary giant ledges that would poke into a Fungite Bay or the Rimstone Grove. */
+    private static void pruneNearFungiteBays(Segment seg) {
+        if (seg.bayZones == null || seg.bayZones.length == 0) return;
+        int wy = FungiteBay.WATER_Y;
+        List<RiftBridge> bridges = new ArrayList<>();
+        for (RiftBridge b : seg.bridges) {
+            boolean near = false;
+            for (double[] z : seg.bayZones) {
+                if (b.yCenter > wy - 50 && b.yCenter < wy + 90 && Math.abs(b.sCenter - z[0]) < z[1] + 0.08) near = true;
+            }
+            if (!near) bridges.add(b);
+        }
+        seg.bridges = bridges.toArray(new RiftBridge[0]);
+        List<RiftLedge> ledges = new ArrayList<>();
+        for (RiftLedge l : seg.ledges) {
+            boolean near = false;
+            for (double[] z : seg.bayZones) {
+                if (l.side == (int) z[2] && l.yCenter > wy - 50 && l.yCenter < wy + 90
+                        && Math.abs(l.sCenter - z[0]) < z[1] + 0.08) near = true;
+            }
+            if (!near) ledges.add(l);
+        }
+        seg.ledges = ledges.toArray(new RiftLedge[0]);
+        List<RiftGiantLedge> giants = new ArrayList<>();
+        for (RiftGiantLedge g : seg.giantLedges) {
+            boolean near = false;
+            if (g.variant != RiftLedge.Variant.LICHEN_SAVANNA && g.variant != RiftLedge.Variant.ROOTSHROOM_FOREST) {
+                for (double[] z : seg.bayZones) {
+                    if (g.side == (int) z[2] && g.yTop > wy - 50 && g.yTop < wy + 90
+                            && Math.abs(g.sCenter - z[0]) < z[1] + 0.08) near = true;
+                }
+            }
+            if (!near) giants.add(g);
+        }
+        seg.giantLedges = giants.toArray(new RiftGiantLedge[0]);
+    }
+
+    private static void placeFungiteBays(WorldGenLevel level, Segment seg, ChunkPos chunkPos) {
+        for (FungiteBay bay : fungiteBays(seg)) {
+            if (bay.mightAffect(chunkPos)) {
+                bay.generate(level, chunkPos, (x, y, z) -> cavernContains(seg, x, y, z, null),
+                        (rx, ry, rz) -> pickWallRock(rx, ry, rz, seg.roughnessSeed ^ 0xC0FFEE77B0B0B0B0L));
+                if (chunkPos.getMinBlockX() <= bay.center().getX() && bay.center().getX() <= chunkPos.getMaxBlockX()
+                        && chunkPos.getMinBlockZ() <= bay.center().getZ() && bay.center().getZ() <= chunkPos.getMaxBlockZ()) {
+                    com.huwng.alterna.Alterna.LOGGER.info("[FungiteBay] generated centre chunk {} (centre {})", chunkPos, bay.center());
+                }
+            }
+        }
+    }
+
+    /** Glimmergut holes on the deep walls, away from the bays (those have their own). */
+    private static void placeWormBurrows(WorldGenLevel level, Segment seg, ChunkPos chunkPos) {
+        if (!seg.allowBelowBedrock) return;
+        List<FungiteBay> bays = new ArrayList<>();
+        for (FungiteBay bay : fungiteBays(seg)) if (bay.mightAffect(chunkPos)) bays.add(bay);
+        RimstoneGrove grove = seg.rimstoneGrove != null && seg.rimstoneGrove.mightAffect(chunkPos) ? seg.rimstoneGrove : null;
+        RandomSource random = RandomSource.create(seg.roughnessSeed ^ chunkPos.pack() * 0x9E3779B97F4A7C15L ^ 0x61177L);
+        com.huwng.alterna.entity.worm.GlimmergutBurrows.onDeepWalls(level, chunkPos, random, FungiteBay.WATER_Y + 5, (x, y, z) -> {
+            for (FungiteBay bay : bays) if (bay.occupies(x, y, z)) return true;
+            for (SpiderDen den : spiderDens(seg)) if (den.occupies(x, y, z)) return true;
+            if (seg.frostlaceShelf != null && seg.frostlaceShelf.occupies(x, y, z)) return true;
+            return grove != null && grove.occupies(x, y, z);
+        });
+    }
+
+    private static void placeLichenSavanna(WorldGenLevel level, Segment seg, ChunkPos chunkPos) {
+        if (!seg.allowBelowBedrock || seg.giantLedges == null) return;
+        for (RiftGiantLedge gl : seg.giantLedges) {
+            if (gl.variant != RiftLedge.Variant.LICHEN_SAVANNA) continue;
+            final RiftGiantLedge savanna = gl;
+            // cheap reject: is any corner/centre of this chunk (+ tree reach) anywhere near the plateau?
+            LichenSavanna.Probe probe = (x, z) -> {
+                double[] loc = new double[4];
+                if (!cavernContains(seg, x, savanna.yTop, z, loc)) return null;
+                if (!RiftGiantLedge.isInsideGiantLedge(savanna, loc[0], loc[1], x, savanna.yTop, z, loc[2], loc[3], seg.roughnessSeed)) return null;
+                if (RiftGiantLedge.isInsideGiantLedge(savanna, loc[0], loc[1], x, savanna.yTop + 1, z, loc[2], loc[3], seg.roughnessSeed)) return null;
+                if (!cavernContains(seg, x, savanna.yTop + 3, z, null)) return null;
+                return savannaSpotLocal(savanna, loc[0], loc[1], loc[2], loc[3]);
+            };
+            double[] c = new double[4];
+            cavernContains(seg, chunkPos.getMiddleBlockX(), savanna.yTop, chunkPos.getMiddleBlockZ(), c);
+            boolean near = Math.abs(c[0] - savanna.sCenter * c[2]) <= savanna.sHalfLength + 64
+                    && Math.abs(c[1]) <= c[3] * 2.2 + 64;
+            if (!near) return;
+            LichenSavanna.decorateChunk(level, chunkPos, savanna.yTop, (int) savanna.pedestalHeight, seg.roughnessSeed, probe);
+        }
     }
 
     private static void placeKapokTrees(WorldGenLevel level, Segment seg, ChunkPos chunkPos) {
@@ -1121,113 +1635,6 @@ public class GiantCrackParams {
                 RandomSource random = RandomSource.create(
                         (long) anchor.getX() * 3129871L ^ (long) anchor.getY() * 116391L ^ (long) anchor.getZ() * 91811L ^ seg.roughnessSeed);
                 KapokTreeFeature.generateKapokTreeDirect(level, anchor, random, 7 + random.nextInt(5));
-            }
-        }
-    }
-
-    private static boolean isSuitableIslandTreeSpot(int x, int z, Segment seg, double coreDistIsland, double islandRadial, double cosO, double sinO) {
-        // 1. Must be on the island seabed plateau (within 65% radius of island)
-        if (islandRadial > 0.65) return false;
-
-        // 2. Must not be inside an underwater ravine fissure
-        if (isRavineHorizontalPath(x, z, seg.roughnessSeed)) {
-            return false;
-        }
-
-        // 3. Must not have severe cliff drop-off
-        double cliffSectorNoise = smoothNoise3D(x, 0, z, seg.roughnessSeed ^ 0xC11FF01L, 38.0);
-        if (cliffSectorNoise > 0.16) {
-            double cInt = clamp((cliffSectorNoise - 0.16) / 0.35, 0.0, 1.0);
-            double cliffDrop = Math.pow(islandRadial, 5.0) * 100.0 * cInt;
-            if (cliffDrop > 3.0) return false;
-        }
-
-        // 4. Must not be on a high rugged outcrop
-        double outcropNoise = smoothNoise3D(x, 0, z, seg.roughnessSeed ^ 0x07C120L, 14.0);
-        if (outcropNoise > 0.35) return false;
-
-        // 5. Must not be inside a rock pillar
-        if (isInsideRockPillar(x, -475, z, -480.0, seg.roughnessSeed)) return false;
-
-        return true;
-    }
-
-    private static void placeCanopraTrees(WorldGenLevel level, Segment seg, ChunkPos chunkPos) {
-        if (!seg.allowBelowBedrock) return;
-
-        int chunkMinX = chunkPos.getMinBlockX();
-        int chunkMaxX = chunkPos.getMaxBlockX();
-        int chunkMinZ = chunkPos.getMinBlockZ();
-        int chunkMaxZ = chunkPos.getMaxBlockZ();
-
-        double cosO = Math.cos(-seg.orientationAngle);
-        double sinO = Math.sin(-seg.orientationAngle);
-
-        int gridSpacing = 20;
-
-        // Search expanded cell bounds (±24 blocks) so that any tree whose crown/branches overlap
-        // the current chunk will also be placed during this chunk's decoration pass!
-        int minCellX = Math.floorDiv(chunkMinX - 24, gridSpacing);
-        int maxCellX = Math.floorDiv(chunkMaxX + 24, gridSpacing);
-        int minCellZ = Math.floorDiv(chunkMinZ - 24, gridSpacing);
-        int maxCellZ = Math.floorDiv(chunkMaxZ + 24, gridSpacing);
-
-        for (int cx = minCellX; cx <= maxCellX; cx++) {
-            for (int cz = minCellZ; cz <= maxCellZ; cz++) {
-                long treeHash = (long) cx * 987123654L + (long) cz * 741258963L + (seg.roughnessSeed ^ 0xCA7701L);
-                int treeOffsetX = 2 + (int) (((hashNoise(cx, 0, cz, treeHash) + 1.0) * 0.5) * (gridSpacing - 4));
-                int treeOffsetZ = 2 + (int) (((hashNoise(cx, 1, cz, treeHash) + 1.0) * 0.5) * (gridSpacing - 4));
-
-                int targetX = cx * gridSpacing + treeOffsetX;
-                int targetZ = cz * gridSpacing + treeOffsetZ;
-
-                // Check if this tree's bounding box (radius ~22 blocks) intersects the current chunk
-                if (targetX + 22 < chunkMinX || targetX - 22 > chunkMaxX || targetZ + 22 < chunkMinZ || targetZ - 22 > chunkMaxZ) {
-                    continue;
-                }
-
-                double dx = targetX - seg.origin.getX();
-                double dz = targetZ - seg.origin.getZ();
-                double localA = dx * cosO - dz * sinO;
-                double localB = dx * sinO + dz * cosO;
-
-                double islandExpW = 35.0;
-                double islandExpL = 40.0;
-                double islandHalfWidth = seg.halfWidth + islandExpW;
-                double islandHalfLength = seg.halfLength + islandExpL;
-
-                double coreDistIsland = (localA * localA) / (islandHalfLength * islandHalfLength)
-                        + (localB * localB) / (islandHalfWidth * islandHalfWidth);
-
-                double islandRadial = Math.sqrt(coreDistIsland);
-
-                // Strict suitability check
-                if (!isSuitableIslandTreeSpot(targetX, targetZ, seg, coreDistIsland, islandRadial, cosO, sinO)) {
-                    continue;
-                }
-
-                // Grove noise for natural clumping across the island
-                double groveNoise = smoothNoise3D(targetX, 0, targetZ, seg.roughnessSeed ^ 0xCA90FE1L, 34.0);
-                if (groveNoise < -0.25) continue;
-
-                // Calculate deterministic island surface Y at (targetX, targetZ)
-                double hillCoarse = smoothNoise3D(targetX, 0, targetZ, seg.roughnessSeed ^ 0x151A0D1L, 28.0) * 10.0;
-                double duneFine = smoothNoise3D(targetX, 0, targetZ, seg.roughnessSeed ^ 0x151A0D2L, 9.0) * 3.5;
-                double cliffSectorNoise = smoothNoise3D(targetX, 0, targetZ, seg.roughnessSeed ^ 0xC11FF01L, 38.0);
-                double cliffDrop = 0.0;
-                if (cliffSectorNoise > 0.16) {
-                    double cInt = clamp((cliffSectorNoise - 0.16) / 0.35, 0.0, 1.0);
-                    cliffDrop = Math.pow(islandRadial, 5.0) * 100.0 * cInt;
-                }
-                double islandDome = (islandRadial * islandRadial) * 14.0 + cliffDrop;
-                int surfaceY = (int) Math.floor(-480.0 + hillCoarse + duneFine - islandDome);
-
-                // Ensure surface Y is on the island seabed
-                if (surfaceY < -500 || surfaceY > -460) continue;
-
-                BlockPos surfacePos = new BlockPos(targetX, surfaceY + 1, targetZ);
-                RandomSource random = RandomSource.create(treeHash);
-                CanopraTreeFeature.placeDirect(level, random, surfacePos, true);
             }
         }
     }
@@ -1256,7 +1663,7 @@ public class GiantCrackParams {
      * from the top/mouth of the crack down to segment bottom.
      * Vines flow vertically down the wall face and drape gracefully over ledges.
      */
-    private static GiantVine[] buildGiantVines(RandomSource random, Segment seg) {
+    private static GiantVine[] buildGiantVines(RandomSource random, Segment seg, RimstoneGrove grove) {
         int count = 5 + random.nextInt(6); // 5 to 10 giant vines per segment
         GiantVine[] vines = new GiantVine[count];
 
@@ -1316,11 +1723,32 @@ public class GiantCrackParams {
                 currentY -= (3 + random.nextInt(3)); // Step down 3-5 blocks
             }
 
+            if (grove != null) trimAtGrove(polylines, mainPath, grove, seg.rimstoneGrove == null);
             polylines.add(mainPath);
             vines[i] = new GiantVine(polylines, radius, vineSeed);
         }
 
         return vines;
+    }
+
+    /**
+     * The wall a vine grows on ends at the roof of the Rimstone Grove's mouth, and so does the vine. Side branches
+     * across from it stop there too: that wall was hollowed out by the bay, and they would drift in mid-air. The
+     * same goes for whole vines of a side crack, whose own walls are long gone where it runs through the main one.
+     */
+    private static void trimAtGrove(List<List<GiantVine.VineNode>> branches, List<GiantVine.VineNode> stem,
+            RimstoneGrove grove, boolean sideCrack) {
+        cutFrom(stem, n -> sideCrack ? grove.besideMouth(n.x, n.y, n.z) : grove.coversMouth(n.x, n.y, n.z));
+        for (List<GiantVine.VineNode> branch : branches) cutFrom(branch, n -> grove.besideMouth(n.x, n.y, n.z));
+        branches.removeIf(branch -> branch.size() < 2);
+    }
+
+    private static void cutFrom(List<GiantVine.VineNode> path, java.util.function.Predicate<GiantVine.VineNode> stop) {
+        for (int k = 0; k < path.size(); k++) {
+            if (!stop.test(path.get(k))) continue;
+            path.subList(k, path.size()).clear();
+            return;
+        }
     }
 
     private static RiftLedge findNearbyLedge(RiftLedge[] ledges, int side, double sNorm, int y) {
@@ -1366,6 +1794,7 @@ public class GiantCrackParams {
         double cosO = Math.cos(seg.orientationAngle);
         double sinO = Math.sin(seg.orientationAngle);
 
+        ChunkFrame frame = new ChunkFrame(chunkPos, cosO, sinO);
         for (int i = 0; i < seg.depth; i++) {
             LayerShape shape = layerShape(seg, i);
             int y = shape.y;
@@ -1375,6 +1804,11 @@ public class GiantCrackParams {
             double halfLength = shape.halfLength;
             double centerX = shape.centerX;
             double centerZ = shape.centerZ;
+
+            // Vines only hang from ledge rims: skip layers with no ledge near this chunk.
+            frame.moveTo(centerX, centerZ);
+            LayerDecor decor = LayerDecor.near(seg, frame, y, halfLength, shape.halfWidth);
+            if (decor.ledges.length == 0 && decor.giantLedges.length == 0) continue;
 
             int reach = (int) Math.ceil(Math.max(halfLength, shape.halfWidth)
                     * WIDTH_PULSE_MAX_MULTIPLIER * EFFECTIVE_MAX_MULTIPLIER) + 1;
@@ -1392,16 +1826,16 @@ public class GiantCrackParams {
                     double sNorm = clamp(localA / Math.max(1.0, halfLength), -1.0, 1.0);
                     double effectiveHalfWidth = shape.halfWidth * widthPulse(seg, sNorm, shape.t);
 
-                    tryPlaceVineAt(level, seg, localA, localB, x, y, z, halfLength, effectiveHalfWidth);
+                    tryPlaceVineAt(level, seg, decor, localA, localB, x, y, z, halfLength, effectiveHalfWidth);
                 }
             }
         }
     }
 
-    private static void tryPlaceVineAt(WorldGenLevel level, Segment seg, double localA, double localB,
+    private static void tryPlaceVineAt(WorldGenLevel level, Segment seg, LayerDecor decor, double localA, double localB,
             int x, int y, int z, double halfLength, double effectiveHalfWidth) {
         boolean isOuterEdge = false;
-        for (RiftLedge lg : seg.ledges) {
+        for (RiftLedge lg : decor.ledges) {
             if (RiftLedge.isInsideLedge(lg, localA, localB, x, y, z, halfLength, effectiveHalfWidth, seg.roughnessSeed)
                     && RiftLedge.isOuterEdge(lg, localA, localB, halfLength, effectiveHalfWidth)) {
                 isOuterEdge = true;
@@ -1409,9 +1843,11 @@ public class GiantCrackParams {
             }
         }
         if (!isOuterEdge && y <= -100) {
-            for (RiftGiantLedge gl : seg.giantLedges) {
+            for (RiftGiantLedge gl : decor.giantLedges) {
                 if (RiftGiantLedge.isInsideGiantLedge(gl, localA, localB, x, y, z, halfLength, effectiveHalfWidth, seg.roughnessSeed)
                         && RiftGiantLedge.isOuterEdge(gl, localA, localB, halfLength, effectiveHalfWidth)) {
+                    // the Lichen Savanna's rim stays bare rock - no star lily vines
+                    if (gl.variant == RiftLedge.Variant.LICHEN_SAVANNA) return;
                     isOuterEdge = true;
                     break;
                 }
@@ -1510,7 +1946,12 @@ public class GiantCrackParams {
         double cosO = Math.cos(seg.orientationAngle);
         double sinO = Math.sin(seg.orientationAngle);
 
-        for (int i = 0; i < seg.depth; i++) {
+        ChunkFrame frame = new ChunkFrame(chunkPos, cosO, sinO);
+        DeepSea.FloorChunk seabed = seg.allowBelowBedrock ? sea(seg).floorChunk() : null;
+
+        // everything below DeepSea.ROCK_TOP belongs to the caves under the sea
+        int maxLayers = seg.allowBelowBedrock ? seg.origin.getY() - DeepSea.ROCK_TOP + 1 : seg.depth;
+        for (int i = 0; i < maxLayers; i++) {
             LayerShape shape = layerShape(seg, i);
             int y = shape.y;
             if (y < level.getMinY() + 4 || y > level.getMaxY() - 4) {
@@ -1535,11 +1976,7 @@ public class GiantCrackParams {
                     : 0.0;
             boolean belowBedrock = seg.allowBelowBedrock && y <= BEDROCK_BOUNDARY_Y;
             double outwardMargin = bedrockBlend * MAX_OUTWARD_MARGIN;
-            double outerExpCheck = 0.0;
-            if (seg.allowBelowBedrock && y <= -350) {
-                double expT = clamp((-350.0 - y) / 150.0, 0.0, 1.0);
-                outerExpCheck = (expT * expT * (3.0 - 2.0 * expT)) * 70.0;
-            }
+            double outerExpCheck = outerExpansion(seg, y);
 
             double effLayerHalfLength = layerHalfLength + outerExpCheck;
             double effLayerHalfWidth = layerHalfWidth + outerExpCheck;
@@ -1552,16 +1989,102 @@ public class GiantCrackParams {
                     || cz + maxHalfAxis < chunkMinZ - 1 || cz - maxHalfAxis > chunkMaxZ + 1) {
                 continue;
             }
+            // The circle test above is as wide as the crack is LONG. The crack is a thin
+            // ellipse, so most chunks it lets through are never touched: drop them here.
+            frame.moveTo(layerCenterX, layerCenterZ);
+            if (isBeyondLayer(frame.minA, frame.minB, layerHalfLength, layerHalfWidth, outerExpCheck, belowBedrock)) {
+                continue;
+            }
 
             carveLayer(level, seg, layerCenterX, y, layerCenterZ, layerHalfLength, layerHalfWidth,
-                    belowBedrock, bedrockBlend, cosO, sinO, t, chunkMinX, chunkMaxX, chunkMinZ, chunkMaxZ);
+                    belowBedrock, bedrockBlend, cosO, sinO, t, chunkMinX, chunkMaxX, chunkMinZ, chunkMaxZ,
+                    y > -340 ? LayerDecor.near(seg, frame, y, layerHalfLength, layerHalfWidth) : LayerDecor.NONE, seabed);
         }
+    }
+
+    /** How many blocks further out than the crack proper the walls of the sea cavern stand at this height. */
+    private static double outerExpansion(Segment seg, int y) {
+        if (!seg.allowBelowBedrock || y > BOTTOM_FILL_WATER_TOP_Y) return 0.0;
+        double upper = clamp((BOTTOM_FILL_WATER_TOP_Y - y) / 150.0, 0.0, 1.0);
+        double lower = clamp((-395.0 - y) / 100.0, 0.0, 1.0);
+        return smoothstep(upper) * UPPER_EXPANSION + smoothstep(lower) * LOWER_EXPANSION;
+    }
+
+    /** Blocks between a place in the sea cavern and its wall; negative inside. Same math as carveLayer below the bedrock line. */
+    private static double outsideSeaWall(Segment seg, int x, int y, int z) {
+        LayerShape shape = layerShape(seg, seg.origin.getY() - y);
+        double cosO = Math.cos(seg.orientationAngle), sinO = Math.sin(seg.orientationAngle);
+        double dx = x + 0.5 - shape.centerX, dz = z + 0.5 - shape.centerZ;
+        double localA = dx * cosO + dz * sinO, localB = -dx * sinO + dz * cosO;
+        double sNorm = clamp(localA / Math.max(1.0, shape.halfLength), -1.0, 1.0), expansion = outerExpansion(seg, y);
+        double outerHalfWidth = shape.halfWidth * widthPulse(seg, sNorm, shape.t) + expansion, outerHalfLength = shape.halfLength + expansion;
+        double core = localA * localA / (outerHalfLength * outerHalfLength) + localB * localB / (outerHalfWidth * outerHalfWidth);
+        return (Math.sqrt(core) - radiusMultiplier(seg, Math.atan2(localB, localA), shape.t, sNorm)) * outerHalfWidth;
+    }
+
+    /** The sea at the bottom of a main crack. */
+    private static DeepSea sea(Segment seg) {
+        DeepSea sea = seg.sea;
+        if (sea == null) {
+            synchronized (seg) {
+                sea = seg.sea;
+                if (sea == null) {
+                    LayerShape middle = layerShape(seg, seg.origin.getY() + 500);
+                    sea = new DeepSea(middle.centerX, middle.centerZ, Math.cos(seg.orientationAngle), Math.sin(seg.orientationAngle), seg.roughnessSeed,
+                            (x, y, z) -> outsideSeaWall(seg, x, y, z));
+                    seg.sea = sea;
+                }
+            }
+        }
+        return sea;
+    }
+
+    /** The nearest place of a kind in the deep seas around, or null. */
+    public static BlockPos findNearestSeaZone(net.minecraft.server.level.ServerLevel level, BlockPos playerPos, int cellSearchRadius,
+            com.huwng.alterna.worldgen.sea.SeaZone zone) {
+        int ccx = Math.floorDiv(playerPos.getX() >> 4, CELL_SIZE_CHUNKS), ccz = Math.floorDiv(playerPos.getZ() >> 4, CELL_SIZE_CHUNKS);
+        List<GiantCrackParams> cracks = new ArrayList<>();
+        for (int cx = ccx - cellSearchRadius; cx <= ccx + cellSearchRadius; cx++) {
+            for (int cz = ccz - cellSearchRadius; cz <= ccz + cellSearchRadius; cz++) {
+                GiantCrackParams params = forCell(level.getSeed(), cx, cz);
+                if (params != null) cracks.add(params);
+            }
+        }
+        cracks.sort(Comparator.comparingDouble(crack -> {
+            double dx = crack.main.origin.getX() - playerPos.getX(), dz = crack.main.origin.getZ() - playerPos.getZ();
+            return dx * dx + dz * dz;
+        }));
+        for (GiantCrackParams crack : cracks) {
+            BlockPos found = sea(crack.main).find(zone);
+            if (found != null) return found;
+        }
+        return null;
+    }
+
+    /**
+     * True when nothing carveLayer() does can reach a point this far from the crack's
+     * axes: past the widest cavern edge, the rim bands and the bedrock shell. Uses the
+     * largest value every multiplier can take, so it only rejects blocks that the full
+     * math would have left alone anyway.
+     */
+    private static boolean isBeyondLayer(double absA, double absB, double halfLength, double halfWidth,
+            double outerExpansion, boolean belowBedrock) {
+        double maxLength = halfLength + outerExpansion;
+        double maxWidth = halfWidth * WIDTH_PULSE_MAX_MULTIPLIER + outerExpansion;
+        double limitSq = EFFECTIVE_MAX_MULTIPLIER * EFFECTIVE_MAX_MULTIPLIER
+                * Math.max(RIM_WATER_CHECK_OUTER, Math.max(LAVA_RIM_CHECK_OUTER, EDGE_BAND_OUTER));
+        if (belowBedrock) {
+            double minWidth = Math.max(1.0, halfWidth * WIDTH_PULSE_MIN_MULTIPLIER + outerExpansion);
+            double shell = EFFECTIVE_MAX_MULTIPLIER + (BEDROCK_WALL_OFFSET + BEDROCK_WALL_THICKNESS) / minWidth;
+            limitSq = Math.max(limitSq, shell * shell);
+        }
+        return (absA * absA) / (maxLength * maxLength) + (absB * absB) / (maxWidth * maxWidth) > limitSq * 1.0001;
     }
 
     private void carveLayer(WorldGenLevel level, Segment seg, double centerX, int y, double centerZ,
             double halfLength, double halfWidth, boolean belowBedrock, double bedrockBlend,
             double cosO, double sinO, double t, int chunkMinX, int chunkMaxX, int chunkMinZ,
-            int chunkMaxZ) {
+            int chunkMaxZ, LayerDecor decor, DeepSea.FloorChunk seabed) {
 
         // Safety guard: side branches (!allowBelowBedrock) must NEVER carve near or
         // below bedrock boundary
@@ -1569,21 +2092,7 @@ public class GiantCrackParams {
             return;
         }
 
-        double outerExpansion = 0.0;
-        if (seg.allowBelowBedrock && y <= -350) {
-            double expT = clamp((-350.0 - y) / 150.0, 0.0, 1.0);
-            outerExpansion = (expT * expT * (3.0 - 2.0 * expT)) * 70.0;
-        }
-
-        double islandExpW = 0.0;
-        double islandExpL = 0.0;
-        if (seg.allowBelowBedrock && y <= -420) {
-            double islT = clamp((-420.0 - y) / 90.0, 0.0, 1.0);
-            double smoothIsl = islT * islT * (3.0 - 2.0 * islT);
-            islandExpW = smoothIsl * 22.0;
-            islandExpL = smoothIsl * 40.0;
-        }
-
+        double outerExpansion = outerExpansion(seg, y);
         double outerHalfWidthBase = halfWidth + outerExpansion;
         double outerHalfLengthBase = halfLength + outerExpansion;
 
@@ -1604,6 +2113,9 @@ public class GiantCrackParams {
 
                 double localA = dx * cosO + dz * sinO;
                 double localB = -dx * sinO + dz * cosO;
+                if (isBeyondLayer(Math.abs(localA), Math.abs(localB), halfLength, halfWidth, outerExpansion, belowBedrock)) {
+                    continue;
+                }
                 double localASq = localA * localA;
                 double localBSq = localB * localB;
 
@@ -1611,138 +2123,61 @@ public class GiantCrackParams {
                 double widthMult = widthPulse(seg, sNorm, t);
                 double effectiveHalfWidth = halfWidth * widthMult;
 
-                double angularM = radiusMultiplier(seg, Math.atan2(localB, localA), t, sNorm);
-                double coarse = smoothNoise3D(x, y, z, seg.roughnessSeed, ROUGHNESS_COARSE_SCALE);
-                double fine = smoothNoise3D(x, y, z, seg.roughnessSeed ^ 0x2545F4914F6CDD1DL, ROUGHNESS_FINE_SCALE);
-                double roughness = (coarse * ROUGHNESS_COARSE_AMPLITUDE + fine * ROUGHNESS_FINE_AMPLITUDE)
-                        * (1.0 - bedrockBlend);
-                double m = angularM * (1.0 + roughness);
-                double mSq = m * m;
-
                 double outerHalfWidth = effectiveHalfWidth + outerExpansion;
                 double outerHalfLength = halfLength + outerExpansion;
-                double islandHalfWidth = effectiveHalfWidth + islandExpW;
-                double islandHalfLength = halfLength + islandExpL;
 
                 double coreDistOuter = localASq / (outerHalfLength * outerHalfLength)
                         + localBSq / (outerHalfWidth * outerHalfWidth);
-                double coreDistIsland = localASq / (islandHalfLength * islandHalfLength)
-                        + localBSq / (islandHalfWidth * islandHalfWidth);
+
+                double angularM = radiusMultiplier(seg, Math.atan2(localB, localA), t, sNorm);
+                double m;
+                if (bedrockBlend >= 1.0) {
+                    // Roughness is fully faded out from the bedrock line down.
+                    m = angularM;
+                } else {
+                    double roughnessReach = ROUGHNESS_BOUND * (1.0 - bedrockBlend);
+                    double loM = angularM * (1.0 - roughnessReach);
+                    double hiM = angularM * (1.0 + roughnessReach);
+                    if (coreDistOuter > hiM * hiM * Math.max(RIM_WATER_CHECK_OUTER, Math.max(LAVA_RIM_CHECK_OUTER, EDGE_BAND_OUTER))) {
+                        continue; // outside every band whatever the noise says
+                    }
+                    if (y > BOTTOM_FILL_WATER_TOP_Y && coreDistOuter <= loM * loM) {
+                        m = angularM; // inside whatever the noise says, and m is not read again up here
+                    } else {
+                        double coarse = smoothNoise3D(x, y, z, seg.roughnessSeed, ROUGHNESS_COARSE_SCALE);
+                        double fine = smoothNoise3D(x, y, z, seg.roughnessSeed ^ 0x2545F4914F6CDD1DL, ROUGHNESS_FINE_SCALE);
+                        double roughness = (coarse * ROUGHNESS_COARSE_AMPLITUDE + fine * ROUGHNESS_FINE_AMPLITUDE)
+                                * (1.0 - bedrockBlend);
+                        m = angularM * (1.0 + roughness);
+                    }
+                }
+                double mSq = m * m;
 
                 BlockPos blockPos = new BlockPos(x, y, z);
 
-                // ---- ZONE 1: CAVERN INTERIOR & STANDALONE CENTRAL ISLAND ----
+                // ---- ZONE 1: CAVERN INTERIOR ----
                 if (coreDistOuter <= mSq) {
-                    // 1A. STANDALONE CENTRAL ISLAND (Underwater Ravines, Cliffs, Pillars, Outcrops, Arches, Sand)
-                    if (seg.allowBelowBedrock && y <= -420 && coreDistIsland <= mSq) {
-                        double islandRadial = Math.sqrt(coreDistIsland) / Math.max(0.01, m);
+                    if (seabed != null && y <= BOTTOM_FILL_WATER_TOP_Y) {
+                        level.setBlock(blockPos, seabed.blockAt(x, y, z), 2);
+                        continue;
+                    }
 
-                        // 1. Hills & Fine dunes
-                        double hillCoarse = smoothNoise3D(x, 0, z, seg.roughnessSeed ^ 0x151A0D1L, 28.0) * 10.0;
-                        double duneFine = smoothNoise3D(x, 0, z, seg.roughnessSeed ^ 0x151A0D2L, 9.0) * 3.5;
-
-                        // 2. Rocky Outcrops (Crags & Rugged Boulders)
-                        double outcropNoise = smoothNoise3D(x, 0, z, seg.roughnessSeed ^ 0x07C120L, 14.0);
-                        double outcropHeight = 0.0;
-                        boolean isOutcrop = false;
-                        boolean inRavine = isRavineHorizontalPath(x, z, seg.roughnessSeed);
-                        if (!inRavine && outcropNoise > 0.28) {
-                            double outInt = clamp((outcropNoise - 0.28) / 0.35, 0.0, 1.0);
-                            outcropHeight = outInt * (3.5 + (smoothNoise3D(x, 0, z, seg.roughnessSeed ^ 0x07C121L, 5.0) + 1.0) * 2.5);
-                            isOutcrop = true;
-                        }
-
-                        // 3. Underwater Cliffs (Sheer drop-offs in specific perimeter sectors)
-                        double cliffSectorNoise = smoothNoise3D(x, 0, z, seg.roughnessSeed ^ 0xC11FF01L, 38.0);
-                        double cliffDrop = 0.0;
-                        boolean isCliff = false;
-                        if (cliffSectorNoise > 0.16) {
-                            double cInt = clamp((cliffSectorNoise - 0.16) / 0.35, 0.0, 1.0);
-                            cliffDrop = Math.pow(islandRadial, 5.0) * 100.0 * cInt;
-                            if (islandRadial > 0.65 && cInt > 0.3) {
-                                isCliff = true;
-                            }
-                        }
-
-                        double islandDome = (islandRadial * islandRadial) * 14.0 + cliffDrop;
-                        double islandSurfaceY = -480.0 + hillCoarse + duneFine + outcropHeight - islandDome;
-
-                        // A. Underwater Ravine (60 to 120 blocks deep fissure filled with water)
-                        if (isInsideUnderwaterRavine(x, y, z, islandSurfaceY, seg.roughnessSeed)) {
-                            level.setBlock(blockPos, Blocks.WATER.defaultBlockState(), 2);
+                    // BRIDGES & LEDGES (Upper Canyon Y > -340)
+                    if (y > -340) {
+                        if (placeBridgeBlock(level, blockPos, seg, decor.bridges, localA, localB, x, y, z, halfLength, effectiveHalfWidth)) {
                             continue;
                         }
 
-                        // B. Rocky Sea Arch
-                        int archState = checkRockyArch(x, y, z, islandSurfaceY, seg.roughnessSeed);
-                        if (archState == -1) { // Hollow passage under arch
-                            level.setBlock(blockPos, Blocks.WATER.defaultBlockState(), 2);
-                            continue;
-                        } else if (archState == 1) { // Solid arch stone
-                            level.setBlock(blockPos, ModBlocks.TRENCH_STONE.get().defaultBlockState(), 2);
-                            continue;
-                        }
-
-                        // C. Rock Pillar (Monolithic column)
-                        if (isInsideRockPillar(x, y, z, islandSurfaceY, seg.roughnessSeed)) {
-                            level.setBlock(blockPos, ModBlocks.TRENCH_STONE.get().defaultBlockState(), 2);
-                            continue;
-                        }
-
-                        // D. Island Floor & Sand Layers
-                        if (y <= islandSurfaceY) {
-                            double sandNoise = smoothNoise3D(x, 0, z, seg.roughnessSeed ^ 0x5A4D5L, 6.0);
-                            int sandThickness = sandNoise > 0.1 ? 3 : 2;
-
-                            if (!isOutcrop && !isCliff && y >= islandSurfaceY - sandThickness + 0.001) {
-                                level.setBlock(blockPos, ModBlocks.TRENCH_SAND.get().defaultBlockState(), 2);
-                            } else {
-                                level.setBlock(blockPos, pickWallRock(x, y, z, seg.roughnessSeed ^ 0xC0FFEE), 2);
-                            }
-
-                            // Canopra Sunken Grove anchor collection on surface
-                            if (y == (int) Math.floor(islandSurfaceY)) {
-                                double groveNoise = smoothNoise3D(x, 0, z, seg.roughnessSeed ^ 0xCA90FE1L, 50.0);
-                                if (groveNoise > 0.18 && !isOutcrop && !isCliff && islandRadial < 0.85) {
-                                    int cCellX = (int) Math.floor(x / 28.0);
-                                    int cCellZ = (int) Math.floor(z / 28.0);
-                                    long treeHash = (long) cCellX * 987123654L + (long) cCellZ * 741258963L + (seg.roughnessSeed ^ 0xCA7701L);
-                                    int treeOffsetX = 4 + (int) (((hashNoise(cCellX, 0, cCellZ, treeHash) + 1.0) * 0.5) * 20.0);
-                                    int treeOffsetZ = 4 + (int) (((hashNoise(cCellX, 1, cCellZ, treeHash) + 1.0) * 0.5) * 20.0);
-
-                                    if (x == cCellX * 28 + treeOffsetX && z == cCellZ * 28 + treeOffsetZ) {
-                                        BlockPos treeAnchor = new BlockPos(x, y + 1, z);
-                                        seg.canopraAnchors.add(treeAnchor);
-                                    }
-                                }
-                            }
+                        if (placeLedgeBlock(level, blockPos, seg, decor, localA, localB, x, y, z, halfLength, effectiveHalfWidth)) {
                             continue;
                         }
                     }
 
-                    // 1B. BRIDGES & LEDGES (Upper Canyon Y > -340)
-                    if (y > -340 && bottomFillBlock(seg, y) == null) {
-                        if (placeBridgeBlock(level, blockPos, seg, localA, localB, x, y, z, halfLength, effectiveHalfWidth)) {
-                            continue;
-                        }
-
-                        if (placeLedgeBlock(level, blockPos, seg, localA, localB, x, y, z, halfLength, effectiveHalfWidth)) {
-                            continue;
-                        }
-                    }
-
-                    // 1C. HOLLOW CAVERN CARVING / WATER FILL
-                    BlockState bottomFill = seg.allowBelowBedrock ? bottomFillBlock(seg, y) : null;
-                    if (bottomFill != null) {
-                        level.setBlock(blockPos, bottomFill, 2);
-                    } else if (y <= BOTTOM_FILL_WATER_TOP_Y) {
-                        level.setBlock(blockPos, Blocks.WATER.defaultBlockState(), 2);
-                    } else {
-                        BlockState existing = level.getBlockState(blockPos);
-                        if (isCarveReplaceable(existing)) {
-                            level.setBlock(blockPos, Blocks.AIR.defaultBlockState(), 2);
-                            cleanUpFloatingFoliageAbove(level, blockPos);
-                        }
+                    // HOLLOW CAVERN CARVING
+                    BlockState existing = level.getBlockState(blockPos);
+                    if (isCarveReplaceable(existing)) {
+                        level.setBlock(blockPos, Blocks.AIR.defaultBlockState(), 2);
+                        cleanUpFloatingFoliageAbove(level, blockPos);
                     }
                     continue;
                 }
@@ -1800,68 +2235,69 @@ public class GiantCrackParams {
                     double distFromInner = Math.max(0.0, Math.sqrt(coreDistOuter) - m);
                     double wallDistNorm = distFromInner / Math.max(0.001, marginSandstone); // 0.0 inner wall -> 1.0 sandstone boundary
 
-                    // 1. Domain warping to bend and curve 3D cave tunnels organically
-                    double warpX = smoothNoise3D(x, y, z, seg.roughnessSeed ^ 0x91E2A3L, 24.0) * 14.0;
-                    double warpY = smoothNoise3D(x, y, z, seg.roughnessSeed ^ 0x4B5C6DL, 24.0) * 14.0;
-                    double warpZ = smoothNoise3D(x, y, z, seg.roughnessSeed ^ 0x7E8F9AL, 24.0) * 14.0;
+                    // Past 0.78 every cave is sealed anyway (see the bedrock guard below).
+                    boolean isWallCave = false;
+                    if (wallDistNorm <= 0.78) {
+                        // 1. Domain warping to bend and curve 3D cave tunnels organically
+                        double warpX = smoothNoise3D(x, y, z, seg.roughnessSeed ^ 0x91E2A3L, 24.0) * 14.0;
+                        double warpY = smoothNoise3D(x, y, z, seg.roughnessSeed ^ 0x4B5C6DL, 24.0) * 14.0;
+                        double warpZ = smoothNoise3D(x, y, z, seg.roughnessSeed ^ 0x7E8F9AL, 24.0) * 14.0;
 
-                    double qx = x + warpX;
-                    double qy = y + warpY;
-                    double qz = z + warpZ;
+                        double qx = x + warpX;
+                        double qy = y + warpY;
+                        double qz = z + warpZ;
 
-                    // 2. 3D Spaghetti / Worm cave noise network (20-block scale)
-                    double cNoise1 = smoothNoise3D(qx, qy, qz, seg.roughnessSeed ^ 0x5A9E1111L, 20.0);
-                    double cNoise2 = smoothNoise3D(qx, qy, qz, seg.roughnessSeed ^ 0x5A9E2222L, 20.0);
-                    double cDistSq = cNoise1 * cNoise1 + cNoise2 * cNoise2;
+                        // 2. 3D Spaghetti / Worm cave noise network (20-block scale)
+                        double cNoise1 = smoothNoise3D(qx, qy, qz, seg.roughnessSeed ^ 0x5A9E1111L, 20.0);
+                        double cNoise2 = smoothNoise3D(qx, qy, qz, seg.roughnessSeed ^ 0x5A9E2222L, 20.0);
+                        double cDistSq = cNoise1 * cNoise1 + cNoise2 * cNoise2;
 
-                    // 3. Occasional cavern pockets (Cheese caves)
-                    double cCheese1 = smoothNoise3D(qx, qy, qz, seg.roughnessSeed ^ 0x5A9E3333L, 30.0);
-                    double cCheese2 = smoothNoise3D(qx, qy, qz, seg.roughnessSeed ^ 0x5A9E4444L, 30.0);
-                    double cheeseDistSq = cCheese1 * cCheese1 + cCheese2 * cCheese2;
+                        // 3. Occasional cavern pockets (Cheese caves)
+                        double cCheese1 = smoothNoise3D(qx, qy, qz, seg.roughnessSeed ^ 0x5A9E3333L, 30.0);
+                        double cCheese2 = smoothNoise3D(qx, qy, qz, seg.roughnessSeed ^ 0x5A9E4444L, 30.0);
+                        double cheeseDistSq = cCheese1 * cCheese1 + cCheese2 * cCheese2;
 
-                    // Dynamic tunnel width modulation
-                    double widthWobble = smoothNoise3D(x, y, z, seg.roughnessSeed ^ 0x5A9E5555L, 16.0) * 0.012;
-                    double thresholdSq = 0.036 + widthWobble;
+                        // Dynamic tunnel width modulation
+                        double widthWobble = smoothNoise3D(x, y, z, seg.roughnessSeed ^ 0x5A9E5555L, 16.0) * 0.012;
+                        double thresholdSq = 0.036 + widthWobble;
 
-                    boolean isWallCave = (cDistSq < thresholdSq) || (cheeseDistSq < 0.024 && cDistSq < 0.08);
+                        isWallCave = (cDistSq < thresholdSq) || (cheeseDistSq < 0.024 && cDistSq < 0.08);
 
-                    // 4. RARE INNER WALL EXPOSURE (Ít khi lộ ra ngoài):
-                    // Keep most cave tunnels embedded inside the wall rock.
-                    // Only allow breaking through the inner face (wallDistNorm < 0.25) at rare entrance spots (~12-15% chance).
-                    if (isWallCave && wallDistNorm < 0.25) {
-                        double entranceNoise = smoothNoise3D(x, y, z, seg.roughnessSeed ^ 0xEE77AA11L, 36.0);
-                        if (entranceNoise < 0.42) {
-                            isWallCave = false; // Kept hidden behind solid rock face!
+                        // 4. RARE INNER WALL EXPOSURE (Ít khi lộ ra ngoài):
+                        // Keep most cave tunnels embedded inside the wall rock.
+                        // Only allow breaking through the inner face (wallDistNorm < 0.25) at rare entrance spots (~12-15% chance).
+                        if (isWallCave && wallDistNorm < 0.25) {
+                            double entranceNoise = smoothNoise3D(x, y, z, seg.roughnessSeed ^ 0xEE77AA11L, 36.0);
+                            if (entranceNoise < 0.42) {
+                                isWallCave = false; // Kept hidden behind solid rock face!
+                            }
                         }
-                    }
 
-                    // 5. STRICT BEDROCK SAFETY GUARD:
-                    // Fade cave carving to 0 before wallDistNorm reaches 0.78, guaranteeing at least
-                    // ~4 blocks of solid sandstone wall buffer before the Bedrock safety wall begins!
-                    if (wallDistNorm > 0.78) {
-                        isWallCave = false;
-                    } else if (wallDistNorm > 0.62) {
-                        double fade = (0.78 - wallDistNorm) / 0.16; // 1.0 -> 0.0
-                        double roll = (smoothNoise3D(x, y, z, seg.roughnessSeed ^ 0x5A9E6666L, 4.0) + 1.0) * 0.5;
-                        if (roll > fade) {
+                        // 5. STRICT BEDROCK SAFETY GUARD:
+                        // Fade cave carving to 0 before wallDistNorm reaches 0.78, guaranteeing at least
+                        // ~4 blocks of solid sandstone wall buffer before the Bedrock safety wall begins!
+                        if (wallDistNorm > 0.78) {
                             isWallCave = false;
+                        } else if (wallDistNorm > 0.62) {
+                            double fade = (0.78 - wallDistNorm) / 0.16; // 1.0 -> 0.0
+                            double roll = (smoothNoise3D(x, y, z, seg.roughnessSeed ^ 0x5A9E6666L, 4.0) + 1.0) * 0.5;
+                            if (roll > fade) {
+                                isWallCave = false;
+                            }
                         }
+
                     }
 
-                    // Keep bottom fill floor stack solid
-                    if (seg.allowBelowBedrock && bottomFillBlock(seg, y) != null) {
+                    // No caves in the walls of the deep sea
+                    if (y <= BOTTOM_FILL_WATER_TOP_Y) {
                         isWallCave = false;
                     }
 
                     if (isWallCave) {
-                        if (y <= BOTTOM_FILL_WATER_TOP_Y) {
-                            level.setBlock(blockPos, Blocks.WATER.defaultBlockState(), 2);
-                        } else {
-                            BlockState existing = level.getBlockState(blockPos);
-                            if (isCarveReplaceable(existing)) {
-                                level.setBlock(blockPos, Blocks.AIR.defaultBlockState(), 2);
-                                cleanUpFloatingFoliageAbove(level, blockPos);
-                            }
+                        BlockState existing = level.getBlockState(blockPos);
+                        if (isCarveReplaceable(existing)) {
+                            level.setBlock(blockPos, Blocks.AIR.defaultBlockState(), 2);
+                            cleanUpFloatingFoliageAbove(level, blockPos);
                         }
                     } else {
                         level.setBlock(blockPos, pickWallRock(x, y, z, seg.roughnessSeed ^ 0xC0FFEE77B0B0B0B0L), 2);
@@ -1975,8 +2411,8 @@ public class GiantCrackParams {
         return false;
     }
 
-    private static boolean placeLedgeBlock(WorldGenLevel level, BlockPos blockPos, Segment seg, double localA, double localB, int x, int y, int z, double halfLength, double effectiveHalfWidth) {
-        for (RiftLedge lg : seg.ledges) {
+    private static boolean placeLedgeBlock(WorldGenLevel level, BlockPos blockPos, Segment seg, LayerDecor decor, double localA, double localB, int x, int y, int z, double halfLength, double effectiveHalfWidth) {
+        for (RiftLedge lg : decor.ledges) {
             if (RiftLedge.isInsideLedge(lg, localA, localB, x, y, z, halfLength, effectiveHalfWidth, seg.roughnessSeed)) {
                 boolean isTopSurface = !RiftLedge.isInsideLedge(lg, localA, localB, x, y + 1, z, halfLength, effectiveHalfWidth, seg.roughnessSeed);
                 boolean isBottomSurface = !RiftLedge.isInsideLedge(lg, localA, localB, x, y - 1, z, halfLength, effectiveHalfWidth, seg.roughnessSeed);
@@ -1989,7 +2425,7 @@ public class GiantCrackParams {
         }
 
         if (y <= -100) {
-            for (RiftGiantLedge gl : seg.giantLedges) {
+            for (RiftGiantLedge gl : decor.giantLedges) {
                 if (RiftGiantLedge.isInsideGiantLedge(gl, localA, localB, x, y, z, halfLength, effectiveHalfWidth, seg.roughnessSeed)) {
                     if (gl.variant == RiftLedge.Variant.HOLLOW && RiftGiantLedge.isInsideHollowBasin(gl, localA, localB, x, y, z, halfLength, effectiveHalfWidth)) {
                         if (RiftGiantLedge.isHollowFloor(gl, localA, localB, x, y, z, halfLength, effectiveHalfWidth)) {
@@ -2048,6 +2484,27 @@ public class GiantCrackParams {
                     boolean isOuterEdge = RiftGiantLedge.isOuterEdge(gl, localA, localB, halfLength, effectiveHalfWidth);
                     double edgeDistNorm = RiftGiantLedge.getEdgeDistanceNorm(gl, localA, localB, halfLength, effectiveHalfWidth);
 
+                    if (gl.variant == RiftLedge.Variant.LICHEN_SAVANNA) {
+                        LichenSavanna.Spot spot = savannaSpotLocal(gl, localA, localB, halfLength, effectiveHalfWidth);
+                        int pond = LichenSavanna.pondDepth(seg.roughnessSeed, x, z, spot);
+                        boolean nearPond = false;
+                        if (pond == 0 && y == gl.yTop) {
+                            double cosO = Math.cos(seg.orientationAngle), sinO = Math.sin(seg.orientationAngle);
+                            for (int[] d : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
+                                double nA = localA + d[0] * cosO + d[1] * sinO;
+                                double nB = localB - d[0] * sinO + d[1] * cosO;
+                                if (LichenSavanna.pondDepth(seg.roughnessSeed, x + d[0], z + d[1],
+                                        savannaSpotLocal(gl, nA, nB, halfLength, effectiveHalfWidth)) > 0) {
+                                    nearPond = true;
+                                    break;
+                                }
+                            }
+                        }
+                        LichenSavanna.placeLedgeBlock(level, blockPos, gl.yTop, isTopSurface, isBottomSurface, isOuterEdge, spot, pond,
+                                nearPond, seg.roughnessSeed, pickWallRock(x, y, z, seg.roughnessSeed ^ 0x1E6D6E7L));
+                        return true;
+                    }
+
                     applyLedgeDecoration(level, blockPos, seg, x, y, z, gl.variant, isTopSurface, isBottomSurface, isOuterEdge, edgeDistNorm, gl.sCenter, halfLength, gl.sHalfLength, localA, gl, localB, effectiveHalfWidth);
                     return true;
                 }
@@ -2056,8 +2513,8 @@ public class GiantCrackParams {
         return false;
     }
 
-    private static boolean placeBridgeBlock(WorldGenLevel level, BlockPos blockPos, Segment seg, double localA, double localB, int x, int y, int z, double halfLength, double effectiveHalfWidth) {
-        for (RiftBridge br : seg.bridges) {
+    private static boolean placeBridgeBlock(WorldGenLevel level, BlockPos blockPos, Segment seg, RiftBridge[] bridges, double localA, double localB, int x, int y, int z, double halfLength, double effectiveHalfWidth) {
+        for (RiftBridge br : bridges) {
             if (RiftBridge.isInsideBridge(br, localA, localB, x, y, z, halfLength, effectiveHalfWidth, seg.roughnessSeed)) {
                 if (br.variant == RiftLedge.Variant.HOLLOW && RiftBridge.isInsideHollowBasin(br, localA, localB, x, y, z, halfLength, effectiveHalfWidth)) {
                     if (RiftBridge.isHollowPartitionWall(br, localA, localB, x, y, z, halfLength, effectiveHalfWidth)) {
@@ -2708,6 +3165,94 @@ public class GiantCrackParams {
         }
     }
 
+    /** A chunk seen in one crack's own axes: how far it reaches along (A) and across (B) the crack. */
+    private static final class ChunkFrame {
+        final double middleX, middleZ, cosO, sinO, halfExtent;
+        /** Range of localA over the chunk's block centres, and the smallest |localA| / |localB| in it. */
+        double loA, hiA, minA, minB;
+
+        ChunkFrame(ChunkPos chunkPos, double cosO, double sinO) {
+            this.middleX = chunkPos.getMinBlockX() + 8.0;
+            this.middleZ = chunkPos.getMinBlockZ() + 8.0;
+            this.cosO = cosO;
+            this.sinO = sinO;
+            this.halfExtent = 7.5 * (Math.abs(cosO) + Math.abs(sinO)) + 1.0E-3;
+        }
+
+        void moveTo(double centerX, double centerZ) {
+            double dx = this.middleX - centerX;
+            double dz = this.middleZ - centerZ;
+            double a = dx * this.cosO + dz * this.sinO;
+            double b = -dx * this.sinO + dz * this.cosO;
+            this.loA = a - this.halfExtent;
+            this.hiA = a + this.halfExtent;
+            this.minA = Math.max(0.0, Math.abs(a) - this.halfExtent);
+            this.minB = Math.max(0.0, Math.abs(b) - this.halfExtent);
+        }
+
+        boolean overlapsA(double center, double halfSpan) {
+            return this.hiA >= center - halfSpan && this.loA <= center + halfSpan;
+        }
+    }
+
+    /**
+     * The bridges and ledges that can show up in one layer of one chunk, in their
+     * original order. A crack has up to ~120 of them and usually none are near, so
+     * picking them once per layer replaces testing all of them for every block.
+     */
+    private static final class LayerDecor {
+        private static final RiftBridge[] NO_BRIDGES = new RiftBridge[0];
+        private static final RiftLedge[] NO_LEDGES = new RiftLedge[0];
+        private static final RiftGiantLedge[] NO_GIANT_LEDGES = new RiftGiantLedge[0];
+        static final LayerDecor NONE = new LayerDecor(NO_BRIDGES, NO_LEDGES, NO_GIANT_LEDGES);
+        /** Ledges are anchored up to 30 blocks inside the wall; one more for rounding. */
+        private static final double MAX_WALL_ANCHOR = 31.0;
+
+        final RiftBridge[] bridges;
+        final RiftLedge[] ledges;
+        final RiftGiantLedge[] giantLedges;
+
+        private LayerDecor(RiftBridge[] bridges, RiftLedge[] ledges, RiftGiantLedge[] giantLedges) {
+            this.bridges = bridges;
+            this.ledges = ledges;
+            this.giantLedges = giantLedges;
+        }
+
+        static LayerDecor near(Segment seg, ChunkFrame frame, int y, double halfLength, double halfWidth) {
+            if (frame.minB > halfWidth * WIDTH_PULSE_MAX_MULTIPLIER * EFFECTIVE_MAX_MULTIPLIER + MAX_WALL_ANCHOR) {
+                return NONE;
+            }
+            List<RiftBridge> bridges = null;
+            for (RiftBridge br : seg.bridges) {
+                if (br.mightReachLayer(y) && frame.overlapsA(br.sCenter * halfLength, br.sHalfWidth + 0.01)) {
+                    if (bridges == null) bridges = new ArrayList<>();
+                    bridges.add(br);
+                }
+            }
+            List<RiftLedge> ledges = null;
+            for (RiftLedge lg : seg.ledges) {
+                if (lg.mightReachLayer(y) && frame.overlapsA(lg.sCenter * halfLength, lg.sHalfLength + 0.01)) {
+                    if (ledges == null) ledges = new ArrayList<>();
+                    ledges.add(lg);
+                }
+            }
+            List<RiftGiantLedge> giantLedges = null;
+            for (RiftGiantLedge gl : seg.giantLedges) {
+                if (gl.mightReachLayer(y) && frame.overlapsA(gl.sCenter * halfLength, gl.sHalfLength + 0.01)) {
+                    if (giantLedges == null) giantLedges = new ArrayList<>();
+                    giantLedges.add(gl);
+                }
+            }
+            if (bridges == null && ledges == null && giantLedges == null) {
+                return NONE;
+            }
+            return new LayerDecor(
+                    bridges == null ? NO_BRIDGES : bridges.toArray(NO_BRIDGES),
+                    ledges == null ? NO_LEDGES : ledges.toArray(NO_LEDGES),
+                    giantLedges == null ? NO_GIANT_LEDGES : giantLedges.toArray(NO_GIANT_LEDGES));
+        }
+    }
+
     /**
      * pulse and angular harmonics. Shared by the carve and by cliff-tree
      * anchoring so the two can't drift apart.
@@ -2730,9 +3275,23 @@ public class GiantCrackParams {
         }
     }
 
+    /** The shape of a layer never changes, so each one is built once and kept with its segment. */
     private static LayerShape layerShape(Segment seg, int layer) {
+        LayerShape[] cache = seg.layerShapes;
+        if (layer < 0 || layer >= cache.length) {
+            return buildLayerShape(seg, layer);
+        }
+        LayerShape shape = cache[layer];
+        if (shape == null) {
+            shape = buildLayerShape(seg, layer);
+            cache[layer] = shape;
+        }
+        return shape;
+    }
+
+    private static LayerShape buildLayerShape(Segment seg, int layer) {
         int y = seg.origin.getY() - layer;
-        double t = seg.depth <= 1 ? 1.0 : (double) layer / (double) (seg.depth - 1);
+        double t = seg.depth <= 1 ? 1.0 : clamp((double) layer / (double) (seg.depth - 1), 0.0, 1.0);
         double tt = terraceStep(t, seg.terraceCount, TERRACE_RISER_FRACTION);
 
         double taper;
@@ -2877,128 +3436,6 @@ public class GiantCrackParams {
         double x11 = lerp(c011, c111, sx);
 
         return lerp(lerp(x00, x10, sy), lerp(x01, x11, sy), sz);
-    }
-
-    private static boolean isRavineHorizontalPath(int x, int z, long seed) {
-        double rWarpX = smoothNoise3D(x, 0, z, seed ^ 0x9A8B7C11L, 42.0) * 16.0;
-        double rWarpZ = smoothNoise3D(x, 0, z, seed ^ 0x6E5D4C22L, 42.0) * 16.0;
-        double ravNoise = Math.abs(smoothNoise3D(x + rWarpX, 0, z + rWarpZ, seed ^ 0x3B2A1933L, 48.0));
-        double ravMask = smoothNoise3D(x, 0, z, seed ^ 0xFAEB0144L, 85.0);
-        return ravMask > 0.02 && ravNoise < 0.085;
-    }
-
-    /**
-     * Checks if a point is inside an Underwater Ravine cutting into the submerged island.
-     * Ravines are deep winding fissures 60 to 120 blocks deep filled with open water.
-     */
-    private static boolean isInsideUnderwaterRavine(int x, int y, int z, double islandSurfaceY, long seed) {
-        double rWarpX = smoothNoise3D(x, 0, z, seed ^ 0x9A8B7C11L, 42.0) * 16.0;
-        double rWarpZ = smoothNoise3D(x, 0, z, seed ^ 0x6E5D4C22L, 42.0) * 16.0;
-        double ravNoise = Math.abs(smoothNoise3D(x + rWarpX, 0, z + rWarpZ, seed ^ 0x3B2A1933L, 48.0));
-        double ravMask = smoothNoise3D(x, 0, z, seed ^ 0xFAEB0144L, 85.0);
-
-        if (ravMask > 0.02 && ravNoise < 0.085) {
-            double ravWidthNorm = ravNoise / 0.085; // 0.0 (center) -> 1.0 (edge)
-            double depthFactor = (smoothNoise3D(x, 0, z, seed ^ 0x77E12A55L, 30.0) + 1.0) * 0.5;
-            double ravDepth = 60.0 + depthFactor * 60.0; // 60.0 .. 120.0 blocks
-            double wallRoughness = smoothNoise3D(x, y, z, seed ^ 0x88F23B66L, 3.5) * 0.12;
-            double shapeFactor = Math.max(0.0, 1.0 - (ravWidthNorm + wallRoughness) * (ravWidthNorm + wallRoughness));
-            double ravineFloorY = islandSurfaceY - ravDepth * shapeFactor;
-            return y > ravineFloorY;
-        }
-        return false;
-    }
-
-    /**
-     * Checks if a point is inside a solitary or clustered Rock Pillar on the submerged island.
-     * Pillars rise 15 to 45 blocks tall from the seabed.
-     */
-    private static boolean isInsideRockPillar(int x, int y, int z, double islandSurfaceY, long seed) {
-        if (isRavineHorizontalPath(x, z, seed)) return false;
-
-        int cellX = (int) Math.floor(x / 32.0);
-        int cellZ = (int) Math.floor(z / 32.0);
-
-        for (int dx = -1; dx <= 1; dx++) {
-            for (int dz = -1; dz <= 1; dz++) {
-                int cx = cellX + dx;
-                int cz = cellZ + dz;
-                long cellSeed = seed ^ ((long) cx * 341873128712L + (long) cz * 132897987541L + 0xA8B9C0L);
-                double hasPillar = (hashNoise(cx, 0, cz, cellSeed) + 1.0) * 0.5;
-                if (hasPillar < 0.58) continue; // ~42% of cells have a pillar
-
-                double px = cx * 32.0 + 6.0 + ((hashNoise(cx, 1, cz, cellSeed) + 1.0) * 0.5) * 20.0;
-                double pz = cz * 32.0 + 6.0 + ((hashNoise(cx, 2, cz, cellSeed) + 1.0) * 0.5) * 20.0;
-                double pRadius = 2.5 + ((hashNoise(cx, 3, cz, cellSeed) + 1.0) * 0.5) * 3.5; // 2.5 .. 6.0 radius
-                double pHeight = 15.0 + ((hashNoise(cx, 4, cz, cellSeed) + 1.0) * 0.5) * 30.0; // 15 .. 45 height
-
-                double distSq = (x - px) * (x - px) + (z - pz) * (z - pz);
-                double topY = islandSurfaceY + pHeight;
-                if (y <= topY && y >= islandSurfaceY - 12.0) {
-                    double heightFrac = Math.max(0.0, (y - islandSurfaceY) / Math.max(1.0, pHeight));
-                    double currentR = pRadius * (1.0 - heightFrac * 0.35); // upward taper
-                    double roughness = smoothNoise3D(x, y, z, cellSeed ^ 0x55AA11L, 3.0) * 0.7;
-                    double effR = currentR + roughness;
-                    if (distSq <= effR * effR) {
-                        return true;
-                    }
-                }
-            }
-        }
-        return false;
-    }
-
-    /**
-     * Checks if a point is inside a natural Rocky Sea Arch spanning the seabed.
-     * Returns: 1 if inside solid arch stone, -1 if inside hollow arch opening, 0 if outside
-     */
-    private static int checkRockyArch(int x, int y, int z, double islandSurfaceY, long seed) {
-        if (isRavineHorizontalPath(x, z, seed)) return 0;
-
-        int cellX = (int) Math.floor(x / 48.0);
-        int cellZ = (int) Math.floor(z / 48.0);
-
-        for (int dx = -1; dx <= 1; dx++) {
-            for (int dz = -1; dz <= 1; dz++) {
-                int cx = cellX + dx;
-                int cz = cellZ + dz;
-                long cellSeed = seed ^ ((long) cx * 98712365412L + (long) cz * 74125896325L + 0xFE11C2L);
-                double hasArch = (hashNoise(cx, 0, cz, cellSeed) + 1.0) * 0.5;
-                if (hasArch < 0.65) continue; // ~35% of cells have an arch
-
-                double ax = cx * 48.0 + 10.0 + ((hashNoise(cx, 1, cz, cellSeed) + 1.0) * 0.5) * 28.0;
-                double az = cz * 48.0 + 10.0 + ((hashNoise(cx, 2, cz, cellSeed) + 1.0) * 0.5) * 28.0;
-                double angle = ((hashNoise(cx, 3, cz, cellSeed) + 1.0) * 0.5) * Math.PI;
-                double spanLen = 14.0 + ((hashNoise(cx, 4, cz, cellSeed) + 1.0) * 0.5) * 12.0; // 14 .. 26 blocks
-                double archH = 10.0 + ((hashNoise(cx, 5, cz, cellSeed) + 1.0) * 0.5) * 8.0;   // 10 .. 18 blocks
-                double thick = 3.2 + ((hashNoise(cx, 6, cz, cellSeed) + 1.0) * 0.5) * 1.8;   // 3.2 .. 5.0 thickness
-                double width = 5.0 + ((hashNoise(cx, 7, cz, cellSeed) + 1.0) * 0.5) * 4.0;   // 5.0 .. 9.0 width
-
-                double cosA = Math.cos(angle);
-                double sinA = Math.sin(angle);
-                double dX = x - ax;
-                double dZ = z - az;
-                double u = dX * cosA + dZ * sinA;     // along arch span
-                double v = -dX * sinA + dZ * cosA;    // perpendicular to arch
-
-                double halfSpan = spanLen * 0.5;
-                double halfW = width * 0.5;
-                if (Math.abs(u) <= halfSpan && Math.abs(v) <= halfW) {
-                    double uNorm = u / halfSpan;
-                    double archPeak = archH * (1.0 - uNorm * uNorm);
-                    double yTop = islandSurfaceY + archPeak;
-                    double yBottom = yTop - thick;
-                    double rough = smoothNoise3D(x, y, z, cellSeed ^ 0x334455L, 2.5) * 0.6;
-
-                    if (y <= yTop + rough && y >= yBottom - rough) {
-                        return 1; // Solid Arch Stone
-                    } else if (y < yBottom - rough && y >= islandSurfaceY) {
-                        return -1; // Hollow Arch Tunnel Opening
-                    }
-                }
-            }
-        }
-        return 0;
     }
 
     /**
@@ -3410,40 +3847,6 @@ public class GiantCrackParams {
         }
     }
 
-    /**
-     * Maps a Y level, inside the core cross-section of a segment that allows
-     * below-bedrock (seg.allowBelowBedrock), onto the fixed bottom-fill
-     * stack: bedrock floor -> obsidian -> lava -> magma -> obsidian -> water
-     * (up to BOTTOM_FILL_WATER_TOP_Y). Returns null if y is above the water
-     * cap or the segment has no bottom fill configured (e.g. a branch),
-     * meaning "carve as plain void here instead".
-     */
-    private static BlockState bottomFillBlock(Segment seg, int y) {
-        if (seg.bottomFillBottomY == Integer.MIN_VALUE) {
-            return null;
-        }
-        int bedrockEndY = seg.bottomFillBottomY + (BOTTOM_BEDROCK_THICKNESS - 1);
-        if (y <= bedrockEndY) {
-            return Blocks.BEDROCK.defaultBlockState();
-        }
-        if (y <= seg.bottomFillObsidian1EndY) {
-            return Blocks.OBSIDIAN.defaultBlockState();
-        }
-        if (y <= seg.bottomFillLavaEndY) {
-            return Blocks.LAVA.defaultBlockState();
-        }
-        if (y <= seg.bottomFillMagmaEndY) {
-            return Blocks.MAGMA_BLOCK.defaultBlockState();
-        }
-        if (y <= seg.bottomFillObsidian2EndY) {
-            return Blocks.OBSIDIAN.defaultBlockState();
-        }
-        if (y <= BOTTOM_FILL_WATER_TOP_Y) {
-            return Blocks.WATER.defaultBlockState();
-        }
-        return null;
-    }
-
     static double clamp(double v, double min, double max) {
         return v < min ? min : Math.min(v, max);
     }
@@ -3485,16 +3888,6 @@ public class GiantCrackParams {
         final long crumbleSeed;
         final boolean allowBelowBedrock;
 
-        // BOTTOM FILL band boundaries (inclusive end-Y for each band, all
-        // measured going UP from the floor). Integer.MIN_VALUE sentinel on
-        // bottomFillBottomY means "no bottom fill" (branches, or anything
-        // built with allowBelowBedrock == false) - see bottomFillBlock().
-        final int bottomFillBottomY;
-        final int bottomFillObsidian1EndY;
-        final int bottomFillLavaEndY;
-        final int bottomFillMagmaEndY;
-        final int bottomFillObsidian2EndY;
-
         // Assigned by buildSegment() immediately after construction - the
         // trees are derived from the finished Segment's layer geometry, so
         // they can't be built inside the constructor.
@@ -3509,23 +3902,32 @@ public class GiantCrackParams {
         RiftLedge[] ledges = new RiftLedge[0];
         RiftGiantLedge[] giantLedges = new RiftGiantLedge[0];
         GiantVine[] giantVines = new GiantVine[0];
+        // Built lazily on first use, see fungiteBays().
+        volatile FungiteBay[] fungiteBays;
+        // Built lazily as well, from random numbers of their own.
+        volatile SpiderDen[] spiderDens;
+        volatile List<Creamshelves.Cluster> creamshelves;
+        double[][] bayZones; // {sCenter, sHalf (normalized), side} per bay, the Rimstone Grove last
+        RimstoneGrove rimstoneGrove; // main crack only, across from the bay
+        FrostlaceShelf frostlaceShelf; // main crack only, beyond the tip with more room
         // Kapok tree anchor positions collected during carve, placed post-carve.
         final java.util.concurrent.CopyOnWriteArrayList<BlockPos> kapokAnchors = new java.util.concurrent.CopyOnWriteArrayList<>();
-        // Canopra tree anchor positions on the submerged island.
-        final java.util.concurrent.CopyOnWriteArrayList<BlockPos> canopraAnchors = new java.util.concurrent.CopyOnWriteArrayList<>();
+        // The sea at its bottom (main crack only), built lazily, see sea().
+        volatile DeepSea sea;
 
         final int minChunkX, maxChunkX, minChunkZ, maxChunkZ;
+        // Filled on demand by layerShape(). Two threads may both build an entry; they build the same one.
+        final LayerShape[] layerShapes;
 
         Segment(BlockPos origin, int depth, double halfLength, double halfWidth, double narrowFraction,
                 double orientationAngle, double bulgeAmplitude, double bulgePhase,
                 double[] pathOffsetX, double[] pathOffsetZ,
                 double[] harmonicAmplitudes, double[] harmonicPhases, double[] harmonicTwists,
                 double[] widthPulseAmplitudes, double[] widthPulsePhases, double[] widthPulseTwists,
-                double terraceCount, long roughnessSeed, long crumbleSeed, boolean allowBelowBedrock,
-                int bottomFillBottomY, int bottomFillObsidian1EndY, int bottomFillLavaEndY,
-                int bottomFillMagmaEndY, int bottomFillObsidian2EndY) {
+                double terraceCount, long roughnessSeed, long crumbleSeed, boolean allowBelowBedrock) {
             this.origin = origin;
             this.depth = depth;
+            this.layerShapes = new LayerShape[depth + 3];
             this.halfLength = halfLength;
             this.halfWidth = halfWidth;
             this.narrowFraction = narrowFraction;
@@ -3544,12 +3946,6 @@ public class GiantCrackParams {
             this.roughnessSeed = roughnessSeed;
             this.crumbleSeed = crumbleSeed;
             this.allowBelowBedrock = allowBelowBedrock;
-            this.bottomFillBottomY = bottomFillBottomY;
-            this.bottomFillObsidian1EndY = bottomFillObsidian1EndY;
-            this.bottomFillLavaEndY = bottomFillLavaEndY;
-            this.bottomFillMagmaEndY = bottomFillMagmaEndY;
-            this.bottomFillObsidian2EndY = bottomFillObsidian2EndY;
-
             double maxHalfLength = halfLength + (allowBelowBedrock ? MAX_EXPANSION_MARGIN : 0.0);
             double outwardMargin = allowBelowBedrock ? MAX_OUTWARD_MARGIN : 0.0;
             double pathWander = maxAbs(pathOffsetX, pathOffsetZ);

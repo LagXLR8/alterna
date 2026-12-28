@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "alterna:block/smooth_concrete",
+    "side": "alterna:block/smooth_concrete",
+    "top": "alterna:block/smooth_concrete"
+  }
+}

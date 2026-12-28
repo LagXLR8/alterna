@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "FFF",
+    "FHF"
+  ],
+  "key": {
+    "F": "alterna:ember_feather",
+    "H": "minecraft:leather_helmet"
+  },
+  "result": {
+    "count": 1,
+    "id": "alterna:feather_cap"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "values": [
+    "alterna:crimson_icicle",
+    "minecraft:ice",
+    "minecraft:frosted_ice",
+    {
+      "id": "alterna:clear_ice",
+      "required": false
+    },
+    {
+      "id": "alterna:frostlace",
+      "required": false
+    },
+    {
+      "id": "alterna:icicle",
+      "required": false
+    }
+  ]
+}

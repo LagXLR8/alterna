@@ -1,0 +1,72 @@
+{
+  "variants": {
+    "shells=1": [
+      {
+        "model": "alterna:block/scallops_1"
+      },
+      {
+        "model": "alterna:block/scallops_1",
+        "y": 90
+      },
+      {
+        "model": "alterna:block/scallops_1",
+        "y": 180
+      },
+      {
+        "model": "alterna:block/scallops_1",
+        "y": 270
+      }
+    ],
+    "shells=2": [
+      {
+        "model": "alterna:block/scallops_2"
+      },
+      {
+        "model": "alterna:block/scallops_2",
+        "y": 90
+      },
+      {
+        "model": "alterna:block/scallops_2",
+        "y": 180
+      },
+      {
+        "model": "alterna:block/scallops_2",
+        "y": 270
+      }
+    ],
+    "shells=3": [
+      {
+        "model": "alterna:block/scallops_3"
+      },
+      {
+        "model": "alterna:block/scallops_3",
+        "y": 90
+      },
+      {
+        "model": "alterna:block/scallops_3",
+        "y": 180
+      },
+      {
+        "model": "alterna:block/scallops_3",
+        "y": 270
+      }
+    ],
+    "shells=4": [
+      {
+        "model": "alterna:block/scallops_4"
+      },
+      {
+        "model": "alterna:block/scallops_4",
+        "y": 90
+      },
+      {
+        "model": "alterna:block/scallops_4",
+        "y": 180
+      },
+      {
+        "model": "alterna:block/scallops_4",
+        "y": 270
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "alterna:block/spider_cocoon_side",
+    "north": "alterna:block/spider_cocoon_side",
+    "south": "alterna:block/spider_cocoon_back",
+    "east": "alterna:block/spider_cocoon_side",
+    "west": "alterna:block/spider_cocoon_back",
+    "up": "alterna:block/spider_cocoon_top",
+    "down": "alterna:block/spider_cocoon_bottom"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": "alterna:plaster_concrete"
+  },
+  "result": {
+    "count": 6,
+    "id": "alterna:plaster_concrete_slab"
+  }
+}

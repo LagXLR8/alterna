@@ -1,0 +1,252 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "s": "alterna:block/honeypot_nest_side",
+    "t": "alterna:block/honeypot_nest_top",
+    "particle": "alterna:block/honeypot_nest_bottom",
+    "h": "alterna:block/honeypot_nest_honey3"
+  },
+  "elements": [
+    {
+      "from": [
+        -4,
+        0,
+        -4
+      ],
+      "to": [
+        20,
+        11,
+        20
+      ],
+      "faces": {
+        "north": {
+          "texture": "#s",
+          "uv": [
+            0,
+            0,
+            12.0,
+            5.5
+          ]
+        },
+        "south": {
+          "texture": "#s",
+          "uv": [
+            2,
+            0,
+            14.0,
+            5.5
+          ]
+        },
+        "east": {
+          "texture": "#s",
+          "uv": [
+            4,
+            0,
+            16.0,
+            5.5
+          ]
+        },
+        "west": {
+          "texture": "#s",
+          "uv": [
+            1,
+            0,
+            13.0,
+            5.5
+          ]
+        },
+        "up": {
+          "texture": "#t",
+          "uv": [
+            0,
+            0,
+            12.0,
+            12.0
+          ]
+        },
+        "down": {
+          "texture": "#t",
+          "uv": [
+            0,
+            0,
+            12.0,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        -2,
+        11,
+        -2
+      ],
+      "to": [
+        18,
+        16,
+        18
+      ],
+      "faces": {
+        "north": {
+          "texture": "#s",
+          "uv": [
+            0.5,
+            5.5,
+            10.5,
+            8.0
+          ]
+        },
+        "south": {
+          "texture": "#s",
+          "uv": [
+            2.5,
+            5.5,
+            12.5,
+            8.0
+          ]
+        },
+        "east": {
+          "texture": "#s",
+          "uv": [
+            4.5,
+            5.5,
+            14.5,
+            8.0
+          ]
+        },
+        "west": {
+          "texture": "#s",
+          "uv": [
+            1.5,
+            5.5,
+            11.5,
+            8.0
+          ]
+        },
+        "up": {
+          "texture": "#t",
+          "uv": [
+            0.5,
+            0,
+            10.5,
+            10.0
+          ]
+        },
+        "down": {
+          "texture": "#t",
+          "uv": [
+            0.5,
+            0,
+            10.5,
+            10.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        -4.03,
+        -0.03,
+        -4.03
+      ],
+      "to": [
+        20.03,
+        11.03,
+        20.03
+      ],
+      "faces": {
+        "north": {
+          "texture": "#h",
+          "uv": [
+            0,
+            0,
+            12.0,
+            5.5
+          ]
+        },
+        "south": {
+          "texture": "#h",
+          "uv": [
+            2,
+            0,
+            14.0,
+            5.5
+          ]
+        },
+        "east": {
+          "texture": "#h",
+          "uv": [
+            4,
+            0,
+            16.0,
+            5.5
+          ]
+        },
+        "west": {
+          "texture": "#h",
+          "uv": [
+            1,
+            0,
+            13.0,
+            5.5
+          ]
+        }
+      },
+      "light_emission": 14,
+      "shade": false
+    },
+    {
+      "from": [
+        -2.03,
+        10.97,
+        -2.03
+      ],
+      "to": [
+        18.03,
+        16.03,
+        18.03
+      ],
+      "faces": {
+        "north": {
+          "texture": "#h",
+          "uv": [
+            0.5,
+            5.5,
+            10.5,
+            8.0
+          ]
+        },
+        "south": {
+          "texture": "#h",
+          "uv": [
+            2.5,
+            5.5,
+            12.5,
+            8.0
+          ]
+        },
+        "east": {
+          "texture": "#h",
+          "uv": [
+            4.5,
+            5.5,
+            14.5,
+            8.0
+          ]
+        },
+        "west": {
+          "texture": "#h",
+          "uv": [
+            1.5,
+            5.5,
+            11.5,
+            8.0
+          ]
+        }
+      },
+      "light_emission": 14,
+      "shade": false
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": "alterna:dark_panel_concrete"
+  },
+  "result": {
+    "count": 4,
+    "id": "alterna:dark_panel_concrete_stairs"
+  }
+}

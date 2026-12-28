@@ -1,0 +1,5 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": ["minecraft:plains", "minecraft:sunflower_plains", "minecraft:meadow", "minecraft:savanna", "minecraft:savanna_plateau", "minecraft:cherry_grove", "minecraft:flower_forest"],
+  "spawners": {"type": "alterna:grasshopper", "weight": 10, "minCount": 2, "maxCount": 4}
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "alterna:block/colossal_cross",
+  "textures": {
+    "cross": "alterna:block/colossal_kelp_1",
+    "particle": "minecraft:block/kelp_plant"
+  }
+}

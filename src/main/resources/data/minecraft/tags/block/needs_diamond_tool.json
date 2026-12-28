@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "alterna:permafrost",
+    "alterna:steel_door",
+    "alterna:bunker_door",
+    "alterna:lab_door"
+  ]
+}

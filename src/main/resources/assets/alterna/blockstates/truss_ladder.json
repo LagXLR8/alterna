@@ -1,0 +1,82 @@
+{
+  "variants": {
+    "axis=x,facing=down": {
+      "model": "alterna:block/truss_ladder_thang",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,facing=down": {
+      "model": "alterna:block/truss_ladder_thang",
+      "x": 90
+    },
+    "axis=z,facing=down": {
+      "model": "alterna:block/truss_ladder_thang",
+      "x": 90,
+      "y": 180
+    },
+    "axis=x,facing=up": {
+      "model": "alterna:block/truss_ladder_thang",
+      "x": 270,
+      "y": 270
+    },
+    "axis=y,facing=up": {
+      "model": "alterna:block/truss_ladder_thang",
+      "x": 270,
+      "y": 180
+    },
+    "axis=z,facing=up": {
+      "model": "alterna:block/truss_ladder_thang",
+      "x": 270
+    },
+    "axis=x,facing=north": {
+      "model": "alterna:block/truss_ladder_thang",
+      "z": 90
+    },
+    "axis=y,facing=north": {
+      "model": "alterna:block/truss_ladder_thang"
+    },
+    "axis=z,facing=north": {
+      "model": "alterna:block/truss_ladder_thang"
+    },
+    "axis=x,facing=south": {
+      "model": "alterna:block/truss_ladder_thang",
+      "y": 180,
+      "z": 90
+    },
+    "axis=y,facing=south": {
+      "model": "alterna:block/truss_ladder_thang",
+      "y": 180
+    },
+    "axis=z,facing=south": {
+      "model": "alterna:block/truss_ladder_thang",
+      "y": 180
+    },
+    "axis=x,facing=west": {
+      "model": "alterna:block/truss_ladder_thang",
+      "y": 270
+    },
+    "axis=y,facing=west": {
+      "model": "alterna:block/truss_ladder_thang",
+      "y": 270
+    },
+    "axis=z,facing=west": {
+      "model": "alterna:block/truss_ladder_thang",
+      "x": 90,
+      "y": 180,
+      "z": 90
+    },
+    "axis=x,facing=east": {
+      "model": "alterna:block/truss_ladder_thang",
+      "y": 90
+    },
+    "axis=y,facing=east": {
+      "model": "alterna:block/truss_ladder_thang",
+      "y": 90
+    },
+    "axis=z,facing=east": {
+      "model": "alterna:block/truss_ladder_thang",
+      "x": 270,
+      "z": 90
+    }
+  }
+}

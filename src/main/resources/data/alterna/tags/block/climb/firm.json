@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "alterna:crimson_glacier_ice",
+    "alterna:blush_ice",
+    "alterna:crimson_ice",
+    "minecraft:packed_ice",
+    {
+      "id": "alterna:glacier_ice",
+      "required": false
+    },
+    {
+      "id": "alterna:mossy_ice",
+      "required": false
+    }
+  ]
+}

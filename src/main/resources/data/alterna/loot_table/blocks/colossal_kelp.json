@@ -1,0 +1,53 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "alterna:colossal_kelp"
+        }
+      ],
+      "conditions": [
+        {
+          "block": "alterna:colossal_kelp",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "segment": "1"
+          }
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "alterna:kelp_fruit",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "block": "alterna:colossal_kelp",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "segment": "1",
+            "fruit": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "random_sequence": "alterna:blocks/colossal_kelp"
+}

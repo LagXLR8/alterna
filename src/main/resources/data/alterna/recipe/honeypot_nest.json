@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MMM",
+    "HGH",
+    "MMM"
+  ],
+  "key": {
+    "M": "minecraft:packed_mud",
+    "H": "minecraft:honeycomb",
+    "G": "minecraft:honey_bottle"
+  },
+  "result": {
+    "count": 1,
+    "id": "alterna:honeypot_nest"
+  }
+}

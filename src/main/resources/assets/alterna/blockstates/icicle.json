@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "part=0": {
+      "model": "alterna:block/icicle_base"
+    },
+    "part=1": {
+      "model": "alterna:block/icicle_middle"
+    },
+    "part=2": {
+      "model": "alterna:block/icicle_tip"
+    },
+    "part=3": {
+      "model": "alterna:block/icicle_single"
+    }
+  }
+}

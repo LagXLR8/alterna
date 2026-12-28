@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "part=0": {
+      "model": "alterna:block/crimson_icicle_base"
+    },
+    "part=1": {
+      "model": "alterna:block/crimson_icicle_middle"
+    },
+    "part=2": {
+      "model": "alterna:block/crimson_icicle_tip"
+    },
+    "part=3": {
+      "model": "alterna:block/crimson_icicle_single"
+    }
+  }
+}

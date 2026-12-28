@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "alterna:block/mossy_ice_top",
+    "side": "alterna:block/mossy_ice_side",
+    "bottom": "alterna:block/mossy_ice_bottom"
+  }
+}

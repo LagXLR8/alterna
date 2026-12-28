@@ -1,0 +1,9 @@
+{
+  "variants": {
+    "": {
+      "type": "alterna:wide",
+      "wide": "alterna:block/smooth_concrete_wide",
+      "model": "alterna:block/smooth_concrete"
+    }
+  }
+}

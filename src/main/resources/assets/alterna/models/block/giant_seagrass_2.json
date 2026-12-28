@@ -1,0 +1,12 @@
+{
+  "parent": "alterna:block/wide_cross",
+  "textures": {
+    "cross": "alterna:block/giant_seagrass"
+  },
+  "transform": {
+    "origin": "center",
+    "rotation": {
+      "y": 45.0
+    }
+  }
+}

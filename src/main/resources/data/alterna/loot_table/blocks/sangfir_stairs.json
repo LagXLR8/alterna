@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "alterna:sangfir_stairs"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "alterna:blocks/sangfir_stairs"
+}

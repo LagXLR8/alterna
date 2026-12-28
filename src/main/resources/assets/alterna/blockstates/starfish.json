@@ -1,0 +1,88 @@
+{
+  "variants": {
+    "kind=0": {
+      "model": "alterna:block/sea_critter/red"
+    },
+    "kind=1": {
+      "model": "alterna:block/sea_critter/black"
+    },
+    "kind=2": {
+      "model": "alterna:block/sea_critter/orange"
+    },
+    "kind=3": {
+      "model": "alterna:block/sea_critter/yellow"
+    },
+    "kind=4": {
+      "model": "alterna:block/sea_critter/blue"
+    },
+    "kind=5": {
+      "model": "alterna:block/sea_critter/purple"
+    },
+    "kind=6": {
+      "model": "alterna:block/sea_critter/pink"
+    },
+    "kind=7": {
+      "model": "alterna:block/sea_critter/cyan"
+    },
+    "kind=8": {
+      "model": "alterna:block/sea_critter/white"
+    },
+    "kind=9": {
+      "model": "alterna:block/sea_critter/lime"
+    },
+    "kind=10": {
+      "model": "alterna:block/sea_critter/brown"
+    },
+    "kind=11": {
+      "model": "alterna:block/sea_critter/red"
+    },
+    "kind=12": {
+      "model": "alterna:block/sea_critter/light_blue"
+    },
+    "kind=13": {
+      "model": "alterna:block/sea_critter/magenta"
+    },
+    "kind=14": {
+      "model": "alterna:block/sea_critter/red"
+    },
+    "kind=15": {
+      "model": "alterna:block/sea_critter/blue"
+    },
+    "kind=16": {
+      "model": "alterna:block/sea_critter/white"
+    },
+    "kind=17": {
+      "model": "alterna:block/sea_critter/purple"
+    },
+    "kind=18": {
+      "model": "alterna:block/sea_critter/black"
+    },
+    "kind=19": {
+      "model": "alterna:block/sea_critter/cyan"
+    },
+    "kind=20": {
+      "model": "alterna:block/sea_critter/orange"
+    },
+    "kind=21": {
+      "model": "alterna:block/sea_critter/yellow"
+    },
+    "kind=22": {
+      "model": "alterna:block/sea_critter/pink"
+    },
+    "kind=23": {
+      "model": "alterna:block/sea_critter/light_blue"
+    },
+    "kind=24": {
+      "model": "alterna:block/sea_critter/cyan"
+    },
+    "kind=25": {
+      "model": "alterna:block/sea_critter/purple"
+    },
+    "kind=26": {
+      "model": "alterna:block/sea_critter/lime"
+    },
+    "kind=27": {
+      "model": "alterna:block/sea_critter/pink"
+    }
+  }
+}

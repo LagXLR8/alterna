@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "cracks=0": {
+      "model": "alterna:block/frostlace"
+    },
+    "cracks=1": {
+      "model": "alterna:block/frostlace_cracked_1"
+    },
+    "cracks=2": {
+      "model": "alterna:block/frostlace_cracked_2"
+    },
+    "cracks=3": {
+      "model": "alterna:block/frostlace_cracked_3"
+    }
+  }
+}

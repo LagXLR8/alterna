@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "alterna:raw_crag_shank",
+    "alterna:cooked_crag_shank",
+    "alterna:raw_raptor_meat",
+    "alterna:cooked_raptor_meat"
+  ]
+}

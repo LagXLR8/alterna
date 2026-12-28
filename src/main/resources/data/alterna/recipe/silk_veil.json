@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "CCC"
+  ],
+  "key": {
+    "C": "minecraft:cobweb"
+  },
+  "result": {
+    "count": 8,
+    "id": "alterna:silk_veil"
+  }
+}

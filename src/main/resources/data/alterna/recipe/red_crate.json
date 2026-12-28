@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:chest",
+    "minecraft:red_dye"
+  ],
+  "result": {
+    "count": 1,
+    "id": "alterna:red_crate"
+  }
+}

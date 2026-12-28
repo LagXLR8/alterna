@@ -1,0 +1,154 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "t": "alterna:block/snail_brown"
+  },
+  "elements": [
+    {
+      "from": [
+        6.5,
+        0,
+        5
+      ],
+      "to": [
+        9.5,
+        0.8,
+        13.4
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            2,
+            5,
+            8,
+            7
+          ],
+          "texture": "#t"
+        },
+        "east": {
+          "uv": [
+            8,
+            5,
+            2,
+            7
+          ],
+          "texture": "#t"
+        },
+        "north": {
+          "uv": [
+            0,
+            7,
+            2,
+            9
+          ],
+          "texture": "#t"
+        },
+        "south": {
+          "uv": [
+            7,
+            5,
+            8,
+            7
+          ],
+          "texture": "#t"
+        },
+        "up": {
+          "uv": [
+            14,
+            2,
+            16,
+            8
+          ],
+          "texture": "#t"
+        },
+        "down": {
+          "uv": [
+            14,
+            2,
+            16,
+            8
+          ],
+          "texture": "#t"
+        }
+      }
+    },
+    {
+      "from": [
+        5.75,
+        0.3,
+        5.2
+      ],
+      "to": [
+        10.25,
+        7.8,
+        12.7
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ],
+          "texture": "#t"
+        },
+        "east": {
+          "uv": [
+            5,
+            0,
+            0,
+            5
+          ],
+          "texture": "#t"
+        },
+        "north": {
+          "uv": [
+            5,
+            0,
+            8,
+            5
+          ],
+          "texture": "#t"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            11,
+            5
+          ],
+          "texture": "#t"
+        },
+        "up": {
+          "uv": [
+            11,
+            0,
+            14,
+            5
+          ],
+          "texture": "#t"
+        },
+        "down": {
+          "uv": [
+            11,
+            5,
+            14,
+            10
+          ],
+          "texture": "#t"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0.3,
+          12.7
+        ],
+        "axis": "x",
+        "angle": -4
+      }
+    }
+  ]
+}

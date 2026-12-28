@@ -1,0 +1,15 @@
+{
+  "values": [
+    "#minecraft:sand",
+    "#minecraft:dirt",
+    "#minecraft:mud",
+    "#minecraft:concrete_powder",
+    "#minecraft:soul_fire_base_blocks",
+    "minecraft:suspicious_sand",
+    "minecraft:gravel",
+    "minecraft:suspicious_gravel",
+    "minecraft:clay",
+    "alterna:trench_sand",
+    "alterna:coral_sand"
+  ]
+}

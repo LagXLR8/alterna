@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "pinkness=0": {
+      "model": "alterna:block/coral_sand_0"
+    },
+    "pinkness=1": {
+      "model": "alterna:block/coral_sand_1"
+    },
+    "pinkness=2": {
+      "model": "alterna:block/coral_sand_2"
+    },
+    "pinkness=3": {
+      "model": "alterna:block/coral_sand_3"
+    }
+  }
+}

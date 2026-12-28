@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "alterna:block/sangfir_log",
+    "side": "alterna:block/sangfir_log"
+  }
+}

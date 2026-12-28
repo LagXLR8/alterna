@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "alterna:block/stiltwood_top",
+    "side": "alterna:block/stiltwood"
+  }
+}

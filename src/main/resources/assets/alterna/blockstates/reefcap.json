@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "alterna:block/reefcap"
+      },
+      {
+        "model": "alterna:block/reefcap",
+        "y": 90
+      },
+      {
+        "model": "alterna:block/reefcap",
+        "y": 180
+      },
+      {
+        "model": "alterna:block/reefcap",
+        "y": 270
+      }
+    ]
+  }
+}

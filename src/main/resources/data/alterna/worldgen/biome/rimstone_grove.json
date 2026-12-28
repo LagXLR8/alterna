@@ -1,0 +1,83 @@
+{
+  "attributes": {
+    "minecraft:visual/sky_color": "#8fcdf0",
+    "minecraft:visual/fog_color": "#a9d8e0",
+    "minecraft:visual/ambient_light_color": "#1c1f1f",
+    "minecraft:visual/water_fog_color": "#0f6a86",
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.overworld.lush_caves"
+      }
+    },
+    "minecraft:visual/block_light_tint": "#fff3df"
+  },
+  "carvers": [],
+  "downfall": 0.9,
+  "effects": {
+    "water_color": "#4fd3de",
+    "grass_color": "#c08a3c",
+    "foliage_color": "#d8622a",
+    "dry_foliage_color": "#c8401c"
+  },
+  "features": [],
+  "has_precipitation": false,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [
+      {
+        "type": "alterna:rift_darter",
+        "weight": 10,
+        "minCount": 2,
+        "maxCount": 4
+      }
+    ],
+    "axolotls": [],
+    "creature": [
+      {
+        "type": "minecraft:frog",
+        "weight": 5,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "alterna:honeypot_ant",
+        "weight": 3,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "alterna:atomic_dragonfly",
+        "weight": 1,
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ],
+    "misc": [],
+    "monster": [],
+    "water_ambient": [
+      {
+        "type": "minecraft:tropical_fish",
+        "weight": 25,
+        "minCount": 3,
+        "maxCount": 6
+      },
+      {
+        "type": "alterna:ribbonfin",
+        "weight": 15,
+        "minCount": 3,
+        "maxCount": 6
+      },
+      {
+        "type": "alterna:spinehorn",
+        "weight": 8,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ],
+    "water_creature": [],
+    "underground_water_creature": []
+  },
+  "temperature": 0.95
+}

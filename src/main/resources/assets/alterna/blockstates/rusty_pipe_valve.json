@@ -1,0 +1,217 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "axis": "x",
+        "facing": "down"
+      },
+      "apply": {
+        "model": "alterna:block/rusty_pipe_valve_than",
+        "x": 180,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "y",
+        "facing": "down"
+      },
+      "apply": {
+        "model": "alterna:block/rusty_pipe_valve_than",
+        "x": 180,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "facing": "down"
+      },
+      "apply": {
+        "model": "alterna:block/rusty_pipe_valve_than",
+        "x": 180,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "facing": "up"
+      },
+      "apply": {
+        "model": "alterna:block/rusty_pipe_valve_than",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "axis": "y",
+        "facing": "up"
+      },
+      "apply": {
+        "model": "alterna:block/rusty_pipe_valve_than"
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "facing": "up"
+      },
+      "apply": {
+        "model": "alterna:block/rusty_pipe_valve_than"
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "alterna:block/rusty_pipe_valve_than",
+        "x": 90,
+        "z": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "y",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "alterna:block/rusty_pipe_valve_than",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "alterna:block/rusty_pipe_valve_than",
+        "x": 90,
+        "z": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "alterna:block/rusty_pipe_valve_than",
+        "x": 90,
+        "y": 180,
+        "z": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "y",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "alterna:block/rusty_pipe_valve_than",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "alterna:block/rusty_pipe_valve_than",
+        "x": 90,
+        "y": 180,
+        "z": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "alterna:block/rusty_pipe_valve_than",
+        "x": 180,
+        "y": 180,
+        "z": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "y",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "alterna:block/rusty_pipe_valve_than",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "alterna:block/rusty_pipe_valve_than",
+        "x": 180,
+        "y": 180,
+        "z": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "alterna:block/rusty_pipe_valve_than",
+        "z": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "y",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "alterna:block/rusty_pipe_valve_than",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "alterna:block/rusty_pipe_valve_than",
+        "z": 90
+      }
+    },
+    {
+      "when": {
+        "hung": "true",
+        "axis": "x"
+      },
+      "apply": {
+        "model": "alterna:block/rusty_pipe_treo",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "hung": "true",
+        "axis": "z"
+      },
+      "apply": {
+        "model": "alterna:block/rusty_pipe_treo"
+      }
+    }
+  ]
+}

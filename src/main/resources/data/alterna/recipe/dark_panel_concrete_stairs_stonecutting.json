@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "alterna:dark_panel_concrete",
+  "result": {
+    "count": 1,
+    "id": "alterna:dark_panel_concrete_stairs"
+  }
+}

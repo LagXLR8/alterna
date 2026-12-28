@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "alterna:sea_urchin",
+          "functions": [
+            {
+              "function": "minecraft:copy_state",
+              "block": "alterna:sea_urchin",
+              "properties": [
+                "kind"
+              ]
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "alterna:blocks/sea_urchin"
+}

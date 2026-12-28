@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "alterna:block/dark_panel_concrete_slab"
+    },
+    "type=double": {
+      "model": "alterna:block/dark_panel_concrete"
+    },
+    "type=top": {
+      "model": "alterna:block/dark_panel_concrete_slab_top"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": [
+          "gui",
+          "ground",
+          "fixed",
+          "on_shelf"
+        ],
+        "model": {
+          "type": "minecraft:model",
+          "model": "alterna:item/radio"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:composite",
+      "models": [
+        {
+          "type": "minecraft:model",
+          "model": "alterna:item/radio_in_hand"
+        },
+        {
+          "type": "minecraft:special",
+          "base": "alterna:item/radio_in_hand",
+          "model": {
+            "type": "alterna:radio_display"
+          }
+        }
+      ]
+    }
+  }
+}

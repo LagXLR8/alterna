@@ -1,6 +1,5 @@
 package com.huwng.alterna.gravity;
 
-import com.huwng.alterna.Alterna;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.AxisDirection;
@@ -132,14 +131,7 @@ public final class GravityCoreTransitionHandler {
         if (!entity.isAlive() || entity.isPassenger() || entity.isNoGravity() || entity.noPhysics)
             return;
 
-        boolean debug = entity instanceof net.minecraft.world.entity.player.Player && entity.tickCount % 20 == 0;
-
         if (!entity.onGround() || !isSupportedByOrNearCore(entity, corePos)) {
-            if (debug) {
-                Alterna.LOGGER.info(
-                        "[gravitycore-debug] tryTransition BAIL: onGround={} isSupportedByOrNearCore={} dir={}",
-                        entity.onGround(), isSupportedByOrNearCore(entity, corePos), GravityApi.getDirection(entity));
-            }
             return;
         }
 
@@ -149,21 +141,11 @@ public final class GravityCoreTransitionHandler {
         Vec3 localPositionMovement = RotationUtil.vecWorldToPlayer(entity.position().subtract(oldPosition(entity)),
                 currentGravity);
         if (localMovement.y > 1.0E-5 || localPositionMovement.y > 1.0E-5) {
-            if (debug) {
-                Alterna.LOGGER.info(
-                        "[gravitycore-debug] tryTransition BAIL: localMovement.y={} localPositionMovement.y={}",
-                        localMovement.y, localPositionMovement.y);
-            }
             return;
         }
 
         Direction edgeDirection = findTransitionEdge(entity.position(), movement, corePos, currentGravity);
         if (edgeDirection == null) {
-            if (debug) {
-                Alterna.LOGGER.info(
-                        "[gravitycore-debug] tryTransition BAIL: no edge found. dir={} movement={} localMovement={} pos={} corePos={}",
-                        currentGravity, movement, localMovement, entity.position(), corePos);
-            }
             return;
         }
 
@@ -173,16 +155,9 @@ public final class GravityCoreTransitionHandler {
         Vec3 targetPosition = findCollisionFreeTargetPosition(serverLevel, entity, faceCenter, currentGravity,
                 targetGravity);
         if (targetPosition == null) {
-            if (debug) {
-                Alterna.LOGGER.info(
-                        "[gravitycore-debug] tryTransition BAIL: no collision-free target. edge={} targetGravity={}",
-                        edgeDirection, targetGravity);
-            }
             return;
         }
 
-        Alterna.LOGGER.info("[gravitycore-debug] tryTransition FIRE: {} -> {} via edge {}", currentGravity,
-                targetGravity, edgeDirection);
         applyTransition(level, entity, movement, currentGravity, edgeDirection, targetGravity, targetPosition);
     }
 

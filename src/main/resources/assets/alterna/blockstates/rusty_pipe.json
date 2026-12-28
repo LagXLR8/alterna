@@ -1,0 +1,231 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "alterna:block/rusty_pipe_loi"
+      }
+    },
+    {
+      "when": {
+        "down": "true"
+      },
+      "apply": {
+        "model": "alterna:block/rusty_pipe_nhanh",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "up": "true"
+      },
+      "apply": {
+        "model": "alterna:block/rusty_pipe_nhanh",
+        "x": 270,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "alterna:block/rusty_pipe_nhanh"
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "alterna:block/rusty_pipe_nhanh",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "alterna:block/rusty_pipe_nhanh",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "alterna:block/rusty_pipe_nhanh",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "up": "true",
+        "north": "false",
+        "south": "false",
+        "west": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "alterna:block/rusty_pipe_mieng",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "down": "true",
+        "up": "false",
+        "north": "false",
+        "south": "false",
+        "west": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "alterna:block/rusty_pipe_mieng",
+        "x": 270,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "up": "false",
+        "north": "false",
+        "south": "true",
+        "west": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "alterna:block/rusty_pipe_mieng"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "up": "false",
+        "north": "true",
+        "south": "false",
+        "west": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "alterna:block/rusty_pipe_mieng",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "up": "false",
+        "north": "false",
+        "south": "false",
+        "west": "false",
+        "east": "true"
+      },
+      "apply": {
+        "model": "alterna:block/rusty_pipe_mieng",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "up": "false",
+        "north": "false",
+        "south": "false",
+        "west": "true",
+        "east": "false"
+      },
+      "apply": {
+        "model": "alterna:block/rusty_pipe_mieng",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "up": "false",
+        "north": "false",
+        "south": "false",
+        "west": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "alterna:block/rusty_pipe_mieng"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "up": "false",
+        "north": "false",
+        "south": "false",
+        "west": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "alterna:block/rusty_pipe_mieng",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "hung": "true",
+        "north": "true"
+      },
+      "apply": {
+        "model": "alterna:block/rusty_pipe_treo"
+      }
+    },
+    {
+      "when": {
+        "hung": "true",
+        "north": "false",
+        "south": "true"
+      },
+      "apply": {
+        "model": "alterna:block/rusty_pipe_treo"
+      }
+    },
+    {
+      "when": {
+        "hung": "true",
+        "north": "false",
+        "south": "false",
+        "east": "true"
+      },
+      "apply": {
+        "model": "alterna:block/rusty_pipe_treo",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "hung": "true",
+        "north": "false",
+        "south": "false",
+        "east": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "alterna:block/rusty_pipe_treo",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "hung": "true",
+        "north": "false",
+        "south": "false",
+        "east": "false",
+        "west": "false",
+        "down": "false"
+      },
+      "apply": {
+        "model": "alterna:block/rusty_pipe_treo"
+      }
+    }
+  ]
+}

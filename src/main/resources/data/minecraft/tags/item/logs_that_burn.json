@@ -1,8 +1,17 @@
 {
   "values": [
+    "alterna:hoarwood_wood",
+    "alterna:stripped_hoarwood_log",
+    "alterna:stripped_hoarwood_wood",
+    "alterna:sangfir_wood",
+    "alterna:stripped_sangfir_log",
+    "alterna:stripped_sangfir_wood",
+    "alterna:hoarwood_log",
+    "alterna:sangfir_log",
     "alterna:goblet_log",
     "alterna:goblet_stripped_log",
     "alterna:goblet_wood",
-    "alterna:goblet_stripped_wood"
+    "alterna:goblet_stripped_wood",
+    "#alterna:weavecap_logs"
   ]
 }

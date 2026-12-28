@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "alterna:smooth_concrete",
+  "result": {
+    "count": 1,
+    "id": "alterna:smooth_concrete_stairs"
+  }
+}

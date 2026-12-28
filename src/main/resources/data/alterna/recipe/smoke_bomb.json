@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "alterna:smoke_sac",
+    "minecraft:gunpowder",
+    "minecraft:string"
+  ],
+  "result": {
+    "count": 3,
+    "id": "alterna:smoke_bomb"
+  }
+}

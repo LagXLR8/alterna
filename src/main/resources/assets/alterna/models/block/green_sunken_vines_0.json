@@ -1,0 +1,6 @@
+{
+  "parent": "alterna:block/wide_cross_diagonal",
+  "textures": {
+    "cross": "alterna:block/green_sunken_vines_0"
+  }
+}

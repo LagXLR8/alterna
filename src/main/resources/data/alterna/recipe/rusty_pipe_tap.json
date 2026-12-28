@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "CCC",
+    "CDC",
+    "CCC"
+  ],
+  "key": {
+    "C": "alterna:steel_pipe_tap",
+    "D": "minecraft:brown_dye"
+  },
+  "result": {
+    "count": 8,
+    "id": "alterna:rusty_pipe_tap"
+  }
+}

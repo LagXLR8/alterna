@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "alterna:plaster_concrete",
+  "result": {
+    "count": 1,
+    "id": "alterna:plaster_concrete_stairs"
+  }
+}

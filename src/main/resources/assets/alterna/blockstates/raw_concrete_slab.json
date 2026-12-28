@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "type=bottom": {
+      "type": "alterna:wide",
+      "wide": "alterna:block/raw_concrete_wide",
+      "model": "alterna:block/raw_concrete_slab"
+    },
+    "type=double": {
+      "type": "alterna:wide",
+      "wide": "alterna:block/raw_concrete_wide",
+      "model": "alterna:block/raw_concrete"
+    },
+    "type=top": {
+      "type": "alterna:wide",
+      "wide": "alterna:block/raw_concrete_wide",
+      "model": "alterna:block/raw_concrete_slab_top"
+    }
+  }
+}

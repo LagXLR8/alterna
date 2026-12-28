@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "SWW",
+    "S  ",
+    "S  "
+  ],
+  "key": {
+    "S": "minecraft:iron_ingot",
+    "W": "minecraft:orange_wool"
+  },
+  "result": {
+    "count": 1,
+    "id": "alterna:summit_flag",
+    "components": {
+      "minecraft:block_state": {
+        "color": "orange"
+      }
+    }
+  }
+}

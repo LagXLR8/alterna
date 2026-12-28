@@ -1,0 +1,222 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "type": "alterna:wide",
+        "model": "alterna:block/storage_shelf_board",
+        "wide": "alterna:block/storage_shelf_top_wide"
+      }
+    },
+    {
+      "when": {
+        "leg_nw": "true",
+        "stands": "true",
+        "above": "true"
+      },
+      "apply": {
+        "model": "alterna:block/storage_shelf_leg"
+      }
+    },
+    {
+      "when": {
+        "leg_nw": "true",
+        "stands": "true",
+        "above": "false"
+      },
+      "apply": {
+        "model": "alterna:block/storage_shelf_leg_short"
+      }
+    },
+    {
+      "when": {
+        "leg_nw": "true",
+        "stands": "false",
+        "above": "true"
+      },
+      "apply": {
+        "model": "alterna:block/storage_shelf_leg_hanging"
+      }
+    },
+    {
+      "when": {
+        "leg_nw": "true",
+        "stands": "false",
+        "above": "false"
+      },
+      "apply": {
+        "model": "alterna:block/storage_shelf_leg_hanging_short"
+      }
+    },
+    {
+      "when": {
+        "leg_ne": "true",
+        "stands": "true",
+        "above": "true"
+      },
+      "apply": {
+        "model": "alterna:block/storage_shelf_leg",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "leg_ne": "true",
+        "stands": "true",
+        "above": "false"
+      },
+      "apply": {
+        "model": "alterna:block/storage_shelf_leg_short",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "leg_ne": "true",
+        "stands": "false",
+        "above": "true"
+      },
+      "apply": {
+        "model": "alterna:block/storage_shelf_leg_hanging",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "leg_ne": "true",
+        "stands": "false",
+        "above": "false"
+      },
+      "apply": {
+        "model": "alterna:block/storage_shelf_leg_hanging_short",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "leg_se": "true",
+        "stands": "true",
+        "above": "true"
+      },
+      "apply": {
+        "model": "alterna:block/storage_shelf_leg",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "leg_se": "true",
+        "stands": "true",
+        "above": "false"
+      },
+      "apply": {
+        "model": "alterna:block/storage_shelf_leg_short",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "leg_se": "true",
+        "stands": "false",
+        "above": "true"
+      },
+      "apply": {
+        "model": "alterna:block/storage_shelf_leg_hanging",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "leg_se": "true",
+        "stands": "false",
+        "above": "false"
+      },
+      "apply": {
+        "model": "alterna:block/storage_shelf_leg_hanging_short",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "leg_sw": "true",
+        "stands": "true",
+        "above": "true"
+      },
+      "apply": {
+        "model": "alterna:block/storage_shelf_leg",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "leg_sw": "true",
+        "stands": "true",
+        "above": "false"
+      },
+      "apply": {
+        "model": "alterna:block/storage_shelf_leg_short",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "leg_sw": "true",
+        "stands": "false",
+        "above": "true"
+      },
+      "apply": {
+        "model": "alterna:block/storage_shelf_leg_hanging",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "leg_sw": "true",
+        "stands": "false",
+        "above": "false"
+      },
+      "apply": {
+        "model": "alterna:block/storage_shelf_leg_hanging_short",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "brace_before": "true"
+      },
+      "apply": {
+        "model": "alterna:block/storage_shelf_brace"
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "brace_after": "true"
+      },
+      "apply": {
+        "model": "alterna:block/storage_shelf_brace",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "brace_before": "true"
+      },
+      "apply": {
+        "model": "alterna:block/storage_shelf_brace",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "brace_after": "true"
+      },
+      "apply": {
+        "model": "alterna:block/storage_shelf_brace",
+        "y": 270
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "alterna:smooth_concrete"
+  },
+  "result": {
+    "count": 6,
+    "id": "alterna:smooth_concrete_wall"
+  }
+}

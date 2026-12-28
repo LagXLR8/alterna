@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LLL",
+    "LGL",
+    "LLL"
+  ],
+  "key": {
+    "L": "minecraft:lily_pad",
+    "G": "alterna:giant_lily_pad_4x4"
+  },
+  "result": {
+    "count": 1,
+    "id": "alterna:giant_lily_pad_5x5"
+  }
+}

@@ -63,6 +63,13 @@ public final class RiftBridge {
         return resultList.toArray(new RiftBridge[0]);
     }
 
+    /** False when isInsideBridge() can't be true anywhere in this layer (bounds include its noise). */
+    boolean mightReachLayer(int y) {
+        double tilt = Math.abs(this.yTilt);
+        return y >= this.yCenter - tilt - Math.max(this.midThickness, this.wallAnchorDepth) - 0.5
+                && y <= this.yCenter + tilt + 1.5;
+    }
+
     public static boolean isInsideBridge(RiftBridge br, double localA, double localB, int x, int y, int z, double halfLength, double effectiveHalfWidth, long roughnessSeed) {
         double ds = Math.abs(localA - br.sCenter * halfLength);
         if (ds > br.sHalfWidth) return false;

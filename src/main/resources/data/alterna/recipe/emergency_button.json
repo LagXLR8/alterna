@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " D ",
+    "NRN"
+  ],
+  "key": {
+    "D": "minecraft:red_dye",
+    "N": "minecraft:iron_nugget",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "count": 1,
+    "id": "alterna:emergency_button"
+  }
+}

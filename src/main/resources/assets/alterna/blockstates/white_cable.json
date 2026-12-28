@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "": {
+      "type": "alterna:cable",
+      "texture": "alterna:block/white_cable"
+    }
+  }
+}

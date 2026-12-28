@@ -1,0 +1,62 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "alterna:vent_clams",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 2,
+              "add": false,
+              "conditions": [
+                {
+                  "block": "alterna:vent_clams",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "shells": "2"
+                  }
+                }
+              ]
+            },
+            {
+              "function": "minecraft:set_count",
+              "count": 3,
+              "add": false,
+              "conditions": [
+                {
+                  "block": "alterna:vent_clams",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "shells": "3"
+                  }
+                }
+              ]
+            },
+            {
+              "function": "minecraft:set_count",
+              "count": 4,
+              "add": false,
+              "conditions": [
+                {
+                  "block": "alterna:vent_clams",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "shells": "4"
+                  }
+                }
+              ]
+            },
+            {
+              "function": "minecraft:explosion_decay"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "random_sequence": "alterna:blocks/vent_clams"
+}

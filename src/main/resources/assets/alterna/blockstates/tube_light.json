@@ -1,0 +1,158 @@
+{
+  "variants": {
+    "axis=x,facing=down,lit=true": {
+      "model": "alterna:block/tube_light"
+    },
+    "axis=x,facing=down,lit=false": {
+      "model": "alterna:block/tube_light_off"
+    },
+    "axis=y,facing=down,lit=true": {
+      "model": "alterna:block/tube_light"
+    },
+    "axis=y,facing=down,lit=false": {
+      "model": "alterna:block/tube_light_off"
+    },
+    "axis=z,facing=down,lit=true": {
+      "model": "alterna:block/tube_light",
+      "y": 90
+    },
+    "axis=z,facing=down,lit=false": {
+      "model": "alterna:block/tube_light_off",
+      "y": 90
+    },
+    "axis=x,facing=up,lit=true": {
+      "model": "alterna:block/tube_light",
+      "x": 180
+    },
+    "axis=x,facing=up,lit=false": {
+      "model": "alterna:block/tube_light_off",
+      "x": 180
+    },
+    "axis=y,facing=up,lit=true": {
+      "model": "alterna:block/tube_light",
+      "x": 180
+    },
+    "axis=y,facing=up,lit=false": {
+      "model": "alterna:block/tube_light_off",
+      "x": 180
+    },
+    "axis=z,facing=up,lit=true": {
+      "model": "alterna:block/tube_light",
+      "x": 180,
+      "y": 90
+    },
+    "axis=z,facing=up,lit=false": {
+      "model": "alterna:block/tube_light_off",
+      "x": 180,
+      "y": 90
+    },
+    "axis=x,facing=north,lit=true": {
+      "model": "alterna:block/tube_light",
+      "x": 270
+    },
+    "axis=x,facing=north,lit=false": {
+      "model": "alterna:block/tube_light_off",
+      "x": 270
+    },
+    "axis=y,facing=north,lit=true": {
+      "model": "alterna:block/tube_light",
+      "x": 270,
+      "z": 90
+    },
+    "axis=y,facing=north,lit=false": {
+      "model": "alterna:block/tube_light_off",
+      "x": 270,
+      "z": 90
+    },
+    "axis=z,facing=north,lit=true": {
+      "model": "alterna:block/tube_light",
+      "x": 270
+    },
+    "axis=z,facing=north,lit=false": {
+      "model": "alterna:block/tube_light_off",
+      "x": 270
+    },
+    "axis=x,facing=south,lit=true": {
+      "model": "alterna:block/tube_light",
+      "x": 90
+    },
+    "axis=x,facing=south,lit=false": {
+      "model": "alterna:block/tube_light_off",
+      "x": 90
+    },
+    "axis=y,facing=south,lit=true": {
+      "model": "alterna:block/tube_light",
+      "x": 90,
+      "z": 90
+    },
+    "axis=y,facing=south,lit=false": {
+      "model": "alterna:block/tube_light_off",
+      "x": 90,
+      "z": 90
+    },
+    "axis=z,facing=south,lit=true": {
+      "model": "alterna:block/tube_light",
+      "x": 90
+    },
+    "axis=z,facing=south,lit=false": {
+      "model": "alterna:block/tube_light_off",
+      "x": 90
+    },
+    "axis=x,facing=west,lit=true": {
+      "model": "alterna:block/tube_light",
+      "z": 90
+    },
+    "axis=x,facing=west,lit=false": {
+      "model": "alterna:block/tube_light_off",
+      "z": 90
+    },
+    "axis=y,facing=west,lit=true": {
+      "model": "alterna:block/tube_light",
+      "z": 90
+    },
+    "axis=y,facing=west,lit=false": {
+      "model": "alterna:block/tube_light_off",
+      "z": 90
+    },
+    "axis=z,facing=west,lit=true": {
+      "model": "alterna:block/tube_light",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,facing=west,lit=false": {
+      "model": "alterna:block/tube_light_off",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,facing=east,lit=true": {
+      "model": "alterna:block/tube_light",
+      "x": 180,
+      "z": 90
+    },
+    "axis=x,facing=east,lit=false": {
+      "model": "alterna:block/tube_light_off",
+      "x": 180,
+      "z": 90
+    },
+    "axis=y,facing=east,lit=true": {
+      "model": "alterna:block/tube_light",
+      "x": 180,
+      "z": 90
+    },
+    "axis=y,facing=east,lit=false": {
+      "model": "alterna:block/tube_light_off",
+      "x": 180,
+      "z": 90
+    },
+    "axis=z,facing=east,lit=true": {
+      "model": "alterna:block/tube_light",
+      "x": 270,
+      "y": 90
+    },
+    "axis=z,facing=east,lit=false": {
+      "model": "alterna:block/tube_light_off",
+      "x": 270,
+      "y": 90
+    }
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "top": "alterna:block/giant_lily_pad_5x5",
+    "under": "alterna:block/giant_lily_pad_5x5_under",
+    "rim": "alterna:block/giant_lily_pad_rim",
+    "rimin": "alterna:block/giant_lily_pad_rim_inner",
+    "rimtop": "alterna:block/giant_lily_pad_rim_top",
+    "roots": "alterna:block/giant_lily_pad_roots_0",
+    "stalk": "alterna:block/giant_lily_pad_stalk",
+    "particle": "alterna:block/giant_lily_pad_5x5"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        -1.2,
+        0
+      ],
+      "to": [
+        16,
+        -1.2,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            6.4,
+            3.2,
+            9.6,
+            6.4
+          ],
+          "texture": "#top"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        -1.7,
+        0
+      ],
+      "to": [
+        16,
+        -1.7,
+        16
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            6.4,
+            6.4,
+            9.6,
+            3.2
+          ],
+          "texture": "#under"
+        }
+      }
+    },
+    {
+      "from": [
+        -1.6006167828929305,
+        -16,
+        9.433449039126373
+      ],
+      "to": [
+        14.399383217107069,
+        -1.7,
+        9.433449039126373
+      ],
+      "rotation": {
+        "origin": [
+          6.3993832171070695,
+          0,
+          9.433449039126373
+        ],
+        "axis": "y",
+        "angle": 45
+      },
+      "shade": false,
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            0,
+            0,
+            14.3
+          ],
+          "texture": "#roots"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            14.3
+          ],
+          "texture": "#roots"
+        }
+      }
+    },
+    {
+      "from": [
+        -1.6006167828929305,
+        -16,
+        9.433449039126373
+      ],
+      "to": [
+        14.399383217107069,
+        -1.7,
+        9.433449039126373
+      ],
+      "rotation": {
+        "origin": [
+          6.3993832171070695,
+          0,
+          9.433449039126373
+        ],
+        "axis": "y",
+        "angle": -45
+      },
+      "shade": false,
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            0,
+            0,
+            14.3
+          ],
+          "texture": "#roots"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            14.3
+          ],
+          "texture": "#roots"
+        }
+      }
+    }
+  ]
+}

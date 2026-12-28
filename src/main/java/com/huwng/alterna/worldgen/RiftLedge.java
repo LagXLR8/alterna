@@ -8,7 +8,8 @@ public final class RiftLedge {
         CLOUDBERRY,
         STARLILY,
         HOLLOW,
-        ROOTSHROOM_FOREST
+        ROOTSHROOM_FOREST,
+        LICHEN_SAVANNA
     }
 
     public final int side;            // -1 (left wall) or +1 (right wall)
@@ -72,6 +73,12 @@ public final class RiftLedge {
         double wallB = lg.side * effectiveHalfWidth;
         double distFromWall = lg.side * (wallB - localB);
         return distFromWall >= maxReach - 2.0;
+    }
+
+    /** False when isInsideLedge() can't be true anywhere in this layer (bounds include its noise). */
+    boolean mightReachLayer(int y) {
+        return y >= this.yCenter - this.yHalfHeight * 1.5 - 1.0
+                && y <= this.yCenter + Math.max(1.0, this.yHalfHeight * 0.4) + 0.5;
     }
 
     public static boolean isInsideLedge(RiftLedge lg, double localA, double localB, int x, int y, int z, double halfLength, double effectiveHalfWidth, long roughnessSeed) {

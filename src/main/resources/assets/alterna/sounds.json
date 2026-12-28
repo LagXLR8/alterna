@@ -1,16 +1,13 @@
 {
+  "ambient.blizzard_gust": { "sounds": [ "alterna:ambient/blizzard_gust_1", "alterna:ambient/blizzard_gust_2" ], "subtitle": "subtitles.alterna.ambient.blizzard_gust" },
+  "entity.snow_boulder.roll": { "sounds": [ "alterna:entity/snow_boulder_roll_1", "alterna:entity/snow_boulder_roll_2", "alterna:entity/snow_boulder_roll_3" ], "subtitle": "subtitles.alterna.entity.snow_boulder.roll" },
+  "entity.snow_boulder.break": { "sounds": [ "alterna:entity/snow_boulder_break_1", "alterna:entity/snow_boulder_break_2" ], "subtitle": "subtitles.alterna.entity.snow_boulder.break" },
+  "ambient.blizzard": { "sounds": [ { "name": "alterna:ambient/blizzard", "stream": true } ], "subtitle": "subtitles.alterna.ambient.blizzard" },
   "vine_attach": {
     "sounds": [
       {
-        "name": "minecraft:block/azalea_leaves/break1",
-        "volume": 0.9
-      },
-      {
-        "name": "minecraft:block/azalea_leaves/break2",
-        "volume": 0.9
-      },
-      {
-        "name": "minecraft:block/azalea_leaves/break3",
+        "name": "minecraft:block.azalea_leaves.break",
+        "type": "event",
         "volume": 0.9
       }
     ],
@@ -18,25 +15,2684 @@
   },
   "vine_use": {
     "sounds": [
-      "minecraft:block/azalea_leaves/step1",
-      "minecraft:block/azalea_leaves/step2",
-      "minecraft:block/azalea_leaves/step3",
-      "minecraft:block/azalea_leaves/step4",
-      "minecraft:block/azalea_leaves/step5"
+      {
+        "name": "minecraft:block.azalea_leaves.step",
+        "type": "event"
+      }
     ],
     "subtitle": "subtitles.alterna.vine.use"
   },
   "vine_interrupt": {
     "sounds": [
       {
-        "name": "minecraft:block/azalea_leaves/fall1",
-        "volume": 0.8
-      },
-      {
-        "name": "minecraft:block/azalea_leaves/fall2",
+        "name": "minecraft:block.azalea_leaves.fall",
+        "type": "event",
         "volume": 0.8
       }
     ],
     "subtitle": "subtitles.alterna.vine.interrupt"
+  },
+  "entity.tetra.ambient": {
+    "sounds": [
+      {
+        "name": "alterna:tetra/call1"
+      },
+      {
+        "name": "alterna:tetra/call2"
+      },
+      {
+        "name": "alterna:tetra/call3"
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.tetra.ambient"
+  },
+  "entity.tetra.hurt": {
+    "sounds": [
+      {
+        "name": "alterna:tetra/hurt1"
+      },
+      {
+        "name": "alterna:tetra/hurt2"
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.tetra.hurt"
+  },
+  "entity.tetra.death": {
+    "sounds": [
+      {
+        "name": "alterna:tetra/death"
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.tetra.death"
+  },
+  "entity.tetra.flap": {
+    "sounds": [
+      {
+        "name": "alterna:tetra/flap1"
+      },
+      {
+        "name": "alterna:tetra/flap2"
+      },
+      {
+        "name": "alterna:tetra/flap3"
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.tetra.flap"
+  },
+  "entity.cragback.ambient": {
+    "sounds": [
+      {
+        "name": "alterna:cragback/idle1"
+      },
+      {
+        "name": "alterna:cragback/idle2"
+      },
+      {
+        "name": "alterna:cragback/idle3"
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.cragback.ambient"
+  },
+  "entity.cragback.hurt": {
+    "sounds": [
+      {
+        "name": "alterna:cragback/hurt1"
+      },
+      {
+        "name": "alterna:cragback/hurt2"
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.cragback.hurt"
+  },
+  "entity.cragback.death": {
+    "sounds": [
+      {
+        "name": "alterna:cragback/death"
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.cragback.death"
+  },
+  "item.scanner.loop": {
+    "sounds": [
+      "alterna:scanner/scan_loop"
+    ],
+    "subtitle": "subtitles.alterna.item.scanner.loop"
+  },
+  "item.scanner.complete": {
+    "sounds": [
+      "alterna:scanner/scan_complete"
+    ],
+    "subtitle": "subtitles.alterna.item.scanner.complete"
+  },
+  "item.scanner.fail": {
+    "sounds": [
+      "alterna:scanner/scan_fail"
+    ]
+  },
+  "item.scanner.panel": {
+    "sounds": [
+      "alterna:scanner/panel_open"
+    ]
+  },
+  "scanner.voice.cragback": {
+    "sounds": [
+      {
+        "name": "alterna:scanner/cragback",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.alterna.scanner.voice"
+  },
+  "scanner.voice.tetra": {
+    "sounds": [
+      {
+        "name": "alterna:scanner/tetra",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.alterna.scanner.voice"
+  },
+  "scanner.voice.tetra_nest": {
+    "sounds": [
+      {
+        "name": "alterna:scanner/tetra_nest",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.alterna.scanner.voice"
+  },
+  "scanner.voice.climbing_zombie": {
+    "sounds": [
+      {
+        "name": "alterna:scanner/climbing_zombie",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.alterna.scanner.voice"
+  },
+  "scanner.voice.weavecap": {
+    "sounds": [
+      {
+        "name": "alterna:scanner/weavecap",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.alterna.scanner.voice"
+  },
+  "scanner.voice.lichen_grass": {
+    "sounds": [
+      {
+        "name": "alterna:scanner/lichen_grass",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.alterna.scanner.voice"
+  },
+  "scanner.voice.ember_cap": {
+    "sounds": [
+      {
+        "name": "alterna:scanner/ember_cap",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.alterna.scanner.voice"
+  },
+  "scanner.voice.violet_bush": {
+    "sounds": [
+      {
+        "name": "alterna:scanner/violet_bush",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.alterna.scanner.voice"
+  },
+  "scanner.voice.white_currant": {
+    "sounds": [
+      {
+        "name": "alterna:scanner/white_currant",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.alterna.scanner.voice"
+  },
+  "scanner.voice.star_lily": {
+    "sounds": [
+      {
+        "name": "alterna:scanner/star_lily",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.alterna.scanner.voice"
+  },
+  "scanner.voice.canopra": {
+    "sounds": [
+      {
+        "name": "alterna:scanner/canopra",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.alterna.scanner.voice"
+  },
+  "scanner.voice.goblet_tree": {
+    "sounds": [
+      {
+        "name": "alterna:scanner/goblet_tree",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.alterna.scanner.voice"
+  },
+  "scanner.voice.rootshroom": {
+    "sounds": [
+      {
+        "name": "alterna:scanner/rootshroom",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.alterna.scanner.voice"
+  },
+  "scanner.voice.enoki": {
+    "sounds": [
+      {
+        "name": "alterna:scanner/enoki",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.alterna.scanner.voice"
+  },
+  "scanner.voice.cloudberry": {
+    "sounds": [
+      {
+        "name": "alterna:scanner/cloudberry",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.alterna.scanner.voice"
+  },
+  "scanner.voice.daze": {
+    "sounds": [
+      {
+        "name": "alterna:scanner/daze",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.alterna.scanner.voice"
+  },
+  "scanner.voice.wild_moss": {
+    "sounds": [
+      {
+        "name": "alterna:scanner/wild_moss",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.alterna.scanner.voice"
+  },
+  "scanner.voice.purple_sugar_cane": {
+    "sounds": [
+      {
+        "name": "alterna:scanner/purple_sugar_cane",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.alterna.scanner.voice"
+  },
+  "scanner.voice.vitalroot": {
+    "sounds": [
+      {
+        "name": "alterna:scanner/vitalroot",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.alterna.scanner.voice"
+  },
+  "entity.armor_overlord.ambient": {
+    "sounds": [
+      {
+        "name": "alterna:armor_overlord/idle1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "alterna:armor_overlord/idle2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "alterna:armor_overlord/idle3",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.armor_overlord.ambient"
+  },
+  "entity.armor_overlord.hurt": {
+    "sounds": [
+      {
+        "name": "alterna:armor_overlord/hurt1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "alterna:armor_overlord/hurt2",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.armor_overlord.hurt"
+  },
+  "entity.armor_overlord.death": {
+    "sounds": [
+      {
+        "name": "alterna:armor_overlord/death",
+        "attenuation_distance": 40
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.armor_overlord.death"
+  },
+  "entity.armor_overlord.roar": {
+    "sounds": [
+      {
+        "name": "alterna:armor_overlord/roar1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "alterna:armor_overlord/roar2",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.armor_overlord.roar"
+  },
+  "entity.armor_overlord.step": {
+    "sounds": [
+      {
+        "name": "alterna:armor_overlord/step1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "alterna:armor_overlord/step2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "alterna:armor_overlord/step3",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.armor_overlord.step"
+  },
+  "entity.armor_overlord.hook": {
+    "sounds": [
+      {
+        "name": "alterna:armor_overlord/hook1"
+      },
+      {
+        "name": "alterna:armor_overlord/hook2"
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.armor_overlord.hook"
+  },
+  "entity.armor_overlord.stomp": {
+    "sounds": [
+      {
+        "name": "alterna:armor_overlord/stomp",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.armor_overlord.stomp"
+  },
+  "entity.armor_overlord.deflect": {
+    "sounds": [
+      {
+        "name": "alterna:armor_overlord/deflect1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "alterna:armor_overlord/deflect2",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.armor_overlord.deflect"
+  },
+  "scanner.voice.armor_overlord": {
+    "sounds": [
+      {
+        "name": "alterna:scanner/armor_overlord",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.alterna.scanner.voice"
+  },
+  "entity.ribbonfin.ambient": {
+    "sounds": [
+      {
+        "name": "alterna:ribbonfin/ambient1"
+      },
+      {
+        "name": "alterna:ribbonfin/ambient2"
+      },
+      {
+        "name": "alterna:ribbonfin/ambient3"
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.ribbonfin.ambient"
+  },
+  "entity.ribbonfin.hurt": {
+    "sounds": [
+      {
+        "name": "alterna:ribbonfin/hurt1"
+      },
+      {
+        "name": "alterna:ribbonfin/hurt2"
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.ribbonfin.hurt"
+  },
+  "entity.ribbonfin.death": {
+    "sounds": [
+      {
+        "name": "alterna:ribbonfin/death"
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.ribbonfin.death"
+  },
+  "entity.starglider.ambient": {
+    "sounds": [
+      {
+        "name": "alterna:starglider/ambient1"
+      },
+      {
+        "name": "alterna:starglider/ambient2"
+      },
+      {
+        "name": "alterna:starglider/ambient3"
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.starglider.ambient"
+  },
+  "entity.starglider.hurt": {
+    "sounds": [
+      {
+        "name": "alterna:starglider/hurt1"
+      },
+      {
+        "name": "alterna:starglider/hurt2"
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.starglider.hurt"
+  },
+  "entity.starglider.death": {
+    "sounds": [
+      {
+        "name": "alterna:starglider/death"
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.starglider.death"
+  },
+  "entity.starglider.leap": {
+    "sounds": [
+      {
+        "name": "alterna:starglider/leap1"
+      },
+      {
+        "name": "alterna:starglider/leap2"
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.starglider.leap"
+  },
+  "entity.starglider.glide": {
+    "sounds": [
+      {
+        "name": "alterna:starglider/glide"
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.starglider.glide"
+  },
+  "entity.spinehorn.ambient": {
+    "sounds": [
+      {
+        "name": "alterna:spinehorn/ambient1"
+      },
+      {
+        "name": "alterna:spinehorn/ambient2"
+      },
+      {
+        "name": "alterna:spinehorn/ambient3"
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.spinehorn.ambient"
+  },
+  "entity.spinehorn.hurt": {
+    "sounds": [
+      {
+        "name": "alterna:spinehorn/hurt1"
+      },
+      {
+        "name": "alterna:spinehorn/hurt2"
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.spinehorn.hurt"
+  },
+  "entity.spinehorn.death": {
+    "sounds": [
+      {
+        "name": "alterna:spinehorn/death"
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.spinehorn.death"
+  },
+  "entity.spinehorn.puff_up": {
+    "sounds": [
+      {
+        "name": "alterna:spinehorn/puff_up"
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.spinehorn.puff_up"
+  },
+  "entity.spinehorn.deflate": {
+    "sounds": [
+      {
+        "name": "alterna:spinehorn/deflate"
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.spinehorn.deflate"
+  },
+  "entity.shadowray.ambient": {
+    "sounds": [
+      {
+        "name": "alterna:shadowray/ambient1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "alterna:shadowray/ambient2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "alterna:shadowray/ambient3",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.shadowray.ambient"
+  },
+  "entity.shadowray.hurt": {
+    "sounds": [
+      {
+        "name": "alterna:shadowray/hurt1"
+      },
+      {
+        "name": "alterna:shadowray/hurt2"
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.shadowray.hurt"
+  },
+  "entity.shadowray.death": {
+    "sounds": [
+      {
+        "name": "alterna:shadowray/death"
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.shadowray.death"
+  },
+  "entity.shadowray.flap": {
+    "sounds": [
+      {
+        "name": "alterna:shadowray/flap1"
+      },
+      {
+        "name": "alterna:shadowray/flap2"
+      },
+      {
+        "name": "alterna:shadowray/flap3"
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.shadowray.flap"
+  },
+  "entity.shadowray.whip": {
+    "sounds": [
+      {
+        "name": "alterna:shadowray/whip1"
+      },
+      {
+        "name": "alterna:shadowray/whip2"
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.shadowray.whip"
+  },
+  "entity.lanternmaw.ambient": {
+    "sounds": [
+      {
+        "name": "alterna:lanternmaw/ambient1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "alterna:lanternmaw/ambient2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "alterna:lanternmaw/ambient3",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.lanternmaw.ambient"
+  },
+  "entity.lanternmaw.hurt": {
+    "sounds": [
+      {
+        "name": "alterna:lanternmaw/hurt1"
+      },
+      {
+        "name": "alterna:lanternmaw/hurt2"
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.lanternmaw.hurt"
+  },
+  "entity.lanternmaw.death": {
+    "sounds": [
+      {
+        "name": "alterna:lanternmaw/death"
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.lanternmaw.death"
+  },
+  "entity.lanternmaw.snap": {
+    "sounds": [
+      {
+        "name": "alterna:lanternmaw/snap1"
+      },
+      {
+        "name": "alterna:lanternmaw/snap2"
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.lanternmaw.snap"
+  },
+  "entity.featherfin_eel.ambient": {
+    "sounds": [
+      {
+        "name": "alterna:featherfin_eel/ambient1"
+      },
+      {
+        "name": "alterna:featherfin_eel/ambient2"
+      },
+      {
+        "name": "alterna:featherfin_eel/ambient3"
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.featherfin_eel.ambient"
+  },
+  "entity.featherfin_eel.hurt": {
+    "sounds": [
+      {
+        "name": "alterna:featherfin_eel/hurt1"
+      },
+      {
+        "name": "alterna:featherfin_eel/hurt2"
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.featherfin_eel.hurt"
+  },
+  "entity.featherfin_eel.death": {
+    "sounds": [
+      {
+        "name": "alterna:featherfin_eel/death"
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.featherfin_eel.death"
+  },
+  "entity.featherfin_eel.bite": {
+    "sounds": [
+      {
+        "name": "alterna:featherfin_eel/bite1"
+      },
+      {
+        "name": "alterna:featherfin_eel/bite2"
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.featherfin_eel.bite"
+  },
+  "entity.bay_fish.flop": {
+    "sounds": [
+      {
+        "name": "alterna:fish/flop1"
+      },
+      {
+        "name": "alterna:fish/flop2"
+      },
+      {
+        "name": "alterna:fish/flop3"
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.bay_fish.flop"
+  },
+  "entity.bay_fish.heavy_flop": {
+    "sounds": [
+      {
+        "name": "alterna:fish/heavy_flop1"
+      },
+      {
+        "name": "alterna:fish/heavy_flop2"
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.bay_fish.flop"
+  },
+  "entity.reefback.ambient": {
+    "sounds": [
+      {
+        "name": "alterna:reefback/ambient1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "alterna:reefback/ambient2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "alterna:reefback/ambient3",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.reefback.ambient"
+  },
+  "entity.reefback.sleep": {
+    "sounds": [
+      {
+        "name": "alterna:reefback/sleep1"
+      },
+      {
+        "name": "alterna:reefback/sleep2"
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.reefback.sleep"
+  },
+  "entity.reefback.hurt": {
+    "sounds": [
+      {
+        "name": "alterna:reefback/hurt1"
+      },
+      {
+        "name": "alterna:reefback/hurt2"
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.reefback.hurt"
+  },
+  "entity.reefback.death": {
+    "sounds": [
+      {
+        "name": "alterna:reefback/death",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.reefback.death"
+  },
+  "entity.reefback.wake": {
+    "sounds": [
+      {
+        "name": "alterna:reefback/wake1",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "alterna:reefback/wake2",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.reefback.wake"
+  },
+  "entity.reefback.roar": {
+    "sounds": [
+      {
+        "name": "alterna:reefback/roar1",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "alterna:reefback/roar2",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.reefback.roar"
+  },
+  "entity.reefback.step": {
+    "sounds": [
+      {
+        "name": "alterna:reefback/step1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "alterna:reefback/step2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "alterna:reefback/step3",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.reefback.step"
+  },
+  "entity.reefback.stomp": {
+    "sounds": [
+      {
+        "name": "alterna:reefback/stomp",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.reefback.stomp"
+  },
+  "entity.reefback.slap": {
+    "sounds": [
+      {
+        "name": "alterna:reefback/slap1",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "alterna:reefback/slap2",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.reefback.slap"
+  },
+  "entity.reefback.wave": {
+    "sounds": [
+      {
+        "name": "alterna:reefback/wave",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.reefback.wave"
+  },
+  "entity.reefback.deflect": {
+    "sounds": [
+      {
+        "name": "alterna:reefback/deflect1"
+      },
+      {
+        "name": "alterna:reefback/deflect2"
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.reefback.deflect"
+  },
+  "entity.reefback.settle": {
+    "sounds": [
+      {
+        "name": "alterna:reefback/settle",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.reefback.settle"
+  },
+  "entity.glimmergut.ambient": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/slime/small1",
+        "volume": 0.45,
+        "pitch": 0.55
+      },
+      {
+        "name": "minecraft:mob/slime/small2",
+        "volume": 0.45,
+        "pitch": 0.55
+      },
+      {
+        "name": "minecraft:mob/slime/small3",
+        "volume": 0.45,
+        "pitch": 0.55
+      },
+      {
+        "name": "minecraft:block/honeyblock/slide1",
+        "volume": 0.6,
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:block/honeyblock/slide2",
+        "volume": 0.6,
+        "pitch": 0.6
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.glimmergut.ambient"
+  },
+  "entity.glimmergut.warn": {
+    "sounds": [
+      {
+        "name": "minecraft:dig/gravel1",
+        "volume": 1.0,
+        "pitch": 0.75
+      },
+      {
+        "name": "minecraft:dig/gravel2",
+        "volume": 1.0,
+        "pitch": 0.75
+      },
+      {
+        "name": "minecraft:dig/gravel3",
+        "volume": 1.0,
+        "pitch": 0.75
+      },
+      {
+        "name": "minecraft:dig/gravel4",
+        "volume": 1.0,
+        "pitch": 0.75
+      },
+      {
+        "name": "minecraft:mob/silverfish/say2",
+        "volume": 0.9,
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:mob/silverfish/say3",
+        "volume": 0.9,
+        "pitch": 0.6
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.glimmergut.warn"
+  },
+  "entity.glimmergut.strike": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/frog/tongue1",
+        "volume": 1.0,
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:mob/frog/tongue2",
+        "volume": 1.0,
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:mob/frog/tongue3",
+        "volume": 1.0,
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:mob/frog/tongue4",
+        "volume": 1.0,
+        "pitch": 0.6
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.glimmergut.strike"
+  },
+  "entity.glimmergut.bite": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/ravager/bite1",
+        "volume": 0.8,
+        "pitch": 1.25
+      },
+      {
+        "name": "minecraft:mob/ravager/bite2",
+        "volume": 0.8,
+        "pitch": 1.25
+      },
+      {
+        "name": "minecraft:mob/ravager/bite3",
+        "volume": 0.8,
+        "pitch": 1.25
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.glimmergut.bite"
+  },
+  "entity.glimmergut.chew": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/frog/eat1",
+        "volume": 1.0,
+        "pitch": 0.55
+      },
+      {
+        "name": "minecraft:mob/frog/eat2",
+        "volume": 1.0,
+        "pitch": 0.55
+      },
+      {
+        "name": "minecraft:mob/frog/eat3",
+        "volume": 1.0,
+        "pitch": 0.55
+      },
+      {
+        "name": "minecraft:mob/frog/eat4",
+        "volume": 1.0,
+        "pitch": 0.55
+      },
+      {
+        "name": "minecraft:mob/ravager/bite1",
+        "volume": 0.9,
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:mob/ravager/bite2",
+        "volume": 0.9,
+        "pitch": 0.8
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.glimmergut.chew"
+  },
+  "entity.glimmergut.retract": {
+    "sounds": [
+      {
+        "name": "minecraft:block/honeyblock/slide1",
+        "volume": 1.0,
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:block/honeyblock/slide2",
+        "volume": 1.0,
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:block/honeyblock/slide3",
+        "volume": 1.0,
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:block/honeyblock/slide4",
+        "volume": 1.0,
+        "pitch": 0.8
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.glimmergut.retract"
+  },
+  "entity.glimmergut.hurt": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/silverfish/hit1",
+        "volume": 0.9,
+        "pitch": 0.55
+      },
+      {
+        "name": "minecraft:mob/silverfish/hit2",
+        "volume": 0.9,
+        "pitch": 0.55
+      },
+      {
+        "name": "minecraft:mob/silverfish/hit3",
+        "volume": 0.9,
+        "pitch": 0.55
+      },
+      {
+        "name": "minecraft:mob/squid/hurt1",
+        "volume": 0.9,
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:mob/squid/hurt2",
+        "volume": 0.9,
+        "pitch": 0.8
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.glimmergut.hurt"
+  },
+  "entity.glimmergut.death": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/silverfish/kill",
+        "volume": 1.0,
+        "pitch": 0.5
+      },
+      {
+        "name": "minecraft:mob/squid/death1",
+        "volume": 1.0,
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:mob/squid/death2",
+        "volume": 1.0,
+        "pitch": 0.7
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.glimmergut.death"
+  },
+  "entity.vinewyrm.ambient": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/sniffer/sniffing1",
+        "volume": 0.8,
+        "pitch": 0.75
+      },
+      {
+        "name": "minecraft:mob/sniffer/sniffing2",
+        "volume": 0.8,
+        "pitch": 0.75
+      },
+      {
+        "name": "minecraft:mob/sniffer/sniffing3",
+        "volume": 0.8,
+        "pitch": 0.75
+      },
+      {
+        "name": "minecraft:mob/strider/idle1",
+        "volume": 0.55,
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:mob/strider/idle2",
+        "volume": 0.55,
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:mob/strider/idle3",
+        "volume": 0.55,
+        "pitch": 0.6
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.vinewyrm.ambient"
+  },
+  "entity.vinewyrm.hiss": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/cat/hiss1",
+        "volume": 1.0,
+        "pitch": 0.55
+      },
+      {
+        "name": "minecraft:mob/cat/hiss2",
+        "volume": 1.0,
+        "pitch": 0.55
+      },
+      {
+        "name": "minecraft:mob/cat/hiss3",
+        "volume": 1.0,
+        "pitch": 0.55
+      },
+      {
+        "name": "minecraft:mob/polarbear/warning1",
+        "volume": 0.8,
+        "pitch": 1.25
+      },
+      {
+        "name": "minecraft:mob/polarbear/warning2",
+        "volume": 0.8,
+        "pitch": 1.25
+      },
+      {
+        "name": "minecraft:mob/polarbear/warning3",
+        "volume": 0.8,
+        "pitch": 1.25
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.vinewyrm.hiss"
+  },
+  "entity.vinewyrm.roar": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/ravager/roar1",
+        "volume": 0.9,
+        "pitch": 1.35
+      },
+      {
+        "name": "minecraft:mob/ravager/roar2",
+        "volume": 0.9,
+        "pitch": 1.35
+      },
+      {
+        "name": "minecraft:mob/ravager/roar3",
+        "volume": 0.9,
+        "pitch": 1.35
+      },
+      {
+        "name": "minecraft:mob/ravager/roar4",
+        "volume": 0.9,
+        "pitch": 1.35
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.vinewyrm.roar"
+  },
+  "entity.vinewyrm.inhale": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/breeze/inhale1",
+        "volume": 1.0,
+        "pitch": 0.65
+      },
+      {
+        "name": "minecraft:mob/breeze/inhale2",
+        "volume": 1.0,
+        "pitch": 0.65
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.vinewyrm.inhale"
+  },
+  "entity.vinewyrm.smoke": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/cat/hiss1",
+        "volume": 1.0,
+        "pitch": 0.4
+      },
+      {
+        "name": "minecraft:mob/cat/hiss2",
+        "volume": 1.0,
+        "pitch": 0.4
+      },
+      {
+        "name": "minecraft:mob/cat/hiss3",
+        "volume": 1.0,
+        "pitch": 0.4
+      },
+      {
+        "name": "minecraft:mob/breeze/charge1",
+        "volume": 0.9,
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:mob/breeze/charge2",
+        "volume": 0.9,
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:mob/breeze/charge3",
+        "volume": 0.9,
+        "pitch": 0.6
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.vinewyrm.smoke"
+  },
+  "entity.vinewyrm.coil": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/creaking/creaking_sway1",
+        "volume": 1.0,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:mob/creaking/creaking_sway2",
+        "volume": 1.0,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:mob/creaking/creaking_sway3",
+        "volume": 1.0,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:mob/creaking/creaking_sway4",
+        "volume": 1.0,
+        "pitch": 1.2
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.vinewyrm.coil"
+  },
+  "entity.vinewyrm.lunge": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/hoglin/attack1",
+        "volume": 0.9,
+        "pitch": 1.25
+      },
+      {
+        "name": "minecraft:mob/hoglin/attack2",
+        "volume": 0.9,
+        "pitch": 1.25
+      },
+      {
+        "name": "minecraft:mob/frog/tongue1",
+        "volume": 1.0,
+        "pitch": 0.55
+      },
+      {
+        "name": "minecraft:mob/frog/tongue2",
+        "volume": 1.0,
+        "pitch": 0.55
+      },
+      {
+        "name": "minecraft:mob/frog/tongue3",
+        "volume": 1.0,
+        "pitch": 0.55
+      },
+      {
+        "name": "minecraft:mob/frog/tongue4",
+        "volume": 1.0,
+        "pitch": 0.55
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.vinewyrm.lunge"
+  },
+  "entity.vinewyrm.snap": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/ravager/bite1",
+        "volume": 1.0,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:mob/ravager/bite2",
+        "volume": 1.0,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:mob/ravager/bite3",
+        "volume": 1.0,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:mob/panda/bite1",
+        "volume": 1.0,
+        "pitch": 0.75
+      },
+      {
+        "name": "minecraft:mob/panda/bite2",
+        "volume": 1.0,
+        "pitch": 0.75
+      },
+      {
+        "name": "minecraft:mob/panda/bite3",
+        "volume": 1.0,
+        "pitch": 0.75
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.vinewyrm.snap"
+  },
+  "entity.vinewyrm.leap": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/hoglin/angry1",
+        "volume": 0.9,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:mob/hoglin/angry2",
+        "volume": 0.9,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:mob/hoglin/angry3",
+        "volume": 0.9,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:mob/hoglin/angry4",
+        "volume": 0.9,
+        "pitch": 1.2
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.vinewyrm.leap"
+  },
+  "entity.vinewyrm.land": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/ravager/step1",
+        "volume": 1.0,
+        "pitch": 0.9
+      },
+      {
+        "name": "minecraft:mob/ravager/step2",
+        "volume": 1.0,
+        "pitch": 0.9
+      },
+      {
+        "name": "minecraft:mob/ravager/step3",
+        "volume": 1.0,
+        "pitch": 0.9
+      },
+      {
+        "name": "minecraft:mob/ravager/step4",
+        "volume": 1.0,
+        "pitch": 0.9
+      },
+      {
+        "name": "minecraft:mob/ravager/step5",
+        "volume": 1.0,
+        "pitch": 0.9
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.vinewyrm.land"
+  },
+  "entity.vinewyrm.choke": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/hoglin/retreat1",
+        "volume": 0.9,
+        "pitch": 0.85
+      },
+      {
+        "name": "minecraft:mob/hoglin/retreat2",
+        "volume": 0.9,
+        "pitch": 0.85
+      },
+      {
+        "name": "minecraft:mob/hoglin/retreat3",
+        "volume": 0.9,
+        "pitch": 0.85
+      },
+      {
+        "name": "minecraft:mob/strider/retreat1",
+        "volume": 0.9,
+        "pitch": 0.65
+      },
+      {
+        "name": "minecraft:mob/strider/retreat2",
+        "volume": 0.9,
+        "pitch": 0.65
+      },
+      {
+        "name": "minecraft:mob/strider/retreat3",
+        "volume": 0.9,
+        "pitch": 0.65
+      },
+      {
+        "name": "minecraft:mob/strider/retreat4",
+        "volume": 0.9,
+        "pitch": 0.65
+      },
+      {
+        "name": "minecraft:mob/strider/retreat5",
+        "volume": 0.9,
+        "pitch": 0.65
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.vinewyrm.choke"
+  },
+  "entity.vinewyrm.sniff": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/sniffer/scenting1",
+        "volume": 1.0,
+        "pitch": 0.95
+      },
+      {
+        "name": "minecraft:mob/sniffer/scenting2",
+        "volume": 1.0,
+        "pitch": 0.95
+      },
+      {
+        "name": "minecraft:mob/sniffer/scenting3",
+        "volume": 1.0,
+        "pitch": 0.95
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.vinewyrm.sniff"
+  },
+  "entity.vinewyrm.eat": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/strider/eat1",
+        "volume": 1.0,
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:mob/strider/eat2",
+        "volume": 1.0,
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:mob/strider/eat3",
+        "volume": 1.0,
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:mob/panda/bite1",
+        "volume": 0.9,
+        "pitch": 0.85
+      },
+      {
+        "name": "minecraft:mob/panda/bite2",
+        "volume": 0.9,
+        "pitch": 0.85
+      },
+      {
+        "name": "minecraft:mob/panda/bite3",
+        "volume": 0.9,
+        "pitch": 0.85
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.vinewyrm.eat"
+  },
+  "entity.vinewyrm.gnaw": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/turtle/egg/egg_crack1",
+        "volume": 0.8,
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:mob/turtle/egg/egg_crack2",
+        "volume": 0.8,
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:mob/turtle/egg/egg_crack3",
+        "volume": 0.8,
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:mob/turtle/egg/egg_crack4",
+        "volume": 0.8,
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:mob/turtle/egg/egg_crack5",
+        "volume": 0.8,
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:mob/sniffer/eat1",
+        "volume": 0.9,
+        "pitch": 0.9
+      },
+      {
+        "name": "minecraft:mob/sniffer/eat2",
+        "volume": 0.9,
+        "pitch": 0.9
+      },
+      {
+        "name": "minecraft:mob/sniffer/eat3",
+        "volume": 0.9,
+        "pitch": 0.9
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.vinewyrm.gnaw"
+  },
+  "entity.vinewyrm.step": {
+    "sounds": [
+      {
+        "name": "minecraft:dig/grass1",
+        "volume": 0.7,
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:dig/grass2",
+        "volume": 0.7,
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:dig/grass3",
+        "volume": 0.7,
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:dig/grass4",
+        "volume": 0.7,
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:mob/spider/step1",
+        "volume": 0.6,
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:mob/spider/step2",
+        "volume": 0.6,
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:mob/spider/step3",
+        "volume": 0.6,
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:mob/spider/step4",
+        "volume": 0.6,
+        "pitch": 0.7
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.vinewyrm.step"
+  },
+  "entity.vinewyrm.hurt": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/hoglin/hurt1",
+        "volume": 0.9,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:mob/hoglin/hurt2",
+        "volume": 0.9,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:mob/hoglin/hurt3",
+        "volume": 0.9,
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:mob/hoglin/hurt4",
+        "volume": 0.9,
+        "pitch": 1.2
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.vinewyrm.hurt"
+  },
+  "entity.vinewyrm.death": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/hoglin/death1",
+        "volume": 1.0,
+        "pitch": 0.95
+      },
+      {
+        "name": "minecraft:mob/hoglin/death2",
+        "volume": 1.0,
+        "pitch": 0.95
+      },
+      {
+        "name": "minecraft:mob/hoglin/death3",
+        "volume": 1.0,
+        "pitch": 0.95
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.vinewyrm.death"
+  },
+  "entity.smoke_bomb.throw": {
+    "sounds": [
+      {
+        "name": "minecraft:random/bow",
+        "volume": 0.6,
+        "pitch": 0.6
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.smoke_bomb.throw"
+  },
+  "entity.smoke_bomb.burst": {
+    "sounds": [
+      {
+        "name": "minecraft:random/fizz",
+        "volume": 0.9,
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:mob/breeze/charge1",
+        "volume": 1.0,
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:mob/breeze/charge2",
+        "volume": 1.0,
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:mob/breeze/charge3",
+        "volume": 1.0,
+        "pitch": 0.7
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.smoke_bomb.burst"
+  },
+  "scanner.voice.vinewyrm": {
+    "sounds": [
+      {
+        "name": "alterna:scanner/vinewyrm",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.alterna.scanner.voice"
+  },
+  "entity.scuttleraft.ambient": {
+    "sounds": [
+      {
+        "name": "alterna:scuttleraft/ambient1",
+        "volume": 0.8,
+        "attenuation_distance": 32
+      },
+      {
+        "name": "alterna:scuttleraft/ambient2",
+        "volume": 0.8,
+        "attenuation_distance": 32
+      },
+      {
+        "name": "alterna:scuttleraft/ambient3",
+        "volume": 0.8,
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.scuttleraft.ambient"
+  },
+  "entity.scuttleraft.warn": {
+    "sounds": [
+      {
+        "name": "alterna:scuttleraft/warn1",
+        "volume": 1.0,
+        "attenuation_distance": 32
+      },
+      {
+        "name": "alterna:scuttleraft/warn2",
+        "volume": 1.0,
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.scuttleraft.warn"
+  },
+  "entity.scuttleraft.lash": {
+    "sounds": [
+      {
+        "name": "alterna:scuttleraft/lash1",
+        "volume": 1.0,
+        "attenuation_distance": 32
+      },
+      {
+        "name": "alterna:scuttleraft/lash2",
+        "volume": 1.0,
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.scuttleraft.lash"
+  },
+  "entity.scuttleraft.grab": {
+    "sounds": [
+      {
+        "name": "alterna:scuttleraft/grab1",
+        "volume": 1.0,
+        "attenuation_distance": 32
+      },
+      {
+        "name": "alterna:scuttleraft/grab2",
+        "volume": 1.0,
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.scuttleraft.grab"
+  },
+  "entity.scuttleraft.pinch": {
+    "sounds": [
+      {
+        "name": "alterna:scuttleraft/pinch1",
+        "volume": 1.0,
+        "attenuation_distance": 32
+      },
+      {
+        "name": "alterna:scuttleraft/pinch2",
+        "volume": 1.0,
+        "attenuation_distance": 32
+      },
+      {
+        "name": "alterna:scuttleraft/pinch3",
+        "volume": 1.0,
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.scuttleraft.pinch"
+  },
+  "entity.scuttleraft.chase": {
+    "sounds": [
+      {
+        "name": "alterna:scuttleraft/chase1",
+        "volume": 1.0,
+        "attenuation_distance": 32
+      },
+      {
+        "name": "alterna:scuttleraft/chase2",
+        "volume": 1.0,
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.scuttleraft.chase"
+  },
+  "entity.scuttleraft.burst": {
+    "sounds": [
+      {
+        "name": "alterna:scuttleraft/burst1",
+        "volume": 1.0,
+        "attenuation_distance": 32
+      },
+      {
+        "name": "alterna:scuttleraft/burst2",
+        "volume": 1.0,
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.scuttleraft.burst"
+  },
+  "entity.scuttleraft.hurt": {
+    "sounds": [
+      {
+        "name": "alterna:scuttleraft/hurt1",
+        "volume": 1.0,
+        "attenuation_distance": 32
+      },
+      {
+        "name": "alterna:scuttleraft/hurt2",
+        "volume": 1.0,
+        "attenuation_distance": 32
+      },
+      {
+        "name": "alterna:scuttleraft/hurt3",
+        "volume": 1.0,
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.scuttleraft.hurt"
+  },
+  "entity.scuttleraft.death": {
+    "sounds": [
+      {
+        "name": "alterna:scuttleraft/death",
+        "volume": 1.0,
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.scuttleraft.death"
+  },
+  "entity.scuttler.ambient": {
+    "sounds": [
+      {
+        "name": "alterna:scuttler/ambient1",
+        "volume": 0.7
+      },
+      {
+        "name": "alterna:scuttler/ambient2",
+        "volume": 0.7
+      },
+      {
+        "name": "alterna:scuttler/ambient3",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.scuttler.ambient"
+  },
+  "entity.scuttler.step": {
+    "sounds": [
+      {
+        "name": "alterna:scuttler/step1",
+        "volume": 0.6
+      },
+      {
+        "name": "alterna:scuttler/step2",
+        "volume": 0.6
+      },
+      {
+        "name": "alterna:scuttler/step3",
+        "volume": 0.6
+      },
+      {
+        "name": "alterna:scuttler/step4",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.scuttler.step"
+  },
+  "entity.scuttler.hurt": {
+    "sounds": [
+      {
+        "name": "alterna:scuttler/hurt1",
+        "volume": 0.9
+      },
+      {
+        "name": "alterna:scuttler/hurt2",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.scuttler.hurt"
+  },
+  "entity.scuttler.death": {
+    "sounds": [
+      {
+        "name": "alterna:scuttler/death",
+        "volume": 1.0
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.scuttler.death"
+  },
+  "entity.emberquill.ambient": {"sounds": [{"name": "minecraft:entity.parrot.ambient", "type": "event", "pitch": 0.55, "volume": 1}, {"name": "minecraft:entity.fox.sniff", "type": "event", "pitch": 0.6, "volume": 1}, {"name": "minecraft:entity.strider.ambient", "type": "event", "pitch": 1.25, "volume": 0.8}], "subtitle": "subtitles.alterna.entity.emberquill.ambient"},
+  "entity.emberquill.call": {"sounds": [{"name": "minecraft:entity.fox.screech", "type": "event", "pitch": 0.68, "volume": 1}], "subtitle": "subtitles.alterna.entity.emberquill.call"},
+  "entity.emberquill.leap": {"sounds": [{"name": "minecraft:entity.fox.aggro", "type": "event", "pitch": 0.6, "volume": 1}], "subtitle": "subtitles.alterna.entity.emberquill.leap"},
+  "entity.emberquill.bite": {"sounds": [{"name": "minecraft:entity.fox.bite", "type": "event", "pitch": 0.7, "volume": 1}], "subtitle": "subtitles.alterna.entity.emberquill.bite"},
+  "entity.emberquill.hurt": {"sounds": [{"name": "minecraft:entity.fox.hurt", "type": "event", "pitch": 0.6, "volume": 1}], "subtitle": "subtitles.alterna.entity.emberquill.hurt"},
+  "entity.emberquill.death": {"sounds": [{"name": "minecraft:entity.fox.death", "type": "event", "pitch": 0.55, "volume": 1}], "subtitle": "subtitles.alterna.entity.emberquill.death"},
+  "entity.silkmaw.stir": {"sounds": [{"name": "alterna:creature/silkmaw/stir1"}, {"name": "alterna:creature/silkmaw/stir2"}], "subtitle": "subtitles.alterna.entity.silkmaw.stir"},
+  "entity.silkmaw.lunge": {"sounds": [{"name": "alterna:creature/silkmaw/lunge1"}, {"name": "alterna:creature/silkmaw/lunge2"}], "subtitle": "subtitles.alterna.entity.silkmaw.lunge"},
+  "entity.silkmaw.bite": {"sounds": [{"name": "alterna:creature/silkmaw/bite1"}, {"name": "alterna:creature/silkmaw/bite2"}], "subtitle": "subtitles.alterna.entity.silkmaw.bite"},
+  "entity.silkmaw.hurt": {"sounds": [{"name": "alterna:creature/silkmaw/hurt1"}, {"name": "alterna:creature/silkmaw/hurt2"}], "subtitle": "subtitles.alterna.entity.silkmaw.hurt"},
+  "entity.silkmaw.death": {"sounds": [{"name": "alterna:creature/silkmaw/death1"}, {"name": "alterna:creature/silkmaw/death2"}], "subtitle": "subtitles.alterna.entity.silkmaw.death"},
+  "entity.cinderhusk.ambient": {"sounds": [{"name": "alterna:creature/cinderhusk/ambient1"}, {"name": "alterna:creature/cinderhusk/ambient2"}, {"name": "alterna:creature/cinderhusk/ambient3"}], "subtitle": "subtitles.alterna.entity.cinderhusk.ambient"},
+  "entity.cinderhusk.eat": {"sounds": [{"name": "alterna:creature/cinderhusk/eat1"}, {"name": "alterna:creature/cinderhusk/eat2"}], "subtitle": "subtitles.alterna.entity.cinderhusk.eat"},
+  "entity.cinderhusk.spit": {"sounds": [{"name": "alterna:creature/cinderhusk/spit1"}, {"name": "alterna:creature/cinderhusk/spit2"}], "subtitle": "subtitles.alterna.entity.cinderhusk.spit"},
+  "entity.cinderhusk.hurt": {"sounds": [{"name": "alterna:creature/cinderhusk/hurt1"}, {"name": "alterna:creature/cinderhusk/hurt2"}], "subtitle": "subtitles.alterna.entity.cinderhusk.hurt"},
+  "entity.cinderhusk.death": {"sounds": [{"name": "alterna:creature/cinderhusk/death1"}, {"name": "alterna:creature/cinderhusk/death2"}], "subtitle": "subtitles.alterna.entity.cinderhusk.death"},
+  "entity.water_strider.glide": {"sounds": [{"name": "alterna:creature/water_strider/glide1"}, {"name": "alterna:creature/water_strider/glide2"}, {"name": "alterna:creature/water_strider/glide3"}], "subtitle": "subtitles.alterna.entity.water_strider.glide"},
+  "entity.water_strider.hurt": {"sounds": [{"name": "alterna:creature/water_strider/hurt1"}, {"name": "alterna:creature/water_strider/hurt2"}], "subtitle": "subtitles.alterna.entity.water_strider.hurt"},
+  "entity.water_strider.death": {"sounds": [{"name": "alterna:creature/water_strider/death1"}, {"name": "alterna:creature/water_strider/death2"}], "subtitle": "subtitles.alterna.entity.water_strider.death"},
+  "entity.lobster.flick": {"sounds": [{"name": "alterna:creature/lobster/flick1"}, {"name": "alterna:creature/lobster/flick2"}], "subtitle": "subtitles.alterna.entity.lobster.flick"},
+  "entity.frondling.ambient": {"sounds": [{"name": "alterna:creature/frondling/ambient1"}, {"name": "alterna:creature/frondling/ambient2"}, {"name": "alterna:creature/frondling/ambient3"}], "subtitle": "subtitles.alterna.entity.frondling.ambient"},
+  "entity.frondling.happy": {"sounds": [{"name": "alterna:creature/frondling/happy1"}, {"name": "alterna:creature/frondling/happy2"}], "subtitle": "subtitles.alterna.entity.frondling.happy"},
+  "entity.frondling.hurt": {"sounds": [{"name": "alterna:creature/frondling/hurt1"}, {"name": "alterna:creature/frondling/hurt2"}], "subtitle": "subtitles.alterna.entity.frondling.hurt"},
+  "entity.frondling.death": {"sounds": [{"name": "alterna:creature/frondling/death1"}, {"name": "alterna:creature/frondling/death2"}], "subtitle": "subtitles.alterna.entity.frondling.death"},
+  "entity.stonelodger.ambient": {"sounds": [{"name": "alterna:creature/stonelodger/ambient1"}, {"name": "alterna:creature/stonelodger/ambient2"}, {"name": "alterna:creature/stonelodger/ambient3"}], "subtitle": "subtitles.alterna.entity.stonelodger.ambient"},
+  "entity.stonelodger.hurt": {"sounds": [{"name": "alterna:creature/stonelodger/hurt1"}, {"name": "alterna:creature/stonelodger/hurt2"}], "subtitle": "subtitles.alterna.entity.stonelodger.hurt"},
+  "entity.stonelodger.death": {"sounds": [{"name": "alterna:creature/stonelodger/death1"}, {"name": "alterna:creature/stonelodger/death2"}], "subtitle": "subtitles.alterna.entity.stonelodger.death"},
+  "entity.stonelodger.step": {"sounds": [{"name": "alterna:creature/stonelodger/step1"}, {"name": "alterna:creature/stonelodger/step2"}, {"name": "alterna:creature/stonelodger/step3"}], "subtitle": "subtitles.alterna.entity.stonelodger.step"},
+  "entity.stonelodger.snap": {"sounds": [{"name": "alterna:creature/stonelodger/snap1"}, {"name": "alterna:creature/stonelodger/snap2"}], "subtitle": "subtitles.alterna.entity.stonelodger.snap"},
+  "entity.marbleback.ambient": {"sounds": [{"name": "alterna:creature/marbleback/ambient1"}, {"name": "alterna:creature/marbleback/ambient2"}, {"name": "alterna:creature/marbleback/ambient3"}], "subtitle": "subtitles.alterna.entity.marbleback.ambient"},
+  "entity.marbleback.hurt": {"sounds": [{"name": "alterna:creature/marbleback/hurt1"}, {"name": "alterna:creature/marbleback/hurt2"}], "subtitle": "subtitles.alterna.entity.marbleback.hurt"},
+  "entity.marbleback.death": {"sounds": [{"name": "alterna:creature/marbleback/death1"}, {"name": "alterna:creature/marbleback/death2"}], "subtitle": "subtitles.alterna.entity.marbleback.death"},
+  "entity.marbleback.step": {"sounds": [{"name": "alterna:creature/marbleback/step1"}, {"name": "alterna:creature/marbleback/step2"}, {"name": "alterna:creature/marbleback/step3"}], "subtitle": "subtitles.alterna.entity.marbleback.step"},
+  "entity.marbleback.snap": {"sounds": [{"name": "alterna:creature/marbleback/snap1"}, {"name": "alterna:creature/marbleback/snap2"}], "subtitle": "subtitles.alterna.entity.marbleback.snap"},
+  "entity.stiltcrab.ambient": {"sounds": [{"name": "alterna:creature/stiltcrab/ambient1"}, {"name": "alterna:creature/stiltcrab/ambient2"}, {"name": "alterna:creature/stiltcrab/ambient3"}], "subtitle": "subtitles.alterna.entity.stiltcrab.ambient"},
+  "entity.stiltcrab.hurt": {"sounds": [{"name": "alterna:creature/stiltcrab/hurt1"}, {"name": "alterna:creature/stiltcrab/hurt2"}], "subtitle": "subtitles.alterna.entity.stiltcrab.hurt"},
+  "entity.stiltcrab.death": {"sounds": [{"name": "alterna:creature/stiltcrab/death1"}, {"name": "alterna:creature/stiltcrab/death2"}], "subtitle": "subtitles.alterna.entity.stiltcrab.death"},
+  "entity.stiltcrab.step": {"sounds": [{"name": "alterna:creature/stiltcrab/step1"}, {"name": "alterna:creature/stiltcrab/step2"}, {"name": "alterna:creature/stiltcrab/step3"}], "subtitle": "subtitles.alterna.entity.stiltcrab.step"},
+  "entity.stiltcrab.snap": {"sounds": [{"name": "alterna:creature/stiltcrab/snap1"}, {"name": "alterna:creature/stiltcrab/snap2"}], "subtitle": "subtitles.alterna.entity.stiltcrab.snap"},
+  "entity.crab.eat": {"sounds": [{"name": "alterna:creature/crab/eat1"}, {"name": "alterna:creature/crab/eat2"}, {"name": "alterna:creature/crab/eat3"}], "subtitle": "subtitles.alterna.entity.crab.eat"},
+  "entity.lobster.ambient": {"sounds": [{"name": "alterna:creature/lobster/ambient1"}, {"name": "alterna:creature/lobster/ambient2"}], "subtitle": "subtitles.alterna.entity.lobster.ambient"},
+  "entity.lobster.hurt": {"sounds": [{"name": "alterna:creature/lobster/hurt1"}, {"name": "alterna:creature/lobster/hurt2"}], "subtitle": "subtitles.alterna.entity.lobster.hurt"},
+  "entity.lobster.death": {"sounds": [{"name": "alterna:creature/lobster/death1"}, {"name": "alterna:creature/lobster/death2"}], "subtitle": "subtitles.alterna.entity.lobster.death"},
+  "entity.rimeclaw.ambient": {"sounds": [{"name": "alterna:creature/rimeclaw/ambient1"}, {"name": "alterna:creature/rimeclaw/ambient2"}, {"name": "alterna:creature/rimeclaw/ambient3"}], "subtitle": "subtitles.alterna.entity.rimeclaw.ambient"},
+  "entity.rimeclaw.wake": {"sounds": [{"name": "alterna:creature/rimeclaw/wake1"}, {"name": "alterna:creature/rimeclaw/wake2"}], "subtitle": "subtitles.alterna.entity.rimeclaw.wake"},
+  "entity.rimeclaw.open": {"sounds": [{"name": "alterna:creature/rimeclaw/open1"}, {"name": "alterna:creature/rimeclaw/open2"}], "subtitle": "subtitles.alterna.entity.rimeclaw.open"},
+  "entity.rimeclaw.snap": {"sounds": [{"name": "alterna:creature/rimeclaw/snap1"}, {"name": "alterna:creature/rimeclaw/snap2"}], "subtitle": "subtitles.alterna.entity.rimeclaw.snap"},
+  "entity.rimeclaw.slam": {"sounds": [{"name": "alterna:creature/rimeclaw/slam1"}, {"name": "alterna:creature/rimeclaw/slam2"}], "subtitle": "subtitles.alterna.entity.rimeclaw.slam"},
+  "entity.rimeclaw.polyp": {"sounds": [{"name": "alterna:creature/rimeclaw/polyp1"}, {"name": "alterna:creature/rimeclaw/polyp2"}], "subtitle": "subtitles.alterna.entity.rimeclaw.polyp"},
+  "entity.rimeclaw.step": {"sounds": [{"name": "alterna:creature/rimeclaw/step1"}, {"name": "alterna:creature/rimeclaw/step2"}, {"name": "alterna:creature/rimeclaw/step3"}], "subtitle": "subtitles.alterna.entity.rimeclaw.step"},
+  "entity.rimeclaw.hurt": {"sounds": [{"name": "alterna:creature/rimeclaw/hurt1"}, {"name": "alterna:creature/rimeclaw/hurt2"}], "subtitle": "subtitles.alterna.entity.rimeclaw.hurt"},
+  "entity.rimeclaw.death": {"sounds": [{"name": "alterna:creature/rimeclaw/death1"}, {"name": "alterna:creature/rimeclaw/death2"}], "subtitle": "subtitles.alterna.entity.rimeclaw.death"},
+  "entity.stonelodger.wake": {"sounds": [{"name": "alterna:creature/stonelodger/wake1"}, {"name": "alterna:creature/stonelodger/wake2"}], "subtitle": "subtitles.alterna.entity.stonelodger.wake"},
+  "entity.stonelodger.dig": {"sounds": [{"name": "alterna:creature/stonelodger/dig1"}, {"name": "alterna:creature/stonelodger/dig2"}], "subtitle": "subtitles.alterna.entity.stonelodger.dig"},
+  "entity.stonelodger.ring": {"sounds": [{"name": "alterna:creature/stonelodger/ring1"}, {"name": "alterna:creature/stonelodger/ring2"}], "subtitle": "subtitles.alterna.entity.stonelodger.ring"},
+  "entity.marbleback.parry": {"sounds": [{"name": "alterna:creature/marbleback/parry1"}, {"name": "alterna:creature/marbleback/parry2"}], "subtitle": "subtitles.alterna.entity.marbleback.parry"},
+  "entity.hermit_crab.shut": {"sounds": [{"name": "alterna:creature/hermit/shut1"}, {"name": "alterna:creature/hermit/shut2"}], "subtitle": "subtitles.alterna.entity.hermit_crab.shut"},
+  "entity.crab.ambient": {"sounds": [{"name": "alterna:creature/crab/ambient1"}, {"name": "alterna:creature/crab/ambient2"}, {"name": "alterna:creature/crab/ambient3"}], "subtitle": "subtitles.alterna.entity.crab.ambient"},
+  "entity.crab.snap": {"sounds": [{"name": "alterna:creature/crab/snap1"}, {"name": "alterna:creature/crab/snap2"}], "subtitle": "subtitles.alterna.entity.crab.snap"},
+  "entity.crab.shove": {"sounds": [{"name": "alterna:creature/crab/shove1"}, {"name": "alterna:creature/crab/shove2"}], "subtitle": "subtitles.alterna.entity.crab.shove"},
+  "entity.crab.step": {"sounds": [{"name": "alterna:creature/crab/step1"}, {"name": "alterna:creature/crab/step2"}, {"name": "alterna:creature/crab/step3"}], "subtitle": "subtitles.alterna.entity.crab.step"},
+  "entity.crab.hurt": {"sounds": [{"name": "alterna:creature/crab/hurt1"}, {"name": "alterna:creature/crab/hurt2"}], "subtitle": "subtitles.alterna.entity.crab.hurt"},
+  "entity.crab.death": {"sounds": [{"name": "alterna:creature/crab/death1"}, {"name": "alterna:creature/crab/death2"}], "subtitle": "subtitles.alterna.entity.crab.death"},
+  "entity.honeypot_ant.ambient": {"sounds": [{"name": "minecraft:entity.spider.ambient", "type": "event", "pitch": 1.7, "volume": 0.35}, {"name": "minecraft:entity.silverfish.ambient", "type": "event", "pitch": 0.8, "volume": 0.5}], "subtitle": "subtitles.alterna.entity.honeypot_ant.ambient"},
+  "entity.honeypot_ant.angry": {"sounds": [{"name": "minecraft:entity.spider.ambient", "type": "event", "pitch": 1.35, "volume": 1}], "subtitle": "subtitles.alterna.entity.honeypot_ant.angry"},
+  "entity.honeypot_ant.bite": {"sounds": [{"name": "minecraft:entity.fox.bite", "type": "event", "pitch": 1.3, "volume": 0.8}], "subtitle": "subtitles.alterna.entity.honeypot_ant.bite"},
+  "entity.honeypot_ant.hurt": {"sounds": [{"name": "minecraft:entity.spider.hurt", "type": "event", "pitch": 1.5, "volume": 1}], "subtitle": "subtitles.alterna.entity.honeypot_ant.hurt"},
+  "entity.honeypot_ant.death": {"sounds": [{"name": "minecraft:entity.spider.death", "type": "event", "pitch": 1.5, "volume": 1}], "subtitle": "subtitles.alterna.entity.honeypot_ant.death"},
+  "entity.rift_darter.ambient": {"sounds": [{"name": "minecraft:entity.bee.loop", "type": "event", "pitch": 1.15, "volume": 0.6}], "subtitle": "subtitles.alterna.entity.rift_darter.ambient"},
+  "entity.atomic_dragonfly.ambient": {"sounds": [{"name": "minecraft:entity.bee.loop", "type": "event", "pitch": 0.75, "volume": 1}], "subtitle": "subtitles.alterna.entity.atomic_dragonfly.ambient"},
+  "entity.atomic_dragonfly.hatch": {"sounds": [{"name": "minecraft:block.sniffer_egg.hatch", "type": "event", "pitch": 0.9, "volume": 1}, {"name": "minecraft:block.frogspawn.hatch", "type": "event", "pitch": 0.7, "volume": 1}], "subtitle": "subtitles.alterna.entity.atomic_dragonfly.hatch"},
+  "entity.dragonfly.bite": {"sounds": [{"name": "minecraft:entity.bee.sting", "type": "event", "pitch": 1, "volume": 1}], "subtitle": "subtitles.alterna.entity.dragonfly.bite"},
+  "entity.dragonfly.hurt": {"sounds": [{"name": "minecraft:entity.bee.hurt", "type": "event", "pitch": 0.9, "volume": 1}], "subtitle": "subtitles.alterna.entity.dragonfly.hurt"},
+  "entity.dragonfly.death": {"sounds": [{"name": "minecraft:entity.bee.death", "type": "event", "pitch": 0.85, "volume": 1}], "subtitle": "subtitles.alterna.entity.dragonfly.death"},
+  "item.radio.press": {"sounds": [{"name": "alterna:radio/press"}], "subtitle": "subtitles.alterna.item.radio.click"},
+  "item.radio.release": {"sounds": [{"name": "alterna:radio/release"}], "subtitle": "subtitles.alterna.item.radio.click"},
+  "item.radio.knob": {"sounds": [{"name": "alterna:radio/knob"}], "subtitle": "subtitles.alterna.item.radio.click"},
+  "item.radio.switch": {"sounds": [{"name": "alterna:radio/switch"}], "subtitle": "subtitles.alterna.item.radio.click"},
+  "item.radio.open": {"sounds": [{"name": "alterna:radio/open"}]},
+  "item.radio.tail": {"sounds": [{"name": "alterna:radio/tail"}], "subtitle": "subtitles.alterna.item.radio.tail"},
+  "item.radio.static": {"sounds": [{"name": "alterna:radio/static", "stream": true}]},
+  "entity.silkback.ambient": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/spider/say1",
+        "volume": 1.0,
+        "pitch": 0.5
+      },
+      {
+        "name": "minecraft:mob/spider/say2",
+        "volume": 1.0,
+        "pitch": 0.5
+      },
+      {
+        "name": "minecraft:mob/spider/say3",
+        "volume": 1.0,
+        "pitch": 0.5
+      },
+      {
+        "name": "minecraft:mob/spider/say4",
+        "volume": 1.0,
+        "pitch": 0.5
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.silkback.ambient"
+  },
+  "entity.silkback.alert": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/cat/hiss1",
+        "volume": 1.0,
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:mob/cat/hiss2",
+        "volume": 1.0,
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:mob/cat/hiss3",
+        "volume": 1.0,
+        "pitch": 0.6
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.silkback.alert"
+  },
+  "entity.silkback.call": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/ravager/roar1",
+        "volume": 0.8,
+        "pitch": 1.6
+      },
+      {
+        "name": "minecraft:mob/ravager/roar2",
+        "volume": 0.8,
+        "pitch": 1.6
+      },
+      {
+        "name": "minecraft:mob/ravager/roar3",
+        "volume": 0.8,
+        "pitch": 1.6
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.silkback.call"
+  },
+  "entity.silkback.spit": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/llama/spit1",
+        "volume": 1.0,
+        "pitch": 0.65
+      },
+      {
+        "name": "minecraft:mob/llama/spit2",
+        "volume": 1.0,
+        "pitch": 0.65
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.silkback.spit"
+  },
+  "entity.silkback.leap": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/spider/say1",
+        "volume": 1.0,
+        "pitch": 0.68
+      },
+      {
+        "name": "minecraft:mob/spider/say2",
+        "volume": 1.0,
+        "pitch": 0.68
+      },
+      {
+        "name": "minecraft:mob/spider/say3",
+        "volume": 1.0,
+        "pitch": 0.68
+      },
+      {
+        "name": "minecraft:mob/spider/say4",
+        "volume": 1.0,
+        "pitch": 0.68
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.silkback.leap"
+  },
+  "entity.silkback.bite": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/ravager/bite1",
+        "volume": 0.8,
+        "pitch": 1.35
+      },
+      {
+        "name": "minecraft:mob/ravager/bite2",
+        "volume": 0.8,
+        "pitch": 1.35
+      },
+      {
+        "name": "minecraft:mob/ravager/bite3",
+        "volume": 0.8,
+        "pitch": 1.35
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.silkback.bite"
+  },
+  "entity.silkback.hurt": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/spider/say1",
+        "volume": 1.0,
+        "pitch": 0.62
+      },
+      {
+        "name": "minecraft:mob/spider/say2",
+        "volume": 1.0,
+        "pitch": 0.62
+      },
+      {
+        "name": "minecraft:mob/spider/say3",
+        "volume": 1.0,
+        "pitch": 0.62
+      },
+      {
+        "name": "minecraft:mob/spider/say4",
+        "volume": 1.0,
+        "pitch": 0.62
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.silkback.hurt"
+  },
+  "entity.silkback.death": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/spider/death",
+        "volume": 1.0,
+        "pitch": 0.5
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.silkback.death"
+  },
+  "entity.silk_shot.splat": {
+    "sounds": [
+      {
+        "name": "minecraft:block/cobweb/break1",
+        "volume": 1.0,
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:block/cobweb/break2",
+        "volume": 1.0,
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:block/cobweb/break3",
+        "volume": 1.0,
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:block/cobweb/break4",
+        "volume": 1.0,
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:block/cobweb/break5",
+        "volume": 1.0,
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:block/cobweb/break6",
+        "volume": 1.0,
+        "pitch": 0.8
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.silk_shot.splat"
+  },
+  "block.spider_cocoon.crack": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/turtle/egg/egg_crack1",
+        "volume": 0.9,
+        "pitch": 0.75
+      },
+      {
+        "name": "minecraft:mob/turtle/egg/egg_crack2",
+        "volume": 0.9,
+        "pitch": 0.75
+      },
+      {
+        "name": "minecraft:mob/turtle/egg/egg_crack3",
+        "volume": 0.9,
+        "pitch": 0.75
+      },
+      {
+        "name": "minecraft:mob/turtle/egg/egg_crack4",
+        "volume": 0.9,
+        "pitch": 0.75
+      },
+      {
+        "name": "minecraft:mob/turtle/egg/egg_crack5",
+        "volume": 0.9,
+        "pitch": 0.75
+      }
+    ],
+    "subtitle": "subtitles.alterna.block.spider_cocoon.crack"
+  },
+  "block.spider_cocoon.hatch": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/turtle/egg/egg_break1",
+        "volume": 1.0,
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:mob/turtle/egg/egg_break2",
+        "volume": 1.0,
+        "pitch": 0.6
+      }
+    ],
+    "subtitle": "subtitles.alterna.block.spider_cocoon.hatch"
+  },
+  "entity.cavy.ambient": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/rabbit/idle1",
+        "volume": 0.6,
+        "pitch": 1.15
+      },
+      {
+        "name": "minecraft:mob/rabbit/idle2",
+        "volume": 0.6,
+        "pitch": 1.15
+      },
+      {
+        "name": "minecraft:mob/rabbit/idle3",
+        "volume": 0.6,
+        "pitch": 1.15
+      },
+      {
+        "name": "minecraft:mob/rabbit/idle4",
+        "volume": 0.6,
+        "pitch": 1.15
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.cavy.ambient"
+  },
+  "entity.cavy.alarm": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/rabbit/hurt1",
+        "volume": 0.7,
+        "pitch": 1.55
+      },
+      {
+        "name": "minecraft:mob/rabbit/hurt2",
+        "volume": 0.7,
+        "pitch": 1.55
+      },
+      {
+        "name": "minecraft:mob/rabbit/hurt3",
+        "volume": 0.7,
+        "pitch": 1.55
+      },
+      {
+        "name": "minecraft:mob/rabbit/hurt4",
+        "volume": 0.7,
+        "pitch": 1.55
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.cavy.alarm"
+  },
+  "entity.cavy.purr": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/cat/purreow1",
+        "volume": 0.35,
+        "pitch": 1.7
+      },
+      {
+        "name": "minecraft:mob/cat/purreow2",
+        "volume": 0.35,
+        "pitch": 1.7
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.cavy.purr"
+  },
+  "entity.cavy.hurt": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/rabbit/hurt1",
+        "volume": 0.7,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:mob/rabbit/hurt2",
+        "volume": 0.7,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:mob/rabbit/hurt3",
+        "volume": 0.7,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:mob/rabbit/hurt4",
+        "volume": 0.7,
+        "pitch": 1.3
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.cavy.hurt"
+  },
+  "entity.cavy.death": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/rabbit/bunnymurder",
+        "volume": 0.6,
+        "pitch": 1.4
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.cavy.death"
+  },
+  "entity.grasshopper.chirp": {
+    "sounds": [
+      {
+        "name": "minecraft:block/firefly_bush/firefly_bush1",
+        "volume": 1.0,
+        "pitch": 1.1
+      },
+      {
+        "name": "minecraft:block/firefly_bush/firefly_bush2",
+        "volume": 1.0,
+        "pitch": 1.1
+      },
+      {
+        "name": "minecraft:block/firefly_bush/firefly_bush3",
+        "volume": 1.0,
+        "pitch": 1.1
+      },
+      {
+        "name": "minecraft:block/firefly_bush/firefly_bush4",
+        "volume": 1.0,
+        "pitch": 1.1
+      },
+      {
+        "name": "minecraft:block/firefly_bush/firefly_bush5",
+        "volume": 1.0,
+        "pitch": 1.1
+      },
+      {
+        "name": "minecraft:block/firefly_bush/firefly_bush6",
+        "volume": 1.0,
+        "pitch": 1.1
+      },
+      {
+        "name": "minecraft:block/firefly_bush/firefly_bush7",
+        "volume": 1.0,
+        "pitch": 1.1
+      },
+      {
+        "name": "minecraft:block/firefly_bush/firefly_bush8",
+        "volume": 1.0,
+        "pitch": 1.1
+      },
+      {
+        "name": "minecraft:block/firefly_bush/firefly_bush9",
+        "volume": 1.0,
+        "pitch": 1.1
+      },
+      {
+        "name": "minecraft:block/firefly_bush/firefly_bush10",
+        "volume": 1.0,
+        "pitch": 1.1
+      },
+      {
+        "name": "minecraft:block/firefly_bush/firefly_bush11",
+        "volume": 1.0,
+        "pitch": 1.1
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.grasshopper.chirp"
+  },
+  "entity.grasshopper.hop": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/rabbit/hop1",
+        "volume": 0.7,
+        "pitch": 1.0
+      },
+      {
+        "name": "minecraft:mob/rabbit/hop2",
+        "volume": 0.7,
+        "pitch": 1.0
+      },
+      {
+        "name": "minecraft:mob/rabbit/hop3",
+        "volume": 0.7,
+        "pitch": 1.0
+      },
+      {
+        "name": "minecraft:mob/rabbit/hop4",
+        "volume": 0.7,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.grasshopper.hop"
+  },
+  "entity.grasshopper.hurt": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/silverfish/hit1",
+        "volume": 0.6,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:mob/silverfish/hit2",
+        "volume": 0.6,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:mob/silverfish/hit3",
+        "volume": 0.6,
+        "pitch": 1.3
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.grasshopper.hurt"
+  },
+  "entity.grasshopper.death": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/silverfish/kill",
+        "volume": 0.6,
+        "pitch": 1.2
+      }
+    ],
+    "subtitle": "subtitles.alterna.entity.grasshopper.death"
+  },
+  "block.snail.tuck": {
+    "sounds": [
+      {
+        "name": "minecraft:block/honeyblock/step1",
+        "volume": 0.6,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:block/honeyblock/step2",
+        "volume": 0.6,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:block/honeyblock/step3",
+        "volume": 0.6,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:block/honeyblock/step4",
+        "volume": 0.6,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:block/honeyblock/step5",
+        "volume": 0.6,
+        "pitch": 1.3
+      }
+    ],
+    "subtitle": "subtitles.alterna.block.snail.tuck"
+  },
+  "block.steel_door.open": {
+    "sounds": [
+      "alterna:site/steel_door_open"
+    ],
+    "subtitle": "subtitles.alterna.big_door.open"
+  },
+  "block.steel_door.close": {
+    "sounds": [
+      "alterna:site/steel_door_close"
+    ],
+    "subtitle": "subtitles.alterna.big_door.close"
+  },
+  "block.bunker_door.open": {
+    "sounds": [
+      "alterna:site/bunker_door_open"
+    ],
+    "subtitle": "subtitles.alterna.big_door.open"
+  },
+  "block.bunker_door.close": {
+    "sounds": [
+      "alterna:site/bunker_door_close"
+    ],
+    "subtitle": "subtitles.alterna.big_door.close"
+  },
+  "block.lab_door.open": {
+    "sounds": [
+      "alterna:site/lab_door_open"
+    ],
+    "subtitle": "subtitles.alterna.big_door.open"
+  },
+  "block.lab_door.close": {
+    "sounds": [
+      "alterna:site/lab_door_close"
+    ],
+    "subtitle": "subtitles.alterna.big_door.close"
+  },
+  "block.tube_light.switch": {
+    "sounds": [
+      "alterna:site/light_switch"
+    ],
+    "subtitle": "subtitles.alterna.tube_light.switch"
+  },
+  "entity.crate.hit_cardboard": {
+    "sounds": [
+      "alterna:site/hit_cardboard1",
+      "alterna:site/hit_cardboard2",
+      "alterna:site/hit_cardboard3"
+    ],
+    "subtitle": "subtitles.alterna.crate.hit"
+  },
+  "entity.crate.hit_plastic": {
+    "sounds": [
+      "alterna:site/hit_plastic1",
+      "alterna:site/hit_plastic2",
+      "alterna:site/hit_plastic3"
+    ],
+    "subtitle": "subtitles.alterna.crate.hit"
+  },
+  "entity.crate.hit_metal": {
+    "sounds": [
+      "alterna:site/hit_metal1",
+      "alterna:site/hit_metal2",
+      "alterna:site/hit_metal3"
+    ],
+    "subtitle": "subtitles.alterna.crate.hit"
+  },
+  "entity.crate.open": {
+    "sounds": [
+      "alterna:site/crate_open"
+    ],
+    "subtitle": "subtitles.alterna.crate.open"
+  },
+  "entity.crate.close": {
+    "sounds": [
+      "alterna:site/crate_close"
+    ],
+    "subtitle": "subtitles.alterna.crate.close"
+  },
+  "entity.crate.lift": {
+    "sounds": [
+      "alterna:site/crate_lift"
+    ],
+    "subtitle": "subtitles.alterna.crate.lift"
+  },
+  "entity.crate.throw": {
+    "sounds": [
+      "alterna:site/crate_throw"
+    ],
+    "subtitle": "subtitles.alterna.crate.throw"
+  },
+  "entity.glow_cube.hit": {
+    "sounds": [
+      "alterna:site/cube_hit1",
+      "alterna:site/cube_hit2",
+      "alterna:site/cube_hit3"
+    ],
+    "subtitle": "subtitles.alterna.glow_cube.hit"
+  },
+  "entity.glow_cube.throw": {
+    "sounds": [
+      "alterna:site/cube_throw"
+    ],
+    "subtitle": "subtitles.alterna.glow_cube.throw"
+  },
+  "item.laser_pointer.click": {
+    "sounds": [
+      "alterna:site/laser_click"
+    ],
+    "subtitle": "subtitles.alterna.laser_pointer.click"
+  },
+  "entity.crate.hit_wood": {
+    "sounds": [
+      "alterna:site/hit_wood1",
+      "alterna:site/hit_wood2",
+      "alterna:site/hit_wood3"
+    ],
+    "subtitle": "subtitles.alterna.crate.hit"
+  },
+  "block.big_door.locked": {
+    "sounds": [
+      "alterna:site/door_locked"
+    ],
+    "subtitle": "subtitles.alterna.big_door.locked"
+  },
+  "item.crowbar.pull": {
+    "sounds": [
+      "alterna:site/crowbar_pull1",
+      "alterna:site/crowbar_pull2",
+      "alterna:site/crowbar_pull3"
+    ],
+    "subtitle": "subtitles.alterna.crowbar.pull"
+  },
+  "item.crowbar.slip": {
+    "sounds": [
+      "alterna:site/crowbar_slip"
+    ],
+    "subtitle": "subtitles.alterna.crowbar.slip"
+  },
+  "item.crowbar.break": {
+    "sounds": [
+      "alterna:site/crowbar_break"
+    ],
+    "subtitle": "subtitles.alterna.crowbar.break"
+  },
+  "block.panel_button.click": {
+    "sounds": [
+      "alterna:site/panel_button"
+    ],
+    "subtitle": "subtitles.alterna.panel_button.click"
+  },
+  "block.pipe_valve.turn": {
+    "sounds": [
+      "alterna:site/valve_turn"
+    ],
+    "subtitle": "subtitles.alterna.pipe_valve.turn"
+  },
+  "block.fan.hum": {
+    "sounds": [
+      "alterna:site/fan_loop"
+    ],
+    "subtitle": "subtitles.alterna.fan.hum"
+  },
+  "item.ice_axe.hit_hard": {
+    "sounds": [
+      "alterna:climb/hit_hard1",
+      "alterna:climb/hit_hard2",
+      "alterna:climb/hit_hard3"
+    ],
+    "subtitle": "subtitles.alterna.ice_axe.hit"
+  },
+  "item.ice_axe.hit_firm": {
+    "sounds": [
+      "alterna:climb/hit_firm1",
+      "alterna:climb/hit_firm2",
+      "alterna:climb/hit_firm3"
+    ],
+    "subtitle": "subtitles.alterna.ice_axe.hit"
+  },
+  "item.ice_axe.hit_brittle": {
+    "sounds": [
+      "alterna:climb/hit_brittle1",
+      "alterna:climb/hit_brittle2",
+      "alterna:climb/hit_brittle3"
+    ],
+    "subtitle": "subtitles.alterna.ice_axe.hit"
+  },
+  "item.ice_axe.hit_soft": {
+    "sounds": [
+      "alterna:climb/hit_soft1",
+      "alterna:climb/hit_soft2",
+      "alterna:climb/hit_soft3"
+    ],
+    "subtitle": "subtitles.alterna.ice_axe.hit"
+  },
+  "item.ice_axe.hit_frozen": {
+    "sounds": [
+      "alterna:climb/hit_frozen1",
+      "alterna:climb/hit_frozen2",
+      "alterna:climb/hit_frozen3"
+    ],
+    "subtitle": "subtitles.alterna.ice_axe.hit"
+  },
+  "item.ice_axe.glance": {
+    "sounds": [
+      "alterna:climb/glance1",
+      "alterna:climb/glance2",
+      "alterna:climb/glance3"
+    ],
+    "subtitle": "subtitles.alterna.ice_axe.hit"
+  },
+  "item.ice_axe.pull_out": {
+    "sounds": [
+      "alterna:climb/pull_out"
+    ],
+    "subtitle": "subtitles.alterna.ice_axe.pull_out"
+  },
+  "item.ice_axe.crack": {
+    "sounds": [
+      "alterna:climb/crack"
+    ],
+    "subtitle": "subtitles.alterna.ice_axe.crack"
+  },
+  "item.ice_screw.turn": {
+    "sounds": [
+      "alterna:climb/screw_turn"
+    ],
+    "subtitle": "subtitles.alterna.ice_screw.turn"
+  },
+  "item.ice_screw.pop": {
+    "sounds": [
+      "alterna:climb/screw_pop"
+    ],
+    "subtitle": "subtitles.alterna.ice_screw.pop"
+  },
+  "item.climbing_rope.clip": {
+    "sounds": [
+      "alterna:climb/clip"
+    ],
+    "subtitle": "subtitles.alterna.climbing_rope.clip"
+  },
+  "item.climbing_rope.catch": {
+    "sounds": [
+      "alterna:climb/rope_catch"
+    ],
+    "subtitle": "subtitles.alterna.climbing_rope.catch"
+  },
+  "entity.player.climb_breath": {
+    "sounds": [
+      "alterna:climb/breath1",
+      "alterna:climb/breath2"
+    ],
+    "subtitle": "subtitles.alterna.climb_breath"
+  },
+  "block.summit_flag.flap": {
+    "sounds": [
+      "alterna:climb/flag_flap1",
+      "alterna:climb/flag_flap2",
+      "alterna:climb/flag_flap3"
+    ],
+    "subtitle": "subtitles.alterna.flag_flap"
   }
 }

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:chest",
+    "minecraft:iron_ingot",
+    "minecraft:white_dye",
+    "minecraft:lime_dye"
+  ],
+  "result": {
+    "count": 1,
+    "id": "alterna:medical_case"
+  }
+}

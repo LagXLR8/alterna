@@ -12,6 +12,11 @@
     "alterna:serpentinite_brick_stairs",
     "alterna:trench_stone_stairs",
     "alterna:polished_trench_stone_stairs",
-    "alterna:trench_stone_brick_stairs"
+    "alterna:trench_stone_brick_stairs",
+    "alterna:plaster_concrete_stairs",
+    "alterna:dark_panel_concrete_stairs",
+    "alterna:light_panel_concrete_stairs",
+    "alterna:raw_concrete_stairs",
+    "alterna:smooth_concrete_stairs"
   ]
 }

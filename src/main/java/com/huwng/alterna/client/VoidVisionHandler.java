@@ -1,13 +1,17 @@
 package com.huwng.alterna.client;
 
 import com.huwng.alterna.Alterna;
+import com.huwng.alterna.client.water.RiftSea;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ViewportEvent;
+import org.joml.Vector3f;
 
 /**
  * "Blindness, but you can see further" while the player is below
@@ -48,6 +52,19 @@ public class VoidVisionHandler {
         if (!inDarkZone()) {
             return;
         }
+        if (RiftSea.cameraInside()) {
+            // The sea at the bottom is clear at first and murkier the deeper one dives; eyes need no
+            // time to get used to it as in other water. Blindness and the like may be closer still.
+            float view = RiftSea.viewDistance(event.getCamera().position().y);
+            boolean blinded = event.getCamera().entity() instanceof LivingEntity viewer && (viewer.hasEffect(MobEffects.BLINDNESS) || viewer.hasEffect(MobEffects.DARKNESS));
+            if (!blinded || event.getFarPlaneDistance() > view) {
+                event.setNearPlaneDistance(8.0F * (1.0F - RiftSea.murk(event.getCamera().position().y)));
+                event.setFarPlaneDistance(view);
+                event.getFogData().skyEnd = view;
+                event.getFogData().cloudEnd = view;
+            }
+            return;
+        }
         event.setNearPlaneDistance(FOG_START);
         event.setFarPlaneDistance(FOG_END);
     }
@@ -55,6 +72,13 @@ public class VoidVisionHandler {
     @SubscribeEvent
     public static void onFogColor(ViewportEvent.ComputeFogColor event) {
         if (!inDarkZone()) {
+            return;
+        }
+        if (RiftSea.cameraInside()) {
+            Vector3f color = RiftSea.colorInside(event.getCamera().position().y);
+            event.setRed(color.x);
+            event.setGreen(color.y);
+            event.setBlue(color.z);
             return;
         }
         // Fade to black instead of the default sky-blue fog color, so it

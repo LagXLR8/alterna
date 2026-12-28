@@ -1,0 +1,72 @@
+{
+  "variants": {
+    "base=false,tip=false,turn=0": [
+      {
+        "model": "alterna:block/giant_seagrass_0"
+      },
+      {
+        "model": "alterna:block/giant_seagrass_alt_0"
+      }
+    ],
+    "base=true,tip=false,turn=0": {
+      "model": "alterna:block/giant_seagrass_base_0"
+    },
+    "base=true,tip=true,turn=0": {
+      "model": "alterna:block/giant_seagrass_tip_0"
+    },
+    "base=false,tip=true,turn=0": {
+      "model": "alterna:block/giant_seagrass_tip_0"
+    },
+    "base=false,tip=false,turn=1": [
+      {
+        "model": "alterna:block/giant_seagrass_1"
+      },
+      {
+        "model": "alterna:block/giant_seagrass_alt_1"
+      }
+    ],
+    "base=true,tip=false,turn=1": {
+      "model": "alterna:block/giant_seagrass_base_1"
+    },
+    "base=true,tip=true,turn=1": {
+      "model": "alterna:block/giant_seagrass_tip_1"
+    },
+    "base=false,tip=true,turn=1": {
+      "model": "alterna:block/giant_seagrass_tip_1"
+    },
+    "base=false,tip=false,turn=2": [
+      {
+        "model": "alterna:block/giant_seagrass_2"
+      },
+      {
+        "model": "alterna:block/giant_seagrass_alt_2"
+      }
+    ],
+    "base=true,tip=false,turn=2": {
+      "model": "alterna:block/giant_seagrass_base_2"
+    },
+    "base=true,tip=true,turn=2": {
+      "model": "alterna:block/giant_seagrass_tip_2"
+    },
+    "base=false,tip=true,turn=2": {
+      "model": "alterna:block/giant_seagrass_tip_2"
+    },
+    "base=false,tip=false,turn=3": [
+      {
+        "model": "alterna:block/giant_seagrass_3"
+      },
+      {
+        "model": "alterna:block/giant_seagrass_alt_3"
+      }
+    ],
+    "base=true,tip=false,turn=3": {
+      "model": "alterna:block/giant_seagrass_base_3"
+    },
+    "base=true,tip=true,turn=3": {
+      "model": "alterna:block/giant_seagrass_tip_3"
+    },
+    "base=false,tip=true,turn=3": {
+      "model": "alterna:block/giant_seagrass_tip_3"
+    }
+  }
+}

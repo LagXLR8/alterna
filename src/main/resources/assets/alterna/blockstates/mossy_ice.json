@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "alterna:block/mossy_ice"
+      },
+      {
+        "model": "alterna:block/mossy_ice",
+        "y": 90
+      },
+      {
+        "model": "alterna:block/mossy_ice",
+        "y": 180
+      },
+      {
+        "model": "alterna:block/mossy_ice",
+        "y": 270
+      }
+    ]
+  }
+}

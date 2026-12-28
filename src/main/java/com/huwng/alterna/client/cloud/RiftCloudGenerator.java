@@ -1,8 +1,12 @@
 package com.huwng.alterna.client.cloud;
 
+import com.huwng.alterna.block.frost.StormCave;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
+import net.minecraft.world.level.chunk.status.ChunkStatus;
 
 import java.nio.ByteBuffer;
 import java.util.Arrays;
@@ -55,6 +59,10 @@ final class RiftCloudGenerator {
     static final int MAX_PUFFS = 12288;
     static final int BYTES_PER_PUFF = 8;
 
+    /** Height at which the rift is told apart from everything else. */
+    static final int MOUTH_Y = Mth.floor(RiftCloudHandler.RIFT_CLOUD_Y);
+    private static final int MOUTH_MARGIN = 16;
+
     // ---- Blanket shaping ----
     /** How far (fraction of LIFT_RANGE) weak areas sag below the base plane. */
     static final float MAX_DIP = 0.3F;
@@ -90,6 +98,13 @@ final class RiftCloudGenerator {
     private double originCsX;
     private double originCsZ;
 
+    /** Whether the last build had to skip places whose chunks were not there yet. */
+    private boolean sawUnloaded;
+
+    boolean sawUnloaded() {
+        return this.sawUnloaded;
+    }
+
     double originCsX() {
         return this.originCsX;
     }
@@ -118,6 +133,7 @@ final class RiftCloudGenerator {
 
         int blockY = Mth.floor(cloudY);
         int count = 0;
+        this.sawUnloaded = false;
 
         for (int gx = minGX; gx <= maxGX && count < MAX_PUFFS; gx++) {
             for (int gz = minGZ; gz <= maxGZ && count < MAX_PUFFS; gz++) {
@@ -144,7 +160,11 @@ final class RiftCloudGenerator {
                 int bx = Mth.floor(worldX);
                 int bz = Mth.floor(csz);
                 this.samplePos.set(bx, blockY, bz);
-                if (!level.getBlockState(this.samplePos).isAir()) {
+                if (!isLoaded(level, bx, bz)) {
+                    this.sawUnloaded = true;
+                    continue;
+                }
+                if (!level.getBlockState(this.samplePos).isAir() || !overRift(level, bx, bz, blockY) || inIceCave(bx, bz)) {
                     continue;
                 }
 
@@ -222,6 +242,49 @@ final class RiftCloudGenerator {
             putIntLE(buffer, this.packed1[idx]);
         }
         return count;
+    }
+
+    /** Chunks that are not loaded answer with air, which must not pass for an open rift. */
+    static boolean isLoaded(ClientLevel level, int x, int z) {
+        return level.getChunkSource().getChunk(x >> 4, z >> 4, ChunkStatus.FULL, false) != null; // hasChunk of the client says yes to all
+    }
+
+    /** The ice cave reaches as high as the rift's mouth and is open there too, but no sky is above it. */
+    private static boolean inIceCave(int x, int z) {
+        LocalPlayer player = Minecraft.getInstance().player;
+        StormCave cave = player == null ? StormCave.NONE : StormCave.of(player);
+        double in = cave.in(x, z), aside = cave.aside(x, z);
+        return cave.exists() && in > 100 && in < 470 && aside > -385 && aside < 185;
+    }
+
+    /** Whether the rift's mouth in the bedrock is open here. Only the rift breaks through that, no cave or valley does. */
+    static boolean isMouth(ClientLevel level, BlockPos.MutableBlockPos pos, int x, int z) {
+        return isLoaded(level, x, z) && level.getBlockState(pos.set(x, MOUTH_Y, z)).isAir() && !inIceCave(x, z);
+    }
+
+    /**
+     * The upper layers float where the air is open anyway, over any sea or valley, so they also need the
+     * mouth below them. The rift widens upwards, hence a little way to the side counts too.
+     */
+    private boolean overRift(ClientLevel level, int x, int z, int blockY) {
+        return blockY <= MOUTH_Y || nearMouth(level, this.samplePos, x, z);
+    }
+
+    static boolean nearMouth(ClientLevel level, BlockPos.MutableBlockPos pos, int x, int z) {
+        if (isMouth(level, pos, x, z)) return true;
+        for (int d = MOUTH_MARGIN / 2; d <= MOUTH_MARGIN; d += MOUTH_MARGIN / 2) {
+            if (isMouth(level, pos, x + d, z) || isMouth(level, pos, x - d, z)
+                    || isMouth(level, pos, x, z + d) || isMouth(level, pos, x, z - d)) return true;
+        }
+        return false;
+    }
+
+    /** How much of the light from above gets past this layer here, 0..1, going by where {@link #build} puts clouds. */
+    double lightThrough(double worldX, double worldZ, double driftTotal) {
+        double over = coverage(worldX + driftTotal, worldZ) - this.gapThreshold;
+        // even thick clouds glow a little, and light shines through where they are thin
+        double from = this.wallEffects ? 0.16 : -0.04, to = this.wallEffects ? 0.58 : 0.16, least = this.wallEffects ? 0.12 : 0.45;
+        return 1.0 - (1.0 - least) * smooth(Mth.clamp((over - from) / (to - from), 0.0, 1.0));
     }
 
     private static void putIntLE(ByteBuffer buffer, int packed) {

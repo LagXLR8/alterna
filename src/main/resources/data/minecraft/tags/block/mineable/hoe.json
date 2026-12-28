@@ -1,12 +1,21 @@
 {
   "replace": false,
   "values": [
+    "alterna:hoarwood_leaves",
+    "alterna:sangfir_needles",
+    "alterna:snowy_sangfir_needles",
     "alterna:wild_moss_block",
     "alterna:wild_moss_carpet",
     "alterna:wild_hanging_moss",
     "alterna:rootshroom_leaves",
     "alterna:rootshroom_light",
     "alterna:vitalroot",
-    "alterna:canopra_leaves"
+    "alterna:canopra_leaves",
+    "alterna:violet_leaves",
+    "alterna:weavecap_cap",
+    "alterna:weavecap_gills",
+    "alterna:red_maple_leaves",
+    "alterna:orange_maple_leaves",
+    "alterna:golden_maple_leaves"
   ]
 }

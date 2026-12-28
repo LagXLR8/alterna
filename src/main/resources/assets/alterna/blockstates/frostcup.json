@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "alterna:block/frostcup"
+      },
+      {
+        "model": "alterna:block/frostcup",
+        "y": 90
+      },
+      {
+        "model": "alterna:block/frostcup",
+        "y": 180
+      },
+      {
+        "model": "alterna:block/frostcup",
+        "y": 270
+      }
+    ]
+  }
+}

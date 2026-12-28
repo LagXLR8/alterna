@@ -1,0 +1,95 @@
+{
+  "attributes": {
+    "minecraft:visual/sky_color": "#7fc7c0",
+    "minecraft:visual/fog_color": "#5aa39a",
+    "minecraft:visual/ambient_light_color": "#1c1f1f",
+    "minecraft:visual/water_fog_color": "#1d6f78",
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.overworld.lush_caves"
+      }
+    }
+  },
+  "carvers": [],
+  "downfall": 0.9,
+  "effects": {
+    "water_color": "#3fd6c8",
+    "grass_color": "#6fcf4a",
+    "foliage_color": "#4fb83a",
+    "dry_foliage_color": "#8fa04a"
+  },
+  "features": [],
+  "has_precipitation": false,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [
+      {
+        "type": "minecraft:turtle",
+        "weight": 5,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ],
+    "misc": [],
+    "monster": [],
+    "water_ambient": [
+      {
+        "type": "alterna:ribbonfin",
+        "weight": 25,
+        "minCount": 5,
+        "maxCount": 10
+      },
+      {
+        "type": "alterna:starglider",
+        "weight": 15,
+        "minCount": 3,
+        "maxCount": 6
+      },
+      {
+        "type": "alterna:spinehorn",
+        "weight": 8,
+        "minCount": 1,
+        "maxCount": 3
+      },
+      {
+        "type": "minecraft:tropical_fish",
+        "weight": 10,
+        "minCount": 3,
+        "maxCount": 6
+      }
+    ],
+    "water_creature": [
+      {
+        "type": "alterna:shadowray",
+        "weight": 5,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "alterna:lanternmaw",
+        "weight": 3,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "alterna:featherfin_eel",
+        "weight": 4,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ],
+    "underground_water_creature": [
+      {
+        "type": "minecraft:glow_squid",
+        "weight": 4,
+        "minCount": 1,
+        "maxCount": 3
+      }
+    ]
+  },
+  "temperature": 0.95
+}

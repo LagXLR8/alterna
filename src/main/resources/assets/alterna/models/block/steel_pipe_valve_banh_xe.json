@@ -1,0 +1,40 @@
+{
+  "textures": {
+    "all": "alterna:block/steel_pipe_valve",
+    "particle": "alterna:block/steel_pipe_valve"
+  },
+  "elements": [
+    {
+      "from": [
+        2.0,
+        14.5,
+        2.0
+      ],
+      "to": [
+        14.0,
+        15.5,
+        14.0
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            6.5,
+            2.0,
+            8.0,
+            3.5
+          ],
+          "texture": "#all"
+        },
+        "down": {
+          "uv": [
+            8.0,
+            2.0,
+            9.5,
+            3.5
+          ],
+          "texture": "#all"
+        }
+      }
+    }
+  ]
+}

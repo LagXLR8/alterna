@@ -1,0 +1,21 @@
+{
+  "values": [
+    "#minecraft:base_stone_overworld",
+    "#minecraft:dirt",
+    "#minecraft:terracotta",
+    "minecraft:sandstone",
+    "minecraft:calcite",
+    "minecraft:dripstone_block",
+    "minecraft:clay",
+    "minecraft:gravel",
+    "minecraft:smooth_basalt",
+    "minecraft:basalt",
+    "minecraft:cobblestone",
+    "minecraft:mossy_cobblestone",
+    "minecraft:cobbled_deepslate",
+    "alterna:gneiss",
+    "alterna:marble",
+    "alterna:serpentinite",
+    "alterna:trench_stone"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "F F",
+    "SFS",
+    "SSS"
+  ],
+  "key": {
+    "F": "alterna:ember_feather",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "count": 1,
+    "id": "alterna:emberquill_nest"
+  }
+}

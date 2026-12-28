@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#/#",
+    "#/#"
+  ],
+  "key": {
+    "#": "alterna:hoarwood_planks",
+    "/": "minecraft:stick"
+  },
+  "result": {
+    "count": 3,
+    "id": "alterna:hoarwood_fence"
+  }
+}

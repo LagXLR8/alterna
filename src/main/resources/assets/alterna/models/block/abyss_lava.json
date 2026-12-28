@@ -1,0 +1,13 @@
+{
+  "parent": "minecraft:block/cube",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "alterna:block/abyss_lava",
+    "up": "alterna:block/empty",
+    "down": "alterna:block/empty",
+    "north": "alterna:block/empty",
+    "south": "alterna:block/empty",
+    "east": "alterna:block/empty",
+    "west": "alterna:block/empty"
+  }
+}

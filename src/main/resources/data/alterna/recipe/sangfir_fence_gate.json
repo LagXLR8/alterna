@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "/#/",
+    "/#/"
+  ],
+  "key": {
+    "#": "alterna:sangfir_planks",
+    "/": "minecraft:stick"
+  },
+  "result": {
+    "count": 1,
+    "id": "alterna:sangfir_fence_gate"
+  }
+}

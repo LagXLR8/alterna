@@ -1,0 +1,67 @@
+{
+  "textures": {
+    "all": "alterna:block/wooden_crate",
+    "particle": "alterna:block/wooden_crate"
+  },
+  "elements": [
+    {
+      "from": [
+        1.0,
+        10.0,
+        2.0
+      ],
+      "to": [
+        15.0,
+        12.0,
+        14.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.0,
+            0.0,
+            11.75,
+            0.25
+          ],
+          "texture": "#all"
+        },
+        "south": {
+          "uv": [
+            11.75,
+            0.0,
+            13.5,
+            0.25
+          ],
+          "texture": "#all"
+        },
+        "west": {
+          "uv": [
+            13.5,
+            0.0,
+            15.0,
+            0.25
+          ],
+          "texture": "#all"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            1.5,
+            1.5,
+            1.75
+          ],
+          "texture": "#all"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            1.5,
+            3.25,
+            3.0
+          ],
+          "texture": "#all"
+        }
+      }
+    }
+  ]
+}

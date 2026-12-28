@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "alterna:expedition"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "alterna:expedition"
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "NBN",
+    "III"
+  ],
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "B": "minecraft:iron_bars",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "count": 6,
+    "id": "alterna:steel_catwalk"
+  }
+}

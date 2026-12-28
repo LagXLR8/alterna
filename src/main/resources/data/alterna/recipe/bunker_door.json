@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "IDI",
+    "IBI",
+    "IDI"
+  ],
+  "key": {
+    "D": "minecraft:iron_door",
+    "I": "minecraft:iron_ingot",
+    "B": "minecraft:iron_block"
+  },
+  "result": {
+    "count": 1,
+    "id": "alterna:bunker_door"
+  }
+}

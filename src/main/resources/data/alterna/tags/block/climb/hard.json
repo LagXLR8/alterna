@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "alterna:deep_crimson_ice",
+    "minecraft:blue_ice",
+    {
+      "id": "alterna:deep_ice",
+      "required": false
+    }
+  ]
+}

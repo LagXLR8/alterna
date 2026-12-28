@@ -1,7 +1,14 @@
 {
   "replace": false,
   "values": [
+    "alterna:hoarwood_leaves",
+    "alterna:sangfir_needles",
+    "alterna:snowy_sangfir_needles",
     "alterna:rootshroom_leaves",
-    "alterna:canopra_leaves"
+    "alterna:canopra_leaves",
+    "alterna:violet_leaves",
+    "alterna:red_maple_leaves",
+    "alterna:orange_maple_leaves",
+    "alterna:golden_maple_leaves"
   ]
 }

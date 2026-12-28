@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "end": "alterna:block/hoarwood_log_top",
+    "side": "alterna:block/hoarwood_log"
+  }
+}

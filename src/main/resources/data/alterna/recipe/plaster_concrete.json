@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": "minecraft:white_concrete"
+  },
+  "result": {
+    "count": 4,
+    "id": "alterna:plaster_concrete"
+  }
+}

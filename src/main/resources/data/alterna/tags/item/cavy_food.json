@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:carrot",
+    "minecraft:golden_carrot",
+    "minecraft:wheat",
+    "minecraft:apple",
+    "minecraft:dandelion",
+    "minecraft:short_grass",
+    "minecraft:fern",
+    "minecraft:beetroot"
+  ]
+}

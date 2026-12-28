@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "alterna:item/laser_pointer",
+    "layer1": "alterna:item/laser_pointer_lens"
+  }
+}

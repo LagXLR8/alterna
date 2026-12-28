@@ -2,6 +2,7 @@ package com.huwng.alterna.block;
 
 import com.huwng.alterna.Alterna;
 import com.huwng.alterna.item.ModItems;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.MultifaceBlock;
 import net.minecraft.world.level.block.BonemealableBlock;
@@ -266,6 +267,105 @@ public class ModBlocks {
                         TrenchSandBlock::new,
                         BlockBehaviour.Properties.ofFullCopy(Blocks.SAND).mapColor(MapColor.DEEPSLATE));
 
+        // ---- FUNGITE BAY ----
+        public static final DeferredBlock<CoralSandBlock> CORAL_SAND = registerBlock("coral_sand",
+                        CoralSandBlock::new,
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.SAND).mapColor(MapColor.COLOR_PINK));
+
+        // ---- DEEP SEA ----
+        public static final DeferredBlock<ColossalKelpBlock> COLOSSAL_KELP = registerBlock("colossal_kelp",
+                        ColossalKelpBlock::new, colossalKelp(MapColor.WATER));
+
+        /** The same with amber leaves; grows in stands of its own. */
+        public static final DeferredBlock<ColossalKelpBlock> GOLDEN_COLOSSAL_KELP = registerBlock("golden_colossal_kelp",
+                        ColossalKelpBlock::new, colossalKelp(MapColor.TERRACOTTA_YELLOW));
+
+        private static BlockBehaviour.Properties colossalKelp(MapColor color) {
+                return BlockBehaviour.Properties.of().mapColor(color).noCollision().randomTicks().instabreak()
+                                .lightLevel(s -> s.getValue(ColossalKelpBlock.FRUIT) ? 9 : 0)
+                                .sound(SoundType.WET_GRASS).pushReaction(PushReaction.DESTROY);
+        }
+
+        public static final DeferredBlock<KelpFruitBlock> KELP_FRUIT = registerBlock("kelp_fruit",
+                        KelpFruitBlock::new,
+                        BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(0.3F).noOcclusion()
+                                        .lightLevel(s -> 14).sound(SoundType.FROGLIGHT).pushReaction(PushReaction.DESTROY));
+
+        public static final DeferredBlock<GiantSeagrassBlock> GIANT_SEAGRASS = registerBlock("giant_seagrass",
+                        GiantSeagrassBlock::new,
+                        BlockBehaviour.Properties.of().mapColor(MapColor.WATER).noCollision().instabreak()
+                                        .sound(SoundType.WET_GRASS).pushReaction(PushReaction.DESTROY));
+
+        /** Broad leaves and glowing pods, hanging from the ceilings of flooded caves. */
+        public static final DeferredBlock<SunkenVinesBlock> SUNKEN_VINES = registerBlock("sunken_vines",
+                        SunkenVinesBlock::new,
+                        BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().instabreak()
+                                        .lightLevel(CaveVines.emission(14)).sound(SoundType.CAVE_VINES).pushReaction(PushReaction.DESTROY));
+
+        /** The same in leaf green. */
+        public static final DeferredBlock<SunkenVinesBlock> GREEN_SUNKEN_VINES = registerBlock("green_sunken_vines",
+                        SunkenVinesBlock::new,
+                        BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().instabreak()
+                                        .lightLevel(CaveVines.emission(14)).sound(SoundType.CAVE_VINES).pushReaction(PushReaction.DESTROY));
+
+        public static final DeferredBlock<BaseCoralPlantBlock> GLIMMER_CORAL = registerBlock("glimmer_coral",
+                        BaseCoralPlantBlock::new,
+                        BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).noCollision().instabreak()
+                                        .lightLevel(s -> 11).emissiveRendering((state, level, pos) -> true)
+                                        .sound(SoundType.WET_GRASS).pushReaction(PushReaction.DESTROY));
+
+        // shells
+        public static final DeferredBlock<GiantClamBlock> GIANT_CLAM = registerBlock("giant_clam",
+                        GiantClamBlock::new,
+                        BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).strength(1.2F, 4.0F).noOcclusion().randomTicks()
+                                        .lightLevel(GiantClamBlock::light).sound(SoundType.BONE_BLOCK).pushReaction(PushReaction.DESTROY));
+
+        public static final DeferredBlock<ShellClusterBlock> SCALLOPS = registerBlock("scallops",
+                        ShellClusterBlock::new, shells(MapColor.COLOR_ORANGE));
+
+        public static final DeferredBlock<MusselsBlock> MUSSELS = registerBlock("mussels",
+                        MusselsBlock::new, shells(MapColor.COLOR_BLUE));
+
+        /** Starfish and sea urchins; each comes in many colorings. */
+        public static final DeferredBlock<SeaCritterBlock.Starfish> STARFISH = registerBlock("starfish",
+                        SeaCritterBlock.Starfish::new, critter(MapColor.COLOR_ORANGE));
+
+        public static final DeferredBlock<SeaCritterBlock.Urchin> SEA_URCHIN = registerBlock("sea_urchin",
+                        SeaCritterBlock.Urchin::new, critter(MapColor.COLOR_PURPLE));
+
+        private static BlockBehaviour.Properties critter(MapColor color) {
+                return BlockBehaviour.Properties.of().mapColor(color).strength(0.1F).noCollision().noOcclusion()
+                                .lightLevel(s -> SeaCritterBlock.glows(s) ? 6 : 0).sound(SoundType.SLIME_BLOCK).pushReaction(PushReaction.DESTROY);
+        }
+
+        /** White clams that live on the warm water around the chimneys. */
+        public static final DeferredBlock<ShellClusterBlock> VENT_CLAMS = registerBlock("vent_clams",
+                        ShellClusterBlock::new, shells(MapColor.QUARTZ));
+
+        private static BlockBehaviour.Properties shells(MapColor color) {
+                return BlockBehaviour.Properties.of().mapColor(color).strength(0.2F).noCollision().noOcclusion()
+                                .sound(SoundType.BONE_BLOCK).pushReaction(PushReaction.DESTROY);
+        }
+
+        // the volcano
+        /** Trench stone with veins of lava. Unlike magma it neither burns nor stirs up the water above it. */
+        public static final DeferredBlock<Block> EMBER_ROCK = registerBlock("ember_rock",
+                        Block::new,
+                        BlockBehaviour.Properties.of().mapColor(MapColor.DEEPSLATE).requiresCorrectToolForDrops().strength(1.5F, 6.0F)
+                                        .lightLevel(s -> 7).sound(SoundType.BASALT));
+
+        /** Lava that stays lava under water. */
+        public static final DeferredBlock<AbyssLavaBlock> ABYSS_LAVA = registerBlockOnly("abyss_lava",
+                        AbyssLavaBlock::new,
+                        BlockBehaviour.Properties.of().mapColor(MapColor.FIRE).strength(3.0F, 100.0F)
+                                        .lightLevel(s -> 15).emissiveRendering((state, level, pos) -> true).sound(SoundType.HONEY_BLOCK)
+                                        .noCollision().noOcclusion().pushReaction(PushReaction.BLOCK)
+                                        .isValidSpawn((state, level, pos, type) -> false));
+
+        public static final DeferredBlock<SmokerVentBlock> SMOKER_VENT = registerBlock("smoker_vent",
+                        SmokerVentBlock::new,
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE).mapColor(MapColor.TERRACOTTA_ORANGE)
+                                        .strength(2.0F, 6.0F).lightLevel(s -> 9));
 
         // ---- WILD MOSS SET ----
         public static final DeferredBlock<WildMossBlock> WILD_MOSS_BLOCK = registerBlock("wild_moss_block",
@@ -424,6 +524,200 @@ public class ModBlocks {
 
 
 
+        // =====================================================================
+        // ---- LICHEN SAVANNA ----
+        // =====================================================================
+        public static final DeferredBlock<LichenTurfBlock> LICHEN_TURF = registerBlock("lichen_turf",
+                        LichenTurfBlock::new,
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.GRASS_BLOCK).mapColor(MapColor.COLOR_PURPLE).randomTicks());
+
+        public static final DeferredBlock<LichenGrassBlock> LICHEN_GRASS = registerBlock("lichen_grass",
+                        LichenGrassBlock::new,
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.SHORT_GRASS).mapColor(MapColor.COLOR_PURPLE));
+
+        public static final DeferredBlock<DoublePlantBlock> TALL_LICHEN_GRASS = registerBlock("tall_lichen_grass",
+                        DoublePlantBlock::new,
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.TALL_GRASS).mapColor(MapColor.COLOR_PURPLE));
+
+        public static final DeferredBlock<EmberCapBlock> EMBER_CAP = registerBlockOnly("ember_cap",
+                        EmberCapBlock::new,
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.SHORT_GRASS).mapColor(MapColor.COLOR_ORANGE)
+                                        .lightLevel(s -> 5).sound(SoundType.FUNGUS));
+
+        public static final DeferredBlock<BushBlock> VIOLET_BUSH = registerBlock("violet_bush",
+                        BushBlock::new,
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.BUSH).mapColor(MapColor.COLOR_PURPLE));
+
+        public static final DeferredBlock<UntintedParticleLeavesBlock> VIOLET_LEAVES = registerBlock("violet_leaves",
+                        p -> new UntintedParticleLeavesBlock(0.02F, net.minecraft.core.particles.ParticleTypes.CHERRY_LEAVES, p),
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.AZALEA_LEAVES).mapColor(MapColor.COLOR_PURPLE));
+
+        public static final DeferredBlock<Block> LICHEN_STONE = registerBlock("lichen_stone",
+                        Block::new,
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.COLOR_PURPLE));
+
+        public static final DeferredBlock<TetraNestBlock> TETRA_NEST = registerBlock("tetra_nest",
+                        TetraNestBlock::new,
+                        BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(0.6F).sound(SoundType.GRASS)
+                                        .noOcclusion().randomTicks().pushReaction(PushReaction.DESTROY));
+
+        // ---- WEAVECAP WOOD SET (woody mushroom trees of the Lichen Savanna) ----
+        public static final DeferredBlock<RotatedPillarBlock> WEAVECAP_LOG = registerBlock("weavecap_log",
+                        RotatedPillarBlock::new,
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LOG).mapColor(MapColor.TERRACOTTA_WHITE));
+
+        public static final DeferredBlock<RotatedPillarBlock> STRIPPED_WEAVECAP_LOG = registerBlock("stripped_weavecap_log",
+                        RotatedPillarBlock::new,
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_OAK_LOG).mapColor(MapColor.SAND));
+
+        public static final DeferredBlock<RotatedPillarBlock> WEAVECAP_WOOD = registerBlock("weavecap_wood",
+                        RotatedPillarBlock::new,
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WOOD).mapColor(MapColor.TERRACOTTA_WHITE));
+
+        public static final DeferredBlock<RotatedPillarBlock> STRIPPED_WEAVECAP_WOOD = registerBlock("stripped_weavecap_wood",
+                        RotatedPillarBlock::new,
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_OAK_WOOD).mapColor(MapColor.SAND));
+
+        public static final DeferredBlock<Block> WEAVECAP_PLANKS = registerBlock("weavecap_planks",
+                        Block::new,
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).mapColor(MapColor.SAND));
+
+        public static final DeferredBlock<StairBlock> WEAVECAP_STAIRS = registerBlock("weavecap_stairs",
+                        p -> new StairBlock(WEAVECAP_PLANKS.get().defaultBlockState(), p),
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_STAIRS).mapColor(MapColor.SAND));
+
+        public static final DeferredBlock<SlabBlock> WEAVECAP_SLAB = registerBlock("weavecap_slab",
+                        SlabBlock::new,
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SLAB).mapColor(MapColor.SAND));
+
+        public static final DeferredBlock<FenceBlock> WEAVECAP_FENCE = registerBlock("weavecap_fence",
+                        FenceBlock::new,
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_FENCE).mapColor(MapColor.SAND));
+
+        public static final DeferredBlock<FenceGateBlock> WEAVECAP_FENCE_GATE = registerBlock("weavecap_fence_gate",
+                        p -> new FenceGateBlock(WoodType.OAK, p),
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_FENCE_GATE).mapColor(MapColor.SAND));
+
+        public static final DeferredBlock<DoorBlock> WEAVECAP_DOOR = registerBlock("weavecap_door",
+                        p -> new DoorBlock(BlockSetType.OAK, p),
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_DOOR).mapColor(MapColor.SAND));
+
+        public static final DeferredBlock<TrapDoorBlock> WEAVECAP_TRAPDOOR = registerBlock("weavecap_trapdoor",
+                        p -> new TrapDoorBlock(BlockSetType.OAK, p),
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_TRAPDOOR).mapColor(MapColor.SAND));
+
+        public static final DeferredBlock<ButtonBlock> WEAVECAP_BUTTON = registerBlock("weavecap_button",
+                        p -> new ButtonBlock(BlockSetType.OAK, 30, p),
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_BUTTON).mapColor(MapColor.SAND));
+
+        public static final DeferredBlock<PressurePlateBlock> WEAVECAP_PRESSURE_PLATE = registerBlock("weavecap_pressure_plate",
+                        p -> new PressurePlateBlock(BlockSetType.OAK, p),
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PRESSURE_PLATE).mapColor(MapColor.SAND));
+
+        public static final DeferredBlock<Block> WEAVECAP_CAP = registerBlock("weavecap_cap",
+                        Block::new,
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.BROWN_MUSHROOM_BLOCK).mapColor(MapColor.COLOR_GREEN)
+                                        .sound(SoundType.MOSS));
+
+        public static final DeferredBlock<Block> WEAVECAP_GILLS = registerBlock("weavecap_gills",
+                        Block::new,
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.BROWN_MUSHROOM_BLOCK).mapColor(MapColor.COLOR_MAGENTA)
+                                        .lightLevel(s -> 3));
+
+        public static final DeferredBlock<WeavecapSproutBlock> WEAVECAP_SPROUT = registerBlock("weavecap_sprout",
+                        WeavecapSproutBlock::new,
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING).mapColor(MapColor.COLOR_GREEN).sound(SoundType.FUNGUS));
+
+        // Rimstone Grove
+        public static final DeferredBlock<SpringcapBlock> SPRINGCAP = registerBlock("springcap",
+                        SpringcapBlock::new,
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.BROWN_MUSHROOM_BLOCK).mapColor(MapColor.COLOR_CYAN)
+                                        .noOcclusion().sound(SoundType.FUNGUS));
+
+        public static final DeferredBlock<HydrothermalVentBlock> HYDROTHERMAL_VENT = registerBlock("hydrothermal_vent",
+                        HydrothermalVentBlock::new,
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.SMOOTH_BASALT).mapColor(MapColor.COLOR_BLACK)
+                                        .noOcclusion().lightLevel(s -> 6));
+
+        public static final DeferredBlock<MapleLeavesBlock> RED_MAPLE_LEAVES = registerBlock("red_maple_leaves",
+                        p -> new MapleLeavesBlock(0xC4341C, p),
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES).mapColor(MapColor.COLOR_RED));
+
+        public static final DeferredBlock<MapleLeavesBlock> ORANGE_MAPLE_LEAVES = registerBlock("orange_maple_leaves",
+                        p -> new MapleLeavesBlock(0xE07A1E, p),
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES).mapColor(MapColor.COLOR_ORANGE));
+
+        public static final DeferredBlock<MapleLeavesBlock> GOLDEN_MAPLE_LEAVES = registerBlock("golden_maple_leaves",
+                        p -> new MapleLeavesBlock(0xE8B22C, p),
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES).mapColor(MapColor.COLOR_YELLOW));
+
+        // ---- insects and raptors of the Rimstone Grove
+        public static final DeferredBlock<EmberquillNestBlock> EMBERQUILL_NEST = registerBlock("emberquill_nest",
+                        EmberquillNestBlock::new,
+                        BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.6F).sound(SoundType.GRASS)
+                                        .noOcclusion().randomTicks().pushReaction(PushReaction.DESTROY));
+        public static final DeferredBlock<HoneypotNestBlock> HONEYPOT_NEST = registerBlock("honeypot_nest",
+                        HoneypotNestBlock::new,
+                        BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).strength(0.8F).sound(SoundType.PACKED_MUD)
+                                        .lightLevel(s -> s.getValue(HoneypotNestBlock.HONEY) * 3).noOcclusion().randomTicks().pushReaction(PushReaction.DESTROY));
+        public static final DeferredBlock<DarterJarBlock> DARTER_JAR = registerBlock("darter_jar",
+                        DarterJarBlock::new,
+                        BlockBehaviour.Properties.of().strength(0.3F).sound(SoundType.GLASS).lightLevel(s -> 3)
+                                        .noOcclusion().pushReaction(PushReaction.DESTROY));
+        public static final DeferredBlock<AtomicEggBlock> ATOMIC_EGG = registerBlock("atomic_egg",
+                        AtomicEggBlock::new,
+                        BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).strength(0.2F).sound(SoundType.FROGSPAWN)
+                                        .lightLevel(s -> 14).noOcclusion().noCollision().pushReaction(PushReaction.DESTROY));
+        // ---- spider dens
+        public static final DeferredBlock<SpiderCocoonBlock> SPIDER_COCOON = registerBlock("spider_cocoon",
+                        SpiderCocoonBlock::new,
+                        BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(0.6F).sound(SoundType.WOOL)
+                                        .noOcclusion().randomTicks().ignitedByLava().pushReaction(PushReaction.DESTROY));
+        public static final DeferredBlock<SilkVeilBlock> SILK_VEIL = registerBlock("silk_veil",
+                        SilkVeilBlock::new,
+                        BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).strength(0.2F).sound(SoundType.COBWEB)
+                                        .noOcclusion().noCollision().replaceable().ignitedByLava().pushReaction(PushReaction.DESTROY));
+        public static final DeferredBlock<Block> SILK_BLOCK = registerBlock("silk_block",
+                        Block::new,
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.WHITE_WOOL));
+
+        // ---- snails, as blocks: they cost nothing however many there are
+        public static final DeferredBlock<SnailBlock> SNAIL = registerBlock("snail",
+                        SnailBlock::new,
+                        BlockBehaviour.Properties.of().mapColor(MapColor.NONE).strength(0.1F).sound(SoundType.SLIME_BLOCK)
+                                        .noOcclusion().noCollision().randomTicks().pushReaction(PushReaction.DESTROY));
+
+        // ---- giant lily pads, two to five blocks across
+        public static final DeferredBlock<GiantLilyPadBlock.Two> GIANT_LILY_PAD_2 = registerPad("giant_lily_pad_2x2", GiantLilyPadBlock.Two::new);
+        public static final DeferredBlock<GiantLilyPadBlock.Three> GIANT_LILY_PAD_3 = registerPad("giant_lily_pad_3x3", GiantLilyPadBlock.Three::new);
+        public static final DeferredBlock<GiantLilyPadBlock.Four> GIANT_LILY_PAD_4 = registerPad("giant_lily_pad_4x4", GiantLilyPadBlock.Four::new);
+        public static final DeferredBlock<GiantLilyPadBlock.Five> GIANT_LILY_PAD_5 = registerPad("giant_lily_pad_5x5", GiantLilyPadBlock.Five::new);
+
+        private static <B extends Block> DeferredBlock<B> registerPad(String name, Function<BlockBehaviour.Properties, B> factory) {
+                return registerBlockOnly(name, factory, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).instabreak().sound(SoundType.LILY_PAD).noOcclusion().pushReaction(PushReaction.DESTROY));
+        }
+
+        // ---- camping
+        public static final DeferredBlock<SleepingBagBlock> SLEEPING_BAG = registerBlockOnly("sleeping_bag",
+                        SleepingBagBlock::new,
+                        BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.2F).sound(SoundType.WOOL)
+                                        .noOcclusion().ignitedByLava().pushReaction(PushReaction.DESTROY));
+
+        // ---- Creamshelf, the bracket fungus of the crack's walls
+        public static final DeferredBlock<SoftShelfBlock> CREAMSHELF_BLOCK = registerBlock("creamshelf_block",
+                        SoftShelfBlock::new,
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.BROWN_MUSHROOM_BLOCK).mapColor(MapColor.SAND).sound(SoundType.FUNGUS));
+        public static final DeferredBlock<SoftShelfBlock.Slab> CREAMSHELF_SLAB = registerBlock("creamshelf_slab",
+                        SoftShelfBlock.Slab::new,
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.BROWN_MUSHROOM_BLOCK).mapColor(MapColor.SAND).sound(SoundType.FUNGUS));
+        public static final DeferredBlock<CreamshelfBlock> CREAMSHELF = registerBlock("creamshelf",
+                        CreamshelfBlock::new,
+                        BlockBehaviour.Properties.of().mapColor(MapColor.SAND).instabreak().sound(SoundType.FUNGUS)
+                                        .noOcclusion().noCollision().pushReaction(PushReaction.DESTROY));
+        public static final DeferredBlock<CreamcapBlock> CREAMCAP = registerBlock("creamcap",
+                        CreamcapBlock::new,
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.BROWN_MUSHROOM).mapColor(MapColor.COLOR_ORANGE).sound(SoundType.FUNGUS).lightLevel(s -> 2));
+
         private static <B extends Block> DeferredBlock<B> registerBlockOnly(String name,
                         Function<BlockBehaviour.Properties, B> factory, BlockBehaviour.Properties properties) {
                 return BLOCKS.registerBlock(name, factory, () -> properties);
@@ -437,6 +731,12 @@ public class ModBlocks {
         }
 
         public static void register(IEventBus eventBus) {
+                // The old giant kelp is gone. What stood in the sea of older worlds turns into water instead of leaving holes in it.
+                BLOCKS.addAlias(Alterna.id("giant_kelp_stem"), Identifier.withDefaultNamespace("water"));
+                BLOCKS.addAlias(Alterna.id("giant_kelp_frond"), Identifier.withDefaultNamespace("water"));
+                BLOCKS.addAlias(Alterna.id("giant_kelp_bulb"), Identifier.withDefaultNamespace("air"));
+                BLOCKS.addAlias(Alterna.id("amber_light"), Identifier.withDefaultNamespace("air"));
+                BLOCKS.addAlias(Alterna.id("lanternmaw_lure"), Identifier.withDefaultNamespace("air"));
                 BLOCKS.register(eventBus);
         }
 }

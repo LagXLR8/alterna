@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "alterna:block/smoker_vent_top",
+    "side": "alterna:block/smoker_vent",
+    "bottom": "minecraft:block/calcite"
+  }
+}

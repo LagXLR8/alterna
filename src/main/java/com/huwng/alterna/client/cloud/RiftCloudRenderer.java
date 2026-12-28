@@ -57,6 +57,9 @@ public class RiftCloudRenderer implements AutoCloseable {
     /** ...or the field has drifted this far past the build snapshot. */
     private static final double REBUILD_DRIFT_DISTANCE = 4.0;
 
+    /** ...or chunks were still missing, which may have come in since. */
+    private static final int REBUILD_LOADING_TICKS = 60;
+
     // One renderer instance = one cloud layer.
     private final RiftCloudGenerator generator;
     /** Blocks per tick along +X (negative = -X); 0 = layer stands still. */
@@ -79,6 +82,7 @@ public class RiftCloudRenderer implements AutoCloseable {
     private double buildCamX;
     private double buildCamZ;
     private double buildDrift;
+    private long buildTime;
     private int puffCount = 0;
 
     public RiftCloudRenderer(RiftCloudGenerator generator, float travelSpeed, float puffOpacity) {
@@ -102,6 +106,10 @@ public class RiftCloudRenderer implements AutoCloseable {
         }
     }
 
+    double lightThrough(double x, double z, long gameTime) {
+        return this.generator.lightThrough(x, z, gameTime * (double) this.travelSpeed);
+    }
+
     public void render(ClientLevel level, Vec3 cameraPos, float cloudY, long gameTime, float partialTicks, int argbColor,
                        Matrix4fc modelViewMatrix) {
         RenderPipeline pipeline = RiftCloudPipelines.RIFT_CLOUDS;
@@ -114,7 +122,9 @@ public class RiftCloudRenderer implements AutoCloseable {
         if (this.needsRebuild
                 || Math.abs(cameraPos.x - this.buildCamX) > REBUILD_CAMERA_DISTANCE
                 || Math.abs(cameraPos.z - this.buildCamZ) > REBUILD_CAMERA_DISTANCE
-                || Math.abs(driftTotal - this.buildDrift) > REBUILD_DRIFT_DISTANCE) {
+                || Math.abs(driftTotal - this.buildDrift) > REBUILD_DRIFT_DISTANCE
+                || this.generator.sawUnloaded() && Math.abs(gameTime - this.buildTime) > REBUILD_LOADING_TICKS) {
+            this.buildTime = gameTime;
             this.needsRebuild = false;
             this.buildCamX = cameraPos.x;
             this.buildCamZ = cameraPos.z;

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "N ",
+    "P "
+  ],
+  "key": {
+    "P": "alterna:steel_pipe",
+    "N": "minecraft:iron_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "alterna:steel_pipe_tap"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "attributes": {
+    "minecraft:visual/sky_color": "#a9d4ee",
+    "minecraft:visual/fog_color": "#c6e4ee",
+    "minecraft:visual/ambient_light_color": "#1a1e22",
+    "minecraft:visual/water_fog_color": "#1286a0",
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.overworld.frozen_peaks"
+      }
+    },
+    "minecraft:visual/block_light_tint": "#eaf6ff"
+  },
+  "carvers": [],
+  "downfall": 0.6,
+  "effects": {
+    "water_color": "#5fd6de",
+    "grass_color": "#6cc04c",
+    "foliage_color": "#5fae46",
+    "dry_foliage_color": "#8fae6a"
+  },
+  "features": [],
+  "has_precipitation": false,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [],
+    "water_ambient": [
+      {
+        "type": "alterna:ribbonfin",
+        "weight": 14,
+        "minCount": 3,
+        "maxCount": 6
+      },
+      {
+        "type": "alterna:starglider",
+        "weight": 14,
+        "minCount": 2,
+        "maxCount": 5
+      },
+      {
+        "type": "minecraft:cod",
+        "weight": 10,
+        "minCount": 3,
+        "maxCount": 6
+      }
+    ],
+    "water_creature": [],
+    "underground_water_creature": []
+  },
+  "temperature": 0.0
+}

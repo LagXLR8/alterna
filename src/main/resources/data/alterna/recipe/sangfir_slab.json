@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": "alterna:sangfir_planks"
+  },
+  "result": {
+    "count": 6,
+    "id": "alterna:sangfir_slab"
+  }
+}

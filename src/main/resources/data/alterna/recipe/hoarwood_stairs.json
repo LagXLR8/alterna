@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": "alterna:hoarwood_planks"
+  },
+  "result": {
+    "count": 4,
+    "id": "alterna:hoarwood_stairs"
+  }
+}

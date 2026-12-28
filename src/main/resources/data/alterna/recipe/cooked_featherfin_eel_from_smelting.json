@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:never"
+    }
+  ],
+  "type": "minecraft:smelting",
+  "category": "food",
+  "ingredient": "alterna:raw_fish",
+  "result": {
+    "id": "alterna:cooked_fish"
+  }
+}

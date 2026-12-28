@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "alterna:canopra_sapling"
+    "alterna:hoarwood_sapling",
+    "alterna:sangfir_sapling",
+    "alterna:canopra_sapling",
+    "alterna:weavecap_sprout"
   ]
 }

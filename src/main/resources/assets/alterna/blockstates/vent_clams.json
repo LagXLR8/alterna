@@ -1,0 +1,72 @@
+{
+  "variants": {
+    "shells=1": [
+      {
+        "model": "alterna:block/vent_clams_1"
+      },
+      {
+        "model": "alterna:block/vent_clams_1",
+        "y": 90
+      },
+      {
+        "model": "alterna:block/vent_clams_1",
+        "y": 180
+      },
+      {
+        "model": "alterna:block/vent_clams_1",
+        "y": 270
+      }
+    ],
+    "shells=2": [
+      {
+        "model": "alterna:block/vent_clams_2"
+      },
+      {
+        "model": "alterna:block/vent_clams_2",
+        "y": 90
+      },
+      {
+        "model": "alterna:block/vent_clams_2",
+        "y": 180
+      },
+      {
+        "model": "alterna:block/vent_clams_2",
+        "y": 270
+      }
+    ],
+    "shells=3": [
+      {
+        "model": "alterna:block/vent_clams_3"
+      },
+      {
+        "model": "alterna:block/vent_clams_3",
+        "y": 90
+      },
+      {
+        "model": "alterna:block/vent_clams_3",
+        "y": 180
+      },
+      {
+        "model": "alterna:block/vent_clams_3",
+        "y": 270
+      }
+    ],
+    "shells=4": [
+      {
+        "model": "alterna:block/vent_clams_4"
+      },
+      {
+        "model": "alterna:block/vent_clams_4",
+        "y": 90
+      },
+      {
+        "model": "alterna:block/vent_clams_4",
+        "y": 180
+      },
+      {
+        "model": "alterna:block/vent_clams_4",
+        "y": 270
+      }
+    ]
+  }
+}

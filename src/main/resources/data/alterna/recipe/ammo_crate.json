@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:chest",
+    "minecraft:iron_ingot",
+    "minecraft:green_dye"
+  ],
+  "result": {
+    "count": 1,
+    "id": "alterna:ammo_crate"
+  }
+}

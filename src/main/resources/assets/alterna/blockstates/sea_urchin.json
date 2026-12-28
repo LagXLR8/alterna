@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "kind=0": {
+      "model": "alterna:block/sea_critter/blue"
+    },
+    "kind=1": {
+      "model": "alterna:block/sea_critter/black"
+    },
+    "kind=2": {
+      "model": "alterna:block/sea_critter/purple"
+    },
+    "kind=3": {
+      "model": "alterna:block/sea_critter/red"
+    },
+    "kind=4": {
+      "model": "alterna:block/sea_critter/green"
+    },
+    "kind=5": {
+      "model": "alterna:block/sea_critter/pink"
+    },
+    "kind=6": {
+      "model": "alterna:block/sea_critter/white"
+    },
+    "kind=7": {
+      "model": "alterna:block/sea_critter/blue"
+    },
+    "kind=8": {
+      "model": "alterna:block/sea_critter/brown"
+    },
+    "kind=9": {
+      "model": "alterna:block/sea_critter/yellow"
+    },
+    "kind=10": {
+      "model": "alterna:block/sea_critter/cyan"
+    },
+    "kind=11": {
+      "model": "alterna:block/sea_critter/purple"
+    }
+  }
+}

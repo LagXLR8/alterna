@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "alterna:block/permafrost"
+      },
+      {
+        "model": "alterna:block/permafrost",
+        "y": 90
+      },
+      {
+        "model": "alterna:block/permafrost",
+        "y": 180
+      },
+      {
+        "model": "alterna:block/permafrost",
+        "y": 270
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "variants": {
+    "": {
+      "type": "alterna:wide",
+      "wide": "alterna:block/plaster_concrete_wide",
+      "model": "alterna:block/plaster_concrete"
+    }
+  }
+}

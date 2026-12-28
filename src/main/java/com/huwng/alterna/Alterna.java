@@ -1,6 +1,7 @@
 package com.huwng.alterna;
 
 import com.huwng.alterna.block.ModBlocks;
+import com.huwng.alterna.item.ModDataComponents;
 import com.huwng.alterna.item.ModItems;
 import com.huwng.alterna.vine.VineCableProvider;
 import com.huwng.alterna.vine.VineCables;
@@ -16,7 +17,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.Mod;
@@ -55,15 +55,7 @@ public class Alterna {
     // Create a Deferred Register to hold CreativeModeTabs which will all be registered under the "alterna" namespace
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
 
-    // Creative tab for Alterna — items only (block items are already in ModItems.ITEMS)
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> ALTERNA_TAB = CREATIVE_MODE_TABS.register("alterna_tab", () -> CreativeModeTab.builder()
-            .title(Component.translatable("itemGroup.alterna"))
-            .withTabsBefore(CreativeModeTabs.COMBAT)
-            .icon(() -> ModBlocks.GOBLET_LOG.get().asItem().getDefaultInstance())
-            .displayItems((parameters, output) -> {
-                // All mod items (including BlockItems registered via ModItems.ITEMS)
-                ModItems.ITEMS.getEntries().forEach(item -> output.accept(item.get()));
-            }).build());
+    // The creative tabs themselves are in item/ModTabs
 
     // The constructor for the mod class is the first code that is run when your mod is loaded.
     // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.
@@ -77,15 +69,21 @@ public class Alterna {
         // Register the Deferred Register to the mod event bus so items get registered
         ITEMS.register(modEventBus);
         ModItems.register(modEventBus);
+        ModDataComponents.register(modEventBus);
         // Register the Deferred Register to the mod event bus so tabs get registered
+        com.huwng.alterna.block.frost.ModFrost.init();
+        com.huwng.alterna.item.ModTabs.init();
         CREATIVE_MODE_TABS.register(modEventBus);
+        com.huwng.alterna.site.Site.register(modEventBus);
+        com.huwng.alterna.climb.Climb.register(modEventBus);
         com.huwng.alterna.entity.ModEntities.register(modEventBus);
         modEventBus.addListener(com.huwng.alterna.event.ModEntityEvents::registerAttributes);
         modEventBus.addListener(com.huwng.alterna.event.ModEntityEvents::registerSpawnPlacements);
-        modEventBus.addListener(com.huwng.alterna.client.ModClientEntityEvents::registerEntityRenderers);
-        modEventBus.addListener(com.huwng.alterna.client.ClientEnchantStoneEvents.ModBusClientEvents::registerItemTintSources);
-        modEventBus.addListener(com.huwng.alterna.client.ClientEnchantStoneEvents.ModBusClientEvents::registerParticleProviders);
-        modEventBus.addListener(com.huwng.alterna.client.ClientEnchantStoneEvents.ModBusClientEvents::registerRenderBuffers);
+        // NOTE: client-only listeners (entity renderers, particle providers, tint sources,
+        // render buffers) must NOT be registered here - this constructor also runs on a
+        // dedicated server, where touching client classes crashes the game. They are
+        // registered from AlternaClient / @EventBusSubscriber(value = Dist.CLIENT) instead.
+        com.huwng.alterna.block.fluid.ModFluids.register(modEventBus);
         com.huwng.alterna.block.entity.ModBlockEntities.register(modEventBus);
         com.huwng.alterna.effect.ModMobEffects.register(modEventBus);
 
@@ -102,6 +100,7 @@ public class Alterna {
 
         // Register vine system sound events
         VineSoundEvents.SOUND_EVENTS.register(modEventBus);
+        com.huwng.alterna.sound.ModSounds.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in.
         NeoForge.EVENT_BUS.register(this);

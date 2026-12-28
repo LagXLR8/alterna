@@ -1,0 +1,108 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "type": "alterna:wide",
+        "wide": "alterna:block/raw_concrete_wide",
+        "model": "alterna:block/raw_concrete_wall_post"
+      },
+      "when": {
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "type": "alterna:wide",
+        "wide": "alterna:block/raw_concrete_wide",
+        "model": "alterna:block/raw_concrete_wall_side",
+        "uvlock": true
+      },
+      "when": {
+        "north": "low"
+      }
+    },
+    {
+      "apply": {
+        "type": "alterna:wide",
+        "wide": "alterna:block/raw_concrete_wide",
+        "model": "alterna:block/raw_concrete_wall_side",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "low"
+      }
+    },
+    {
+      "apply": {
+        "type": "alterna:wide",
+        "wide": "alterna:block/raw_concrete_wide",
+        "model": "alterna:block/raw_concrete_wall_side",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "south": "low"
+      }
+    },
+    {
+      "apply": {
+        "type": "alterna:wide",
+        "wide": "alterna:block/raw_concrete_wide",
+        "model": "alterna:block/raw_concrete_wall_side",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "west": "low"
+      }
+    },
+    {
+      "apply": {
+        "type": "alterna:wide",
+        "wide": "alterna:block/raw_concrete_wide",
+        "model": "alterna:block/raw_concrete_wall_side_tall",
+        "uvlock": true
+      },
+      "when": {
+        "north": "tall"
+      }
+    },
+    {
+      "apply": {
+        "type": "alterna:wide",
+        "wide": "alterna:block/raw_concrete_wide",
+        "model": "alterna:block/raw_concrete_wall_side_tall",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "tall"
+      }
+    },
+    {
+      "apply": {
+        "type": "alterna:wide",
+        "wide": "alterna:block/raw_concrete_wide",
+        "model": "alterna:block/raw_concrete_wall_side_tall",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "south": "tall"
+      }
+    },
+    {
+      "apply": {
+        "type": "alterna:wide",
+        "wide": "alterna:block/raw_concrete_wide",
+        "model": "alterna:block/raw_concrete_wall_side_tall",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "west": "tall"
+      }
+    }
+  ]
+}

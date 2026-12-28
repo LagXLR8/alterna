@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "CCC",
+    "CDC",
+    "CCC"
+  ],
+  "key": {
+    "C": "alterna:steel_catwalk_stairs",
+    "D": "minecraft:brown_dye"
+  },
+  "result": {
+    "count": 8,
+    "id": "alterna:rusty_catwalk_stairs"
+  }
+}

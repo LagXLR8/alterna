@@ -1,7 +1,10 @@
 {
   "replace": false,
   "values": [
+    "alterna:hoarwood_pressure_plate",
+    "alterna:sangfir_pressure_plate",
     "alterna:goblet_pressure_plate",
-    "alterna:canopra_pressure_plate"
+    "alterna:canopra_pressure_plate",
+    "alterna:weavecap_pressure_plate"
   ]
 }

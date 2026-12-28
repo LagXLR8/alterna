@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "GND",
+    "IRI"
+  ],
+  "key": {
+    "G": "minecraft:green_dye",
+    "D": "minecraft:red_dye",
+    "N": "minecraft:iron_nugget",
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "count": 1,
+    "id": "alterna:control_panel"
+  }
+}

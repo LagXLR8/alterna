@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "FF",
+    "FF"
+  ],
+  "key": {
+    "F": "alterna:fan_1x1"
+  },
+  "result": {
+    "count": 1,
+    "id": "alterna:fan_2x2"
+  }
+}

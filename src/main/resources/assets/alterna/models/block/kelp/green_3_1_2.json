@@ -1,0 +1,18 @@
+{
+  "parent": "alterna:block/kelp/three",
+  "textures": {
+    "cross": "alterna:block/kelp/green_3_1",
+    "particle": "alterna:block/kelp/green_0_0"
+  },
+  "transform": {
+    "origin": "center",
+    "rotation": {
+      "y": 30
+    },
+    "scale": [
+      2.0,
+      1,
+      2.0
+    ]
+  }
+}

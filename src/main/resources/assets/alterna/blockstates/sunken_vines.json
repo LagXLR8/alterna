@@ -1,0 +1,124 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "tip": "false"
+      },
+      "apply": [
+        {
+          "model": "alterna:block/sunken_vines_0"
+        },
+        {
+          "model": "alterna:block/sunken_vines_0",
+          "y": 90
+        },
+        {
+          "model": "alterna:block/sunken_vines_0",
+          "y": 180
+        },
+        {
+          "model": "alterna:block/sunken_vines_0",
+          "y": 270
+        },
+        {
+          "model": "alterna:block/sunken_vines_1"
+        },
+        {
+          "model": "alterna:block/sunken_vines_1",
+          "y": 90
+        },
+        {
+          "model": "alterna:block/sunken_vines_1",
+          "y": 180
+        },
+        {
+          "model": "alterna:block/sunken_vines_1",
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "tip": "true"
+      },
+      "apply": [
+        {
+          "model": "alterna:block/sunken_vines_tip"
+        },
+        {
+          "model": "alterna:block/sunken_vines_tip",
+          "y": 90
+        },
+        {
+          "model": "alterna:block/sunken_vines_tip",
+          "y": 180
+        },
+        {
+          "model": "alterna:block/sunken_vines_tip",
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "tip": "false",
+        "berries": "true"
+      },
+      "apply": [
+        {
+          "model": "alterna:block/sunken_vines_pods_0"
+        },
+        {
+          "model": "alterna:block/sunken_vines_pods_0",
+          "y": 90
+        },
+        {
+          "model": "alterna:block/sunken_vines_pods_0",
+          "y": 180
+        },
+        {
+          "model": "alterna:block/sunken_vines_pods_0",
+          "y": 270
+        },
+        {
+          "model": "alterna:block/sunken_vines_pods_1"
+        },
+        {
+          "model": "alterna:block/sunken_vines_pods_1",
+          "y": 90
+        },
+        {
+          "model": "alterna:block/sunken_vines_pods_1",
+          "y": 180
+        },
+        {
+          "model": "alterna:block/sunken_vines_pods_1",
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "tip": "true",
+        "berries": "true"
+      },
+      "apply": [
+        {
+          "model": "alterna:block/sunken_vines_pods_tip"
+        },
+        {
+          "model": "alterna:block/sunken_vines_pods_tip",
+          "y": 90
+        },
+        {
+          "model": "alterna:block/sunken_vines_pods_tip",
+          "y": 180
+        },
+        {
+          "model": "alterna:block/sunken_vines_pods_tip",
+          "y": 270
+        }
+      ]
+    }
+  ]
+}

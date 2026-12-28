@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "IRI",
+    "LLL",
+    "GGG"
+  ],
+  "key": {
+    "I": "minecraft:iron_nugget",
+    "R": "minecraft:redstone",
+    "L": "minecraft:glowstone_dust",
+    "G": "minecraft:glass_pane"
+  },
+  "result": {
+    "count": 6,
+    "id": "alterna:tube_light"
+  }
+}

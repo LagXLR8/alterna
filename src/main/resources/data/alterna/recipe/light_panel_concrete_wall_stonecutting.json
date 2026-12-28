@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "alterna:light_panel_concrete",
+  "result": {
+    "count": 1,
+    "id": "alterna:light_panel_concrete_wall"
+  }
+}

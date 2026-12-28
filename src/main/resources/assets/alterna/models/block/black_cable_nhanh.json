@@ -1,0 +1,67 @@
+{
+  "textures": {
+    "all": "alterna:block/black_cable",
+    "particle": "alterna:block/black_cable"
+  },
+  "elements": [
+    {
+      "from": [
+        7.0,
+        0.0,
+        0.0
+      ],
+      "to": [
+        9.0,
+        1.0,
+        7.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.0,
+            0.0,
+            14.0,
+            1.0
+          ],
+          "texture": "#all"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            2.0,
+            7.0,
+            3.0
+          ],
+          "texture": "#all"
+        },
+        "east": {
+          "uv": [
+            7.0,
+            2.0,
+            14.0,
+            3.0
+          ],
+          "texture": "#all"
+        },
+        "up": {
+          "uv": [
+            14.0,
+            2.0,
+            16.0,
+            9.0
+          ],
+          "texture": "#all"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            9.0,
+            2.0,
+            16.0
+          ],
+          "texture": "#all"
+        }
+      }
+    }
+  ]
+}

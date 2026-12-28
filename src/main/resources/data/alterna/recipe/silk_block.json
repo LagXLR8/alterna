@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "CC",
+    "CC"
+  ],
+  "key": {
+    "C": "minecraft:cobweb"
+  },
+  "result": {
+    "count": 1,
+    "id": "alterna:silk_block"
+  }
+}

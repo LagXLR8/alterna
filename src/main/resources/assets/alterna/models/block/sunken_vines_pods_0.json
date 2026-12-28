@@ -1,0 +1,6 @@
+{
+  "parent": "alterna:block/wide_cross_lit",
+  "textures": {
+    "cross": "alterna:block/sunken_vines_pods_0"
+  }
+}

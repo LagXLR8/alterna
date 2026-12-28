@@ -1,0 +1,7 @@
+{
+  "textures": {
+    "all": "alterna:block/fan_1x1",
+    "particle": "alterna:block/fan_1x1"
+  },
+  "elements": []
+}

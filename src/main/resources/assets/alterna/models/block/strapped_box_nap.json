@@ -1,0 +1,67 @@
+{
+  "textures": {
+    "all": "alterna:block/strapped_box",
+    "particle": "alterna:block/strapped_box"
+  },
+  "elements": [
+    {
+      "from": [
+        3.5,
+        6.0,
+        3.5
+      ],
+      "to": [
+        12.5,
+        9.0,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13.5,
+            0.0,
+            15.75,
+            0.75
+          ],
+          "texture": "#all"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            2.25,
+            2.25,
+            3.0
+          ],
+          "texture": "#all"
+        },
+        "west": {
+          "uv": [
+            2.25,
+            2.25,
+            4.5,
+            3.0
+          ],
+          "texture": "#all"
+        },
+        "east": {
+          "uv": [
+            4.5,
+            2.25,
+            6.75,
+            3.0
+          ],
+          "texture": "#all"
+        },
+        "up": {
+          "uv": [
+            6.75,
+            2.25,
+            9.0,
+            4.5
+          ],
+          "texture": "#all"
+        }
+      }
+    }
+  ]
+}

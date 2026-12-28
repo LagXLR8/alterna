@@ -1,0 +1,38 @@
+{
+  "variants": {
+    "hanging=false": [
+      {
+        "model": "alterna:block/kelp_fruit"
+      },
+      {
+        "model": "alterna:block/kelp_fruit",
+        "y": 90
+      },
+      {
+        "model": "alterna:block/kelp_fruit",
+        "y": 180
+      },
+      {
+        "model": "alterna:block/kelp_fruit",
+        "y": 270
+      }
+    ],
+    "hanging=true": [
+      {
+        "model": "alterna:block/kelp_fruit_hanging"
+      },
+      {
+        "model": "alterna:block/kelp_fruit_hanging",
+        "y": 90
+      },
+      {
+        "model": "alterna:block/kelp_fruit_hanging",
+        "y": 180
+      },
+      {
+        "model": "alterna:block/kelp_fruit_hanging",
+        "y": 270
+      }
+    ]
+  }
+}

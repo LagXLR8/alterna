@@ -1,0 +1,112 @@
+{
+  "variants": {
+    "facing=up,odd=false,part=0": {
+      "model": "alterna:block/giant_paddle_kelp_base_a"
+    },
+    "facing=north,odd=false,part=0": {
+      "model": "alterna:block/giant_paddle_kelp_wall_a"
+    },
+    "facing=east,odd=false,part=0": {
+      "model": "alterna:block/giant_paddle_kelp_wall_a",
+      "y": 90
+    },
+    "facing=south,odd=false,part=0": {
+      "model": "alterna:block/giant_paddle_kelp_wall_a",
+      "y": 180
+    },
+    "facing=west,odd=false,part=0": {
+      "model": "alterna:block/giant_paddle_kelp_wall_a",
+      "y": 270
+    },
+    "facing=up,odd=true,part=0": {
+      "model": "alterna:block/giant_paddle_kelp_base_b"
+    },
+    "facing=north,odd=true,part=0": {
+      "model": "alterna:block/giant_paddle_kelp_wall_b"
+    },
+    "facing=east,odd=true,part=0": {
+      "model": "alterna:block/giant_paddle_kelp_wall_b",
+      "y": 90
+    },
+    "facing=south,odd=true,part=0": {
+      "model": "alterna:block/giant_paddle_kelp_wall_b",
+      "y": 180
+    },
+    "facing=west,odd=true,part=0": {
+      "model": "alterna:block/giant_paddle_kelp_wall_b",
+      "y": 270
+    },
+    "facing=up,odd=false,part=1": {
+      "model": "alterna:block/giant_paddle_kelp_mid_a"
+    },
+    "facing=north,odd=false,part=1": {
+      "model": "alterna:block/giant_paddle_kelp_mid_a"
+    },
+    "facing=east,odd=false,part=1": {
+      "model": "alterna:block/giant_paddle_kelp_mid_a",
+      "y": 90
+    },
+    "facing=south,odd=false,part=1": {
+      "model": "alterna:block/giant_paddle_kelp_mid_a",
+      "y": 180
+    },
+    "facing=west,odd=false,part=1": {
+      "model": "alterna:block/giant_paddle_kelp_mid_a",
+      "y": 270
+    },
+    "facing=up,odd=true,part=1": {
+      "model": "alterna:block/giant_paddle_kelp_mid_b"
+    },
+    "facing=north,odd=true,part=1": {
+      "model": "alterna:block/giant_paddle_kelp_mid_b"
+    },
+    "facing=east,odd=true,part=1": {
+      "model": "alterna:block/giant_paddle_kelp_mid_b",
+      "y": 90
+    },
+    "facing=south,odd=true,part=1": {
+      "model": "alterna:block/giant_paddle_kelp_mid_b",
+      "y": 180
+    },
+    "facing=west,odd=true,part=1": {
+      "model": "alterna:block/giant_paddle_kelp_mid_b",
+      "y": 270
+    },
+    "facing=up,odd=false,part=2": {
+      "model": "alterna:block/giant_paddle_kelp_tip_a"
+    },
+    "facing=north,odd=false,part=2": {
+      "model": "alterna:block/giant_paddle_kelp_tip_a"
+    },
+    "facing=east,odd=false,part=2": {
+      "model": "alterna:block/giant_paddle_kelp_tip_a",
+      "y": 90
+    },
+    "facing=south,odd=false,part=2": {
+      "model": "alterna:block/giant_paddle_kelp_tip_a",
+      "y": 180
+    },
+    "facing=west,odd=false,part=2": {
+      "model": "alterna:block/giant_paddle_kelp_tip_a",
+      "y": 270
+    },
+    "facing=up,odd=true,part=2": {
+      "model": "alterna:block/giant_paddle_kelp_tip_b"
+    },
+    "facing=north,odd=true,part=2": {
+      "model": "alterna:block/giant_paddle_kelp_tip_b"
+    },
+    "facing=east,odd=true,part=2": {
+      "model": "alterna:block/giant_paddle_kelp_tip_b",
+      "y": 90
+    },
+    "facing=south,odd=true,part=2": {
+      "model": "alterna:block/giant_paddle_kelp_tip_b",
+      "y": 180
+    },
+    "facing=west,odd=true,part=2": {
+      "model": "alterna:block/giant_paddle_kelp_tip_b",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": "alterna:light_panel_concrete"
+  },
+  "result": {
+    "count": 4,
+    "id": "alterna:light_panel_concrete_stairs"
+  }
+}

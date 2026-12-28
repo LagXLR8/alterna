@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "alterna:block/ember_rock"
+      },
+      {
+        "model": "alterna:block/ember_rock",
+        "y": 90
+      },
+      {
+        "model": "alterna:block/ember_rock",
+        "y": 180
+      },
+      {
+        "model": "alterna:block/ember_rock",
+        "y": 270
+      }
+    ]
+  }
+}

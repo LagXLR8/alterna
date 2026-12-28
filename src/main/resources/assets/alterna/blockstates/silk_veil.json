@@ -1,0 +1,424 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "AND": [
+          {
+            "north": "true"
+          },
+          {
+            "thickness": "1"
+          }
+        ]
+      },
+      "apply": [
+        {
+          "model": "alterna:block/silk_veil_1a"
+        },
+        {
+          "model": "alterna:block/silk_veil_1b"
+        }
+      ]
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "east": "true"
+          },
+          {
+            "thickness": "1"
+          }
+        ]
+      },
+      "apply": [
+        {
+          "model": "alterna:block/silk_veil_1a",
+          "y": 90,
+          "uvlock": true
+        },
+        {
+          "model": "alterna:block/silk_veil_1b",
+          "y": 90,
+          "uvlock": true
+        }
+      ]
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "south": "true"
+          },
+          {
+            "thickness": "1"
+          }
+        ]
+      },
+      "apply": [
+        {
+          "model": "alterna:block/silk_veil_1a",
+          "y": 180,
+          "uvlock": true
+        },
+        {
+          "model": "alterna:block/silk_veil_1b",
+          "y": 180,
+          "uvlock": true
+        }
+      ]
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "west": "true"
+          },
+          {
+            "thickness": "1"
+          }
+        ]
+      },
+      "apply": [
+        {
+          "model": "alterna:block/silk_veil_1a",
+          "y": 270,
+          "uvlock": true
+        },
+        {
+          "model": "alterna:block/silk_veil_1b",
+          "y": 270,
+          "uvlock": true
+        }
+      ]
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "up": "true"
+          },
+          {
+            "thickness": "1"
+          }
+        ]
+      },
+      "apply": [
+        {
+          "model": "alterna:block/silk_veil_1a",
+          "x": 270,
+          "uvlock": true
+        },
+        {
+          "model": "alterna:block/silk_veil_1b",
+          "x": 270,
+          "uvlock": true
+        }
+      ]
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "down": "true"
+          },
+          {
+            "thickness": "1"
+          }
+        ]
+      },
+      "apply": [
+        {
+          "model": "alterna:block/silk_veil_1a",
+          "x": 90,
+          "uvlock": true
+        },
+        {
+          "model": "alterna:block/silk_veil_1b",
+          "x": 90,
+          "uvlock": true
+        }
+      ]
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "north": "true"
+          },
+          {
+            "thickness": "2"
+          }
+        ]
+      },
+      "apply": [
+        {
+          "model": "alterna:block/silk_veil_2a"
+        },
+        {
+          "model": "alterna:block/silk_veil_2b"
+        }
+      ]
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "east": "true"
+          },
+          {
+            "thickness": "2"
+          }
+        ]
+      },
+      "apply": [
+        {
+          "model": "alterna:block/silk_veil_2a",
+          "y": 90,
+          "uvlock": true
+        },
+        {
+          "model": "alterna:block/silk_veil_2b",
+          "y": 90,
+          "uvlock": true
+        }
+      ]
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "south": "true"
+          },
+          {
+            "thickness": "2"
+          }
+        ]
+      },
+      "apply": [
+        {
+          "model": "alterna:block/silk_veil_2a",
+          "y": 180,
+          "uvlock": true
+        },
+        {
+          "model": "alterna:block/silk_veil_2b",
+          "y": 180,
+          "uvlock": true
+        }
+      ]
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "west": "true"
+          },
+          {
+            "thickness": "2"
+          }
+        ]
+      },
+      "apply": [
+        {
+          "model": "alterna:block/silk_veil_2a",
+          "y": 270,
+          "uvlock": true
+        },
+        {
+          "model": "alterna:block/silk_veil_2b",
+          "y": 270,
+          "uvlock": true
+        }
+      ]
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "up": "true"
+          },
+          {
+            "thickness": "2"
+          }
+        ]
+      },
+      "apply": [
+        {
+          "model": "alterna:block/silk_veil_2a",
+          "x": 270,
+          "uvlock": true
+        },
+        {
+          "model": "alterna:block/silk_veil_2b",
+          "x": 270,
+          "uvlock": true
+        }
+      ]
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "down": "true"
+          },
+          {
+            "thickness": "2"
+          }
+        ]
+      },
+      "apply": [
+        {
+          "model": "alterna:block/silk_veil_2a",
+          "x": 90,
+          "uvlock": true
+        },
+        {
+          "model": "alterna:block/silk_veil_2b",
+          "x": 90,
+          "uvlock": true
+        }
+      ]
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "north": "true"
+          },
+          {
+            "thickness": "3"
+          }
+        ]
+      },
+      "apply": [
+        {
+          "model": "alterna:block/silk_veil_3a"
+        },
+        {
+          "model": "alterna:block/silk_veil_3b"
+        }
+      ]
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "east": "true"
+          },
+          {
+            "thickness": "3"
+          }
+        ]
+      },
+      "apply": [
+        {
+          "model": "alterna:block/silk_veil_3a",
+          "y": 90,
+          "uvlock": true
+        },
+        {
+          "model": "alterna:block/silk_veil_3b",
+          "y": 90,
+          "uvlock": true
+        }
+      ]
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "south": "true"
+          },
+          {
+            "thickness": "3"
+          }
+        ]
+      },
+      "apply": [
+        {
+          "model": "alterna:block/silk_veil_3a",
+          "y": 180,
+          "uvlock": true
+        },
+        {
+          "model": "alterna:block/silk_veil_3b",
+          "y": 180,
+          "uvlock": true
+        }
+      ]
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "west": "true"
+          },
+          {
+            "thickness": "3"
+          }
+        ]
+      },
+      "apply": [
+        {
+          "model": "alterna:block/silk_veil_3a",
+          "y": 270,
+          "uvlock": true
+        },
+        {
+          "model": "alterna:block/silk_veil_3b",
+          "y": 270,
+          "uvlock": true
+        }
+      ]
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "up": "true"
+          },
+          {
+            "thickness": "3"
+          }
+        ]
+      },
+      "apply": [
+        {
+          "model": "alterna:block/silk_veil_3a",
+          "x": 270,
+          "uvlock": true
+        },
+        {
+          "model": "alterna:block/silk_veil_3b",
+          "x": 270,
+          "uvlock": true
+        }
+      ]
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "down": "true"
+          },
+          {
+            "thickness": "3"
+          }
+        ]
+      },
+      "apply": [
+        {
+          "model": "alterna:block/silk_veil_3a",
+          "x": 90,
+          "uvlock": true
+        },
+        {
+          "model": "alterna:block/silk_veil_3b",
+          "x": 90,
+          "uvlock": true
+        }
+      ]
+    }
+  ]
+}

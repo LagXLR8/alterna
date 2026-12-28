@@ -1,13 +1,17 @@
 package com.huwng.alterna.client.cloud;
 
 import com.huwng.alterna.Alterna;
+import com.huwng.alterna.worldgen.FungiteBay;
 
 import net.minecraft.client.CloudStatus;
+import com.huwng.alterna.block.frost.StormCave;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
+import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
+import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
@@ -37,13 +41,14 @@ public class RiftCloudHandler {
 
     /** Base Y of each layer, matching {@code layers} below by index. */
     private static final float[] LAYER_Y = { RIFT_CLOUD_Y, -20.0F, 30.0F };
+    static final float TOP_CLOUD_Y = 30.0F;
 
-    // Active band. The lower bound keeps the scan from running while deep
-    // in the abyss below; the upper bound sits above any surface terrain,
+    // Active band. The lower bound is the sea at the bottom: the clouds have
+    // to stay overhead all the way down there. The upper bound sits above any surface terrain,
     // because the whole point of the layer is being seen from the rift's
     // mouth looking down - the old +20 cap made clouds vanish the moment
     // the camera climbed ~80 blocks above the layer.
-    private static final double MIN_ACTIVE_Y = -140.0;
+    private static final double MIN_ACTIVE_Y = FungiteBay.WATER_Y - 1.0;
     private static final double MAX_ACTIVE_Y = 340.0;
 
     // Lazily created on first actual render call, NOT as an eager static
@@ -57,7 +62,17 @@ public class RiftCloudHandler {
     private static final boolean FOG_ENABLED = false;
 
     private static RiftCloudRenderer[] layers;
+    private static StormCave iceCave = StormCave.NONE;
     private static RiftFogRenderer fog;
+
+    /** How much daylight gets through here, 0..1: through the dense layer in the mouth, or through those above it; 0 while none have been drawn yet. */
+    static double lightThrough(double x, double z, long gameTime, boolean mouth) {
+        if (layers == null) return 0.0;
+        if (mouth) return layers[0].lightThrough(x, z, gameTime);
+        double light = 1.0;
+        for (int i = 1; i < layers.length; i++) light *= layers[i].lightThrough(x, z, gameTime);
+        return light;
+    }
 
     private static RiftCloudRenderer[] createLayers() {
         return new RiftCloudRenderer[] {
@@ -116,8 +131,18 @@ public class RiftCloudHandler {
             layers = createLayers();
         }
 
+        // told only now where the ice cave is: take out what already hangs in it
+        StormCave cave = StormCave.of(player);
+        if (!cave.equals(iceCave)) {
+            iceCave = cave;
+            for (RiftCloudRenderer layer : layers) layer.markForRebuild();
+        }
+
         long gameTime = level.getGameTime();
         float partialTicks = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
+        // White by day; at night they only catch the moonlight, else they glow over the dark rift.
+        float day = Mth.clamp((mc.gameRenderer.getMainCamera().attributeProbe().getValue(EnvironmentAttributes.SKY_LIGHT_FACTOR, partialTicks) - 0.24F) / 0.76F, 0.0F, 1.0F);
+        int color = ARGB.multiply(RIFT_CLOUD_COLOR, ARGB.colorFromFloat(1.0F, Mth.lerp(day, 0.17F, 1.0F), Mth.lerp(day, 0.19F, 1.0F), Mth.lerp(day, 0.27F, 1.0F)));
         // The event's matrix, NOT RenderSystem.getModelViewMatrix(): by the
         // time AfterLevel fires, the global model-view has been reset, and
         // rendering with it makes the whole field stick to the camera
@@ -126,7 +151,7 @@ public class RiftCloudHandler {
         // when looking down into the rift, so this keeps translucent
         // blending roughly back-to-front between layers.
         for (int i = 0; i < layers.length; i++) {
-            layers[i].render(level, camPos, LAYER_Y[i], gameTime, partialTicks, RIFT_CLOUD_COLOR, event.getModelViewMatrix());
+            layers[i].render(level, camPos, LAYER_Y[i], gameTime, partialTicks, color, event.getModelViewMatrix());
         }
     }
 
@@ -141,12 +166,10 @@ public class RiftCloudHandler {
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         int baseX = Mth.floor(camPos.x);
         int baseZ = Mth.floor(camPos.z);
-        int y = Mth.floor(RIFT_CLOUD_Y);
         int openFound = 0;
         for (int dx = -220; dx <= 220; dx += 44) {
             for (int dz = -220; dz <= 220; dz += 44) {
-                pos.set(baseX + dx, y, baseZ + dz);
-                if (level.getBlockState(pos).isAir()) {
+                if (RiftCloudGenerator.isMouth(level, pos, baseX + dx, baseZ + dz)) {
                     openFound++;
                     if (openFound >= 2) {
                         return true;

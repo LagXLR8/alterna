@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "alterna:block/creamshelf"
+    },
+    "facing=east": {
+      "model": "alterna:block/creamshelf",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "alterna:block/creamshelf",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "alterna:block/creamshelf",
+      "y": 270
+    }
+  }
+}

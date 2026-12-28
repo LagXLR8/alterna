@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "alterna:plaster_concrete_wall",
+    "alterna:dark_panel_concrete_wall",
+    "alterna:light_panel_concrete_wall",
+    "alterna:raw_concrete_wall",
+    "alterna:smooth_concrete_wall"
+  ]
+}

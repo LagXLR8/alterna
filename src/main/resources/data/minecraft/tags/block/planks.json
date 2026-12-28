@@ -1,7 +1,10 @@
 {
   "replace": false,
   "values": [
+    "alterna:hoarwood_planks",
+    "alterna:sangfir_planks",
     "alterna:goblet_planks",
-    "alterna:canopra_planks"
+    "alterna:canopra_planks",
+    "alterna:weavecap_planks"
   ]
 }

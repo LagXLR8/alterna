@@ -1,0 +1,7 @@
+{
+  "textures": {
+    "all": "alterna:block/bunker_door",
+    "particle": "alterna:block/bunker_door"
+  },
+  "elements": []
+}
